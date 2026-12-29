@@ -12,7 +12,7 @@
 
 ## En Shopify
 - [x] Copia de Brio adaptada, sin publicar: "Fresh Clean (Brio)".
-- [x] Producto creado como borrador, con dos colores y pack de 2.
+- [x] Producto creado y activo desde el 29/12/2026, con dos colores y pack de 2. La tienda sigue cerrada con contraseña: no quitarla hasta completar esta lista.
 - [x] Páginas creadas y ocultas.
 - [ ] Crear la zona de envío: el producto indica que ahora no se envía a ningún mercado.
 - [ ] Cambiar el nombre de la tienda: sigue siendo "Mi tienda" (se ve en el pie y en Google).
@@ -23,7 +23,7 @@
 - [ ] Copiar los textos legales también en Configuración > Políticas.
 - [ ] Banner de cookies, app de reseñas y correos automáticos.
 - [ ] Pedido de prueba completo.
-- [ ] Publicar el tema y el producto, con el visto bueno de los dos.
+- [ ] Publicar el tema y quitar la contraseña, con el visto bueno de los dos.
 
 ## Imágenes
 Son recreaciones 3D hechas a partir de las proporciones vistas en fotos del producto. No son fotografías. El mango y la caja con logo son propuestas sin confirmar.
