@@ -1,0 +1,321 @@
+{
+ "_ayuda": [
+  "Supuestos de la calculadora cuando un producto no tiene los suyos. Cambiad aquí lo que valga para toda la tienda (comisiones, cuotas) y en la ficha lo que sea de un producto.",
+  "Los porcentajes van en fracción: 0.21 es un 21 %. Los importes van en euros.",
+  "tipo: dato = visto en la fuente; estimacion = referencia del sector o cálculo; hipotesis = suposición vuestra por comprobar."
+ ],
+ "general": {
+  "envio_cobrado": {
+   "valor": 0,
+   "tipo": "hipotesis",
+   "fuente": "",
+   "fecha": "2026-12-29",
+   "nota": "Envío gratis para el cliente, incluido en el precio"
+  },
+  "unidades": {
+   "valor": 1,
+   "tipo": "hipotesis",
+   "fuente": "",
+   "fecha": "2026-12-29",
+   "nota": "Una unidad por pedido; subidlo si vendéis packs"
+  },
+  "iva_compra": {
+   "valor": 0,
+   "tipo": "hipotesis",
+   "fuente": "",
+   "fecha": "2026-12-29",
+   "nota": "El precio que muestra AliExpress ya lleva IVA y lo normal es que no podáis deducirlo: va dentro del precio de compra. Un mayorista con factura suele dar precios sin IVA"
+  },
+  "arancel_pct": {
+   "valor": 0,
+   "tipo": "hipotesis",
+   "fuente": "",
+   "fecha": "2026-12-29",
+   "nota": "Sin proveedor elegido no se sabe si pasa aduana"
+  },
+  "arancel_fijo": {
+   "valor": 0,
+   "tipo": "hipotesis",
+   "fuente": "",
+   "fecha": "2026-12-29",
+   "nota": "Sin proveedor elegido no se sabe si pasa aduana. Desde fuera de la UE son 5 € por artículo"
+  },
+  "packaging": {
+   "valor": 0,
+   "tipo": "hipotesis",
+   "fuente": "",
+   "fecha": "2026-12-29",
+   "nota": "Embalaje normal del proveedor, incluido en su precio"
+  },
+  "fulfillment": {
+   "valor": 0,
+   "tipo": "hipotesis",
+   "fuente": "",
+   "fecha": "2026-12-29",
+   "nota": "Lo prepara el proveedor, incluido en su precio"
+  },
+  "pasarela_pct": {
+   "valor": 0.021,
+   "tipo": "dato",
+   "fuente": "https://www.shopify.com/es-es/pricing",
+   "fecha": "2026-12-29",
+   "nota": "Shopify Payments, plan Basic, tarjeta española o europea"
+  },
+  "pasarela_fija": {
+   "valor": 0.3,
+   "tipo": "dato",
+   "fuente": "https://www.shopify.com/es-es/pricing",
+   "fecha": "2026-12-29",
+   "nota": "Shopify Payments, plan Basic"
+  },
+  "devoluciones_pct": {
+   "valor": 0.1,
+   "tipo": "estimacion",
+   "fuente": "https://www.lawandtrends.com/noticias/empresa/las-devoluciones-online-en-espana-superan-los-13-300-millones-en-2025-1.html",
+   "fecha": "2026-12-29",
+   "nota": "Prudente para productos que no son moda. La media de todo el comercio online en España, con ropa incluida, es del 23,7 %"
+  },
+  "coste_devolucion": {
+   "valor": 5,
+   "tipo": "hipotesis",
+   "fuente": "",
+   "fecha": "2026-12-29",
+   "nota": "Recogida a vuestro cargo. En un desistimiento la puede pagar el cliente si se le avisa antes; si llega mal, la pagáis vosotros"
+  },
+  "recuperacion_pct": {
+   "valor": 0,
+   "tipo": "hipotesis",
+   "fuente": "",
+   "fecha": "2026-12-29",
+   "nota": "En dropshipping lo devuelto casi nunca se puede revender"
+  },
+  "rechazos_pct": {
+   "valor": 0,
+   "tipo": "hipotesis",
+   "fuente": "",
+   "fecha": "2026-12-29",
+   "nota": "Solo si vendéis contra reembolso. No hay cifra oficial: un vendedor del sector cuenta entre un 12 y un 35 % de rechazos"
+  },
+  "coste_rechazo": {
+   "valor": 0,
+   "tipo": "hipotesis",
+   "fuente": "",
+   "fecha": "2026-12-29",
+   "nota": "Solo contra reembolso: ida y vuelta del paquete"
+  },
+  "incidencias_pct": {
+   "valor": 0.02,
+   "tipo": "estimacion",
+   "fuente": "https://retailtimes.co.uk/retailers-face-464-million-loss-due-to-lost-parcels-metapack-reports/",
+   "fecha": "2026-12-29",
+   "nota": "Paquetes perdidos o rotos que se reenvían. En Europa se confirman muy pocos; desde China no hay cifra fiable"
+  },
+  "otros_pedido": {
+   "valor": 0.08,
+   "tipo": "estimacion",
+   "fuente": "https://help.shopify.com/en/manual/payments/chargebacks/chargeback-process",
+   "fecha": "2026-12-29",
+   "nota": "Contracargos: 15 € cada uno, en 1 de cada 200 pedidos"
+  },
+  "fijos_mes": {
+   "valor": 32,
+   "tipo": "dato",
+   "fuente": "https://www.shopify.com/es-es/pricing",
+   "fecha": "2026-12-29",
+   "nota": "Solo la cuota del plan Basic pagada mes a mes. Sumad apps, dominio, gestoría y cuota de autónomos"
+  },
+  "ventas_mes": {
+   "valor": 100,
+   "tipo": "hipotesis",
+   "fuente": "",
+   "fecha": "2026-12-29",
+   "nota": "Volumen entre el que se reparten los gastos fijos"
+  }
+ },
+ "margen_objetivo_test": 0.15,
+ "margenes_objetivo": [
+  0,
+  0.05,
+  0.1,
+  0.15,
+  0.2,
+  0.3
+ ],
+ "ventas_mensuales": [
+  100,
+  500,
+  1000
+ ],
+ "publicidad": {
+  "_ayuda": [
+   "CPA de referencia = coste por clic del país entre la conversión esperada para ese importe de pedido. Es una estimación para decidir si merece la pena probar; en cuanto tengáis un test propio, manda el vuestro.",
+   "conversion_por_pedido: [importe del pedido en euros, compras por clic] en tiendas ya rodadas. Mediana de los ocho sectores que publica Lebesgue (7-9-2026).",
+   "factor_tienda_nueva: según Meta, los anuncios con menos de 50 compras a la semana pagan un 28 % más por compra.",
+   "factor_convierte_mal: el 20 % de tiendas Shopify que peor convierte se queda en 0,6 % frente a una mediana del 1,5 % (Littledata, dic. 2026)."
+  ],
+  "fuente": "https://lebesgue.io/facebook-ads/meta-ads-benchmarks-by-industry-and-aov",
+  "conversion_por_pedido": [
+   [
+    33,
+    0.0268
+   ],
+   [
+    70,
+    0.0218
+   ],
+   [
+    140,
+    0.0166
+   ],
+   [
+    280,
+    0.0102
+   ]
+  ],
+  "factor_tienda_nueva": 1.28,
+  "factor_convierte_mal": 2.5,
+  "cpc_metodo": "Coste por clic = punto medio (media geométrica) de las dos fuentes con coste por mil impresiones de Meta por país, entre un 1,6 % de clics. Lebesgue: solo e-commerce, 27-7-2026, https://lebesgue.io/?p=305. Superads: todos los sectores, media dic. 2025-nov. 2026, https://www.superads.ai/facebook-ads-costs/cpm-cost-per-mille. Las dos difieren casi al doble en algunos países: tomadlo como orden de magnitud.",
+  "cpc": {
+   "ES": {
+    "valor": 0.51,
+    "rango": [
+     0.25,
+     1.2
+    ],
+    "cpm_lebesgue": 6.2,
+    "cpm_superads": 10.7,
+    "nota": "CPM de 6,2 € (Lebesgue) y 10,7 € (Superads)"
+   },
+   "FR": {
+    "valor": 0.51,
+    "rango": [
+     0.26,
+     1.5
+    ],
+    "cpm_lebesgue": 6.5,
+    "cpm_superads": 10.4,
+    "nota": "CPM de 6,5 € (Lebesgue) y 10,4 € (Superads)"
+   },
+   "DE": {
+    "valor": 0.68,
+    "rango": [
+     0.34,
+     1.6
+    ],
+    "cpm_lebesgue": 8.5,
+    "cpm_superads": 14.0,
+    "nota": "CPM de 8,5 € (Lebesgue) y 14,0 € (Superads)"
+   },
+   "IT": {
+    "valor": 0.47,
+    "rango": [
+     0.23,
+     0.8
+    ],
+    "cpm_lebesgue": 5.7,
+    "cpm_superads": 6.6,
+    "nota": "CPM de 5,7 € (Lebesgue) y 6,6 € (Superads); el segundo parece demasiado bajo, así que se toma España × 0,92, la relación que da Lebesgue"
+   },
+   "GB": {
+    "valor": 0.85,
+    "rango": [
+     0.44,
+     1.9
+    ],
+    "cpm_lebesgue": 11.1,
+    "cpm_superads": 16.6,
+    "nota": "CPM de 11,1 € (Lebesgue) y 16,6 € (Superads); en 13 tiendas, MHI midió 0,99 €"
+   },
+   "US": {
+    "valor": 1.14,
+    "rango": [
+     0.6,
+     2.6
+    ],
+    "cpm_lebesgue": 15.1,
+    "cpm_superads": 22.2,
+    "nota": "CPM de 15,1 € (Lebesgue) y 22,2 € (Superads); en 58 tiendas, MHI midió 1,49 €"
+   },
+   "CA": {
+    "valor": 0.7,
+    "rango": [
+     0.43,
+     1.8
+    ],
+    "cpm_lebesgue": 10.7,
+    "cpm_superads": 11.7,
+    "nota": "CPM de 10,7 € (Lebesgue) y 11,7 € (Superads)"
+   },
+   "AU": {
+    "valor": 0.74,
+    "rango": [
+     0.44,
+     2.6
+    ],
+    "cpm_lebesgue": 10.9,
+    "cpm_superads": 12.9,
+    "nota": "CPM de 10,9 € (Lebesgue) y 12,9 € (Superads)"
+   },
+   "NL": {
+    "valor": 0.72,
+    "rango": [
+     0.32,
+     1.9
+    ],
+    "cpm_lebesgue": 8.0,
+    "cpm_superads": 16.4,
+    "nota": "CPM de 8,0 € (Lebesgue) y 16,4 € (Superads)"
+   },
+   "PT": {
+    "valor": 0.46,
+    "rango": [
+     0.23,
+     1.1
+    ],
+    "cpm_lebesgue": 5.6,
+    "cpm_superads": 9.7,
+    "nota": "CPM de 5,6 € (Lebesgue) y 9,7 € (Superads); el segundo es España × 0,9"
+   }
+  },
+  "tiktok": {
+   "cpc": 0.74,
+   "rango": [
+    0.63,
+    0.94
+   ],
+   "diario_minimo_grupo": 19,
+   "diario_minimo_campana": 47,
+   "nota": "Igual para todos los países: no hay dato por país. Convierte peor que Meta. Mínimos de presupuesto: https://ads.tiktok.com/help/article/budget"
+  }
+ },
+ "test": {
+  "_ayuda": [
+   "Reglas del plan de test. «En equilibrios» quiere decir veces el CPA de equilibrio del producto.",
+   "Con cero ventas tras gastar 3 veces ese CPA, solo hay un 5 % de probabilidad de estar descartando un producto rentable.",
+   "embudo: mínimos orientativos. Lebesgue publica, en pedidos de menos de 50 $, un 1,5 % de clics y un 11,6 % de carritos; aquí se pide cerca de la mitad en carritos."
+  ],
+  "diario_minimo": 20,
+  "tope_en_equilibrios": 10,
+  "riesgo_parar": 0.05,
+  "confianza_escalar": 0.9,
+  "ventas_minimas_escalar": 10,
+  "ventas_tabla": [
+   0,
+   1,
+   2,
+   3,
+   5,
+   8,
+   10,
+   15
+  ],
+  "creatividades": 6,
+  "angulos": 3,
+  "embudo": {
+   "ctr_minimo": 0.013,
+   "carrito_minimo": 0.05,
+   "compra_sobre_carrito_minima": 0.15,
+   "subida_escala": 0.2
+  }
+ }
+}

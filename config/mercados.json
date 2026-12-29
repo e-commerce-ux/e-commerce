@@ -1,0 +1,586 @@
+{
+ "_ayuda": [
+  "Impuestos, aduanas y facilidad de entrada de cada país para un vendedor con base en España.",
+  "Revisadlo cada tres meses: las normas de paquetes pequeños están cambiando. Esto orienta los cálculos; no sustituye a un gestor."
+ ],
+ "revisado": "2026-12-29",
+ "paises": {
+  "ES": {
+   "nombre": "España",
+   "moneda": "EUR",
+   "idioma": "español",
+   "iva": {
+    "valor": 0.21,
+    "tipo": "dato",
+    "fuente": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "fecha": "2026-12-29",
+    "nota": "Tipo general"
+   },
+   "precio_incluye_iva": {
+    "valor": 1,
+    "tipo": "dato",
+    "fuente": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "fecha": "2026-12-29",
+    "nota": "En la UE el precio al consumidor lleva el IVA incluido"
+   },
+   "importacion": {
+    "fijo": {
+     "valor": 5,
+     "tipo": "dato",
+     "fuente": "https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en",
+     "fecha": "2026-12-29",
+     "nota": "3 € de arancel y 2 € de gestión de la UE por tipo de artículo, en paquetes de hasta 150 € que llegan de fuera de la UE. Dos artículos distintos pagan 10 €."
+    },
+    "pct": {
+     "valor": 0,
+     "tipo": "dato",
+     "fuente": "https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en",
+     "fecha": "2026-12-29",
+     "nota": "Hasta 150 € se paga la cantidad fija; por encima, el arancel normal del producto."
+    }
+   },
+   "recargo_anuncios": {
+    "valor": 0.03,
+    "tipo": "dato",
+    "fuente": "https://searchengineland.com/meta-is-passing-europes-digital-taxes-directly-to-advertisers-471303",
+    "fecha": "2026-12-29",
+    "nota": "Meta cobra un 3 % más por los anuncios que se ven en este país"
+   },
+   "facilidad_entrada": {
+    "valor": 1.0,
+    "tipo": "estimacion",
+    "fuente": "",
+    "fecha": "2026-12-29",
+    "nota": "Es vuestro mercado: mismo idioma, IVA y logística."
+   },
+   "pagos": "tarjeta, Bizum, PayPal y contra reembolso",
+   "obligaciones": [
+    "IVA español en todas las ventas.",
+    "Botón «desistir del contrato aquí» obligatorio desde el 25 de enero de 2027.",
+    "Garantía legal de 3 años."
+   ],
+   "finanzas": {}
+  },
+  "FR": {
+   "nombre": "Francia",
+   "moneda": "EUR",
+   "idioma": "francés",
+   "iva": {
+    "valor": 0.2,
+    "tipo": "dato",
+    "fuente": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "fecha": "2026-12-29",
+    "nota": "Tipo general"
+   },
+   "precio_incluye_iva": {
+    "valor": 1,
+    "tipo": "dato",
+    "fuente": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "fecha": "2026-12-29",
+    "nota": "En la UE el precio al consumidor lleva el IVA incluido"
+   },
+   "importacion": {
+    "fijo": {
+     "valor": 5,
+     "tipo": "dato",
+     "fuente": "https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en",
+     "fecha": "2026-12-29",
+     "nota": "3 € de arancel y 2 € de gestión de la UE por tipo de artículo, en paquetes de hasta 150 € que llegan de fuera de la UE. Dos artículos distintos pagan 10 €."
+    },
+    "pct": {
+     "valor": 0,
+     "tipo": "dato",
+     "fuente": "https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en",
+     "fecha": "2026-12-29",
+     "nota": "Hasta 150 € se paga la cantidad fija; por encima, el arancel normal del producto."
+    }
+   },
+   "recargo_anuncios": {
+    "valor": 0.03,
+    "tipo": "dato",
+    "fuente": "https://searchengineland.com/meta-is-passing-europes-digital-taxes-directly-to-advertisers-471303",
+    "fecha": "2026-12-29",
+    "nota": "Meta cobra un 3 % más por los anuncios que se ven en este país"
+   },
+   "facilidad_entrada": {
+    "valor": 0.7,
+    "tipo": "estimacion",
+    "fuente": "",
+    "fecha": "2026-12-29",
+    "nota": "Idioma distinto y registro de envases con identificador único."
+   },
+   "pagos": "tarjeta (Cartes Bancaires) y PayPal",
+   "obligaciones": [
+    "Hasta 10.000 € al año de ventas a otros países de la UE desde stock propio en España se aplica el IVA español; por encima, el del cliente mediante la ventanilla única (OSS). El umbral no cubre envíos desde China ni desde otro país de la UE.",
+    "Identificador único de envases (ADEME) en la web y en las condiciones."
+   ],
+   "finanzas": {}
+  },
+  "DE": {
+   "nombre": "Alemania",
+   "moneda": "EUR",
+   "idioma": "alemán",
+   "iva": {
+    "valor": 0.19,
+    "tipo": "dato",
+    "fuente": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "fecha": "2026-12-29",
+    "nota": "Tipo general"
+   },
+   "precio_incluye_iva": {
+    "valor": 1,
+    "tipo": "dato",
+    "fuente": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "fecha": "2026-12-29",
+    "nota": "En la UE el precio al consumidor lleva el IVA incluido"
+   },
+   "importacion": {
+    "fijo": {
+     "valor": 5,
+     "tipo": "dato",
+     "fuente": "https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en",
+     "fecha": "2026-12-29",
+     "nota": "3 € de arancel y 2 € de gestión de la UE por tipo de artículo, en paquetes de hasta 150 € que llegan de fuera de la UE. Dos artículos distintos pagan 10 €."
+    },
+    "pct": {
+     "valor": 0,
+     "tipo": "dato",
+     "fuente": "https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en",
+     "fecha": "2026-12-29",
+     "nota": "Hasta 150 € se paga la cantidad fija; por encima, el arancel normal del producto."
+    }
+   },
+   "recargo_anuncios": null,
+   "facilidad_entrada": {
+    "valor": 0.6,
+    "tipo": "estimacion",
+    "fuente": "",
+    "fecha": "2026-12-29",
+    "nota": "Idioma distinto y registro de envases LUCID con contrato de reciclaje."
+   },
+   "pagos": "PayPal, factura o Klarna, y tarjeta",
+   "obligaciones": [
+    "Hasta 10.000 € al año de ventas a otros países de la UE desde stock propio en España se aplica el IVA español; por encima, el del cliente mediante la ventanilla única (OSS). El umbral no cubre envíos desde China ni desde otro país de la UE.",
+    "Registro LUCID y contrato con un sistema de reciclaje antes de vender.",
+    "Botón de desistimiento obligatorio desde el 19 de junio de 2026."
+   ],
+   "finanzas": {
+    "devoluciones_pct": {
+     "valor": 0.12,
+     "tipo": "estimacion",
+     "fuente": "http://www.retourenforschung.de/info-ergebnisse-des-europaeischen-retourentachos-veroeffentlicht.html",
+     "fecha": "2026-12-29",
+     "nota": "Alemania devuelve más que el resto: 24 % de los paquetes con ropa incluida"
+    }
+   }
+  },
+  "IT": {
+   "nombre": "Italia",
+   "moneda": "EUR",
+   "idioma": "italiano",
+   "iva": {
+    "valor": 0.22,
+    "tipo": "dato",
+    "fuente": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "fecha": "2026-12-29",
+    "nota": "Tipo general"
+   },
+   "precio_incluye_iva": {
+    "valor": 1,
+    "tipo": "dato",
+    "fuente": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "fecha": "2026-12-29",
+    "nota": "En la UE el precio al consumidor lleva el IVA incluido"
+   },
+   "importacion": {
+    "fijo": {
+     "valor": 5,
+     "tipo": "dato",
+     "fuente": "https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en",
+     "fecha": "2026-12-29",
+     "nota": "3 € de arancel y 2 € de gestión de la UE por tipo de artículo, en paquetes de hasta 150 € que llegan de fuera de la UE. Dos artículos distintos pagan 10 €."
+    },
+    "pct": {
+     "valor": 0,
+     "tipo": "dato",
+     "fuente": "https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en",
+     "fecha": "2026-12-29",
+     "nota": "Hasta 150 € se paga la cantidad fija; por encima, el arancel normal del producto."
+    }
+   },
+   "recargo_anuncios": {
+    "valor": 0.03,
+    "tipo": "dato",
+    "fuente": "https://searchengineland.com/meta-is-passing-europes-digital-taxes-directly-to-advertisers-471303",
+    "fecha": "2026-12-29",
+    "nota": "Meta cobra un 3 % más por los anuncios que se ven en este país"
+   },
+   "facilidad_entrada": {
+    "valor": 0.75,
+    "tipo": "estimacion",
+    "fuente": "",
+    "fecha": "2026-12-29",
+    "nota": "Idioma cercano; hay costumbre de pagar contra reembolso."
+   },
+   "pagos": "PayPal, tarjeta y contra reembolso",
+   "obligaciones": [
+    "Hasta 10.000 € al año de ventas a otros países de la UE desde stock propio en España se aplica el IVA español; por encima, el del cliente mediante la ventanilla única (OSS). El umbral no cubre envíos desde China ni desde otro país de la UE.",
+    "Italia tiene prevista una tasa de 2 € por envío desde el 1 de enero de 2027, salvo que los presupuestos la eliminen: comprobadlo."
+   ],
+   "finanzas": {}
+  },
+  "GB": {
+   "nombre": "Reino Unido",
+   "moneda": "GBP",
+   "idioma": "inglés",
+   "iva": {
+    "valor": 0.2,
+    "tipo": "dato",
+    "fuente": "https://www.gov.uk/guidance/vat-and-overseas-goods-sold-directly-to-customers-in-the-uk",
+    "fecha": "2026-12-29",
+    "nota": "Tipo general; se cobra en la compra hasta 135 £"
+   },
+   "precio_incluye_iva": {
+    "valor": 1,
+    "tipo": "dato",
+    "fuente": "https://www.gov.uk/guidance/vat-and-overseas-goods-sold-directly-to-customers-in-the-uk",
+    "fecha": "2026-12-29",
+    "nota": "El precio al consumidor lleva el IVA incluido"
+   },
+   "importacion": {
+    "fijo": {
+     "valor": 0,
+     "tipo": "dato",
+     "fuente": "https://www.gov.uk/guidance/vat-and-overseas-goods-sold-directly-to-customers-in-the-uk",
+     "fecha": "2026-12-29",
+     "nota": "Sin arancel hasta 135 £"
+    },
+    "pct": {
+     "valor": 0,
+     "tipo": "dato",
+     "fuente": "https://www.gov.uk/guidance/vat-and-overseas-goods-sold-directly-to-customers-in-the-uk",
+     "fecha": "2026-12-29",
+     "nota": "Sin arancel hasta 135 £; por encima, arancel e IVA de importación"
+    }
+   },
+   "recargo_anuncios": {
+    "valor": 0.02,
+    "tipo": "dato",
+    "fuente": "https://searchengineland.com/meta-is-passing-europes-digital-taxes-directly-to-advertisers-471303",
+    "fecha": "2026-12-29",
+    "nota": "Meta cobra un 2 % más por los anuncios que se ven en este país"
+   },
+   "facilidad_entrada": {
+    "valor": 0.4,
+    "tipo": "estimacion",
+    "fuente": "",
+    "fecha": "2026-12-29",
+    "nota": "Hay que darse de alta del IVA británico antes de la primera venta."
+   },
+   "pagos": "tarjeta, PayPal y Klarna",
+   "obligaciones": [
+    "Alta en el IVA británico antes de la primera venta directa: no hay mínimo para vendedores de fuera."
+   ],
+   "finanzas": {
+    "pasarela_pct": {
+     "valor": 0.052,
+     "tipo": "dato",
+     "fuente": "https://help.shopify.com/en/manual/payments/shopify-payments/transactions/domestic-international-eu-credit-cards",
+     "fecha": "2026-12-29",
+     "nota": "Shopify Payments Basic: 3,2 % de tarjeta internacional y 2 % por cobrar en otra moneda"
+    },
+    "devoluciones_pct": {
+     "valor": 0.12,
+     "tipo": "estimacion",
+     "fuente": "https://wisepim.com/reports/ecommerce-returns-report",
+     "fecha": "2026-12-29",
+     "nota": "Prudente sin moda; la media con ropa ronda el 19,5 %"
+    }
+   }
+  },
+  "US": {
+   "nombre": "Estados Unidos",
+   "moneda": "USD",
+   "idioma": "inglés",
+   "iva": {
+    "valor": 0.0,
+    "tipo": "dato",
+    "fuente": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates-midyear/",
+    "fecha": "2026-12-29",
+    "nota": "No hay IVA federal. Cada estado exige cobrar su impuesto al pasar su límite, normalmente 100.000 $ al año"
+   },
+   "precio_incluye_iva": {
+    "valor": 0,
+    "tipo": "estimacion",
+    "fuente": "",
+    "fecha": "2026-12-29",
+    "nota": "Los precios se muestran sin impuesto"
+   },
+   "importacion": {
+    "fijo": {
+     "valor": 0,
+     "tipo": "hipotesis",
+     "fuente": "https://www.cbp.gov/trade/basic-import-export/e-commerce/faqs",
+     "fecha": "2026-12-29",
+     "nota": "Ya no hay mínimo exento: el arancel se paga desde el primer dólar; el gasto de gestión del transportista no está confirmado"
+    },
+    "pct": {
+     "valor": 0.3,
+     "tipo": "estimacion",
+     "fuente": "https://hts.usitc.gov/",
+     "fecha": "2026-12-29",
+     "nota": "Producto fabricado en China: arancel normal, más un 12,5 % y, según el código, otro 7,5 o 25 %. El 30 % es un valor prudente: hay que mirar el código exacto"
+    }
+   },
+   "recargo_anuncios": null,
+   "facilidad_entrada": {
+    "valor": 0.35,
+    "tipo": "estimacion",
+    "fuente": "",
+    "fecha": "2026-12-29",
+    "nota": "Arancel desde el primer dólar según dónde se fabricó, y mucha competencia."
+   },
+   "pagos": "tarjeta, PayPal, Shop Pay y Apple Pay",
+   "obligaciones": [
+    "El arancel depende de dónde se fabrica el producto, no de dónde sale el paquete.",
+    "Registro en cada estado al superar su límite de ventas."
+   ],
+   "finanzas": {
+    "pasarela_pct": {
+     "valor": 0.052,
+     "tipo": "dato",
+     "fuente": "https://help.shopify.com/en/manual/payments/shopify-payments/transactions/domestic-international-eu-credit-cards",
+     "fecha": "2026-12-29",
+     "nota": "Shopify Payments Basic: 3,2 % de tarjeta internacional y 2 % por cobrar en otra moneda"
+    },
+    "devoluciones_pct": {
+     "valor": 0.12,
+     "tipo": "estimacion",
+     "fuente": "https://nrf.com/media-center/press-releases/consumers-expected-to-return-nearly-850-billion-in-merchandise-in-2025",
+     "fecha": "2026-12-29",
+     "nota": "Prudente sin moda; la media con ropa ronda el 19,3 %"
+    }
+   }
+  },
+  "CA": {
+   "nombre": "Canadá",
+   "moneda": "CAD",
+   "idioma": "inglés y francés",
+   "iva": {
+    "valor": 0.0,
+    "tipo": "hipotesis",
+    "fuente": "https://www.cbsa-asfc.gc.ca/services/cusma-aceum/lvs-efv-eng.html",
+    "fecha": "2026-12-29",
+    "nota": "El GST (5 %) y los impuestos provinciales se pagan en la importación; vender desde fuera: obligación no confirmada"
+   },
+   "precio_incluye_iva": {
+    "valor": 0,
+    "tipo": "estimacion",
+    "fuente": "",
+    "fecha": "2026-12-29",
+    "nota": "Los precios se muestran sin impuesto"
+   },
+   "importacion": {
+    "fijo": {
+     "valor": 0,
+     "tipo": "hipotesis",
+     "fuente": "https://www.cbsa-asfc.gc.ca/services/cusma-aceum/lvs-efv-eng.html",
+     "fecha": "2026-12-29",
+     "nota": "Exento solo hasta 20 CAD; la gestión del transportista no está confirmada"
+    },
+    "pct": {
+     "valor": 0.13,
+     "tipo": "hipotesis",
+     "fuente": "https://www.cbsa-asfc.gc.ca/services/cusma-aceum/lvs-efv-eng.html",
+     "fecha": "2026-12-29",
+     "nota": "Por encima de 20 CAD se pagan arancel e impuesto al importar. El 13 % es un supuesto: depende del código y de la provincia"
+    }
+   },
+   "recargo_anuncios": null,
+   "facilidad_entrada": {
+    "valor": 0.35,
+    "tipo": "estimacion",
+    "fuente": "",
+    "fecha": "2026-12-29",
+    "nota": "Envío largo, aduana e impuestos distintos por provincia."
+   },
+   "pagos": "tarjeta, PayPal e Interac",
+   "obligaciones": [
+    "Etiquetas e instrucciones en inglés y francés para muchos productos."
+   ],
+   "finanzas": {
+    "pasarela_pct": {
+     "valor": 0.052,
+     "tipo": "dato",
+     "fuente": "https://help.shopify.com/en/manual/payments/shopify-payments/transactions/domestic-international-eu-credit-cards",
+     "fecha": "2026-12-29",
+     "nota": "Shopify Payments Basic: 3,2 % de tarjeta internacional y 2 % por cobrar en otra moneda"
+    }
+   }
+  },
+  "AU": {
+   "nombre": "Australia",
+   "moneda": "AUD",
+   "idioma": "inglés",
+   "iva": {
+    "valor": 0.0,
+    "tipo": "dato",
+    "fuente": "https://www.ato.gov.au/businesses-and-organisations/international-tax-for-business/gst-for-non-resident-businesses/gst-on-low-value-imported-goods",
+    "fecha": "2026-12-29",
+    "nota": "El GST (10 %) solo se cobra desde 75.000 A$ de ventas a Australia en 12 meses"
+   },
+   "precio_incluye_iva": {
+    "valor": 1,
+    "tipo": "dato",
+    "fuente": "https://www.ato.gov.au/businesses-and-organisations/international-tax-for-business/gst-for-non-resident-businesses/gst-on-low-value-imported-goods",
+    "fecha": "2026-12-29",
+    "nota": "El precio al consumidor lleva el impuesto incluido"
+   },
+   "importacion": {
+    "fijo": {
+     "valor": 0,
+     "tipo": "dato",
+     "fuente": "https://www.ato.gov.au/businesses-and-organisations/international-tax-for-business/gst-for-non-resident-businesses/gst-on-low-value-imported-goods",
+     "fecha": "2026-12-29",
+     "nota": "Hasta 1.000 A$ normalmente no se paga nada en la frontera"
+    },
+    "pct": {
+     "valor": 0,
+     "tipo": "dato",
+     "fuente": "https://www.ato.gov.au/businesses-and-organisations/international-tax-for-business/gst-for-non-resident-businesses/gst-on-low-value-imported-goods",
+     "fecha": "2026-12-29",
+     "nota": "Hasta 1.000 A$ normalmente no se paga nada en la frontera"
+    }
+   },
+   "recargo_anuncios": null,
+   "facilidad_entrada": {
+    "valor": 0.45,
+    "tipo": "estimacion",
+    "fuente": "",
+    "fecha": "2026-12-29",
+    "nota": "Sin alta fiscal al principio, pero el envío es el más largo."
+   },
+   "pagos": "tarjeta, PayPal y Afterpay",
+   "obligaciones": [
+    "Alta en el GST al llegar a 75.000 A$ de ventas en 12 meses."
+   ],
+   "finanzas": {
+    "pasarela_pct": {
+     "valor": 0.052,
+     "tipo": "dato",
+     "fuente": "https://help.shopify.com/en/manual/payments/shopify-payments/transactions/domestic-international-eu-credit-cards",
+     "fecha": "2026-12-29",
+     "nota": "Shopify Payments Basic: 3,2 % de tarjeta internacional y 2 % por cobrar en otra moneda"
+    }
+   }
+  },
+  "NL": {
+   "nombre": "Países Bajos",
+   "moneda": "EUR",
+   "idioma": "neerlandés",
+   "iva": {
+    "valor": 0.21,
+    "tipo": "dato",
+    "fuente": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "fecha": "2026-12-29",
+    "nota": "Tipo general"
+   },
+   "precio_incluye_iva": {
+    "valor": 1,
+    "tipo": "dato",
+    "fuente": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "fecha": "2026-12-29",
+    "nota": "En la UE el precio al consumidor lleva el IVA incluido"
+   },
+   "importacion": {
+    "fijo": {
+     "valor": 5,
+     "tipo": "dato",
+     "fuente": "https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en",
+     "fecha": "2026-12-29",
+     "nota": "3 € de arancel y 2 € de gestión de la UE por tipo de artículo, en paquetes de hasta 150 € que llegan de fuera de la UE. Dos artículos distintos pagan 10 €."
+    },
+    "pct": {
+     "valor": 0,
+     "tipo": "dato",
+     "fuente": "https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en",
+     "fecha": "2026-12-29",
+     "nota": "Hasta 150 € se paga la cantidad fija; por encima, el arancel normal del producto."
+    }
+   },
+   "recargo_anuncios": null,
+   "facilidad_entrada": {
+    "valor": 0.7,
+    "tipo": "estimacion",
+    "fuente": "",
+    "fecha": "2026-12-29",
+    "nota": "Idioma distinto; mucha gente compra en inglés, pero anunciar en neerlandés funciona mejor."
+   },
+   "pagos": "iDEAL (imprescindible) y tarjeta",
+   "obligaciones": [
+    "Hasta 10.000 € al año de ventas a otros países de la UE desde stock propio en España se aplica el IVA español; por encima, el del cliente mediante la ventanilla única (OSS). El umbral no cubre envíos desde China ni desde otro país de la UE."
+   ],
+   "finanzas": {}
+  },
+  "PT": {
+   "nombre": "Portugal",
+   "moneda": "EUR",
+   "idioma": "portugués",
+   "iva": {
+    "valor": 0.23,
+    "tipo": "dato",
+    "fuente": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "fecha": "2026-12-29",
+    "nota": "Tipo general"
+   },
+   "precio_incluye_iva": {
+    "valor": 1,
+    "tipo": "dato",
+    "fuente": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+    "fecha": "2026-12-29",
+    "nota": "En la UE el precio al consumidor lleva el IVA incluido"
+   },
+   "importacion": {
+    "fijo": {
+     "valor": 5,
+     "tipo": "dato",
+     "fuente": "https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en",
+     "fecha": "2026-12-29",
+     "nota": "3 € de arancel y 2 € de gestión de la UE por tipo de artículo, en paquetes de hasta 150 € que llegan de fuera de la UE. Dos artículos distintos pagan 10 €."
+    },
+    "pct": {
+     "valor": 0,
+     "tipo": "dato",
+     "fuente": "https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en",
+     "fecha": "2026-12-29",
+     "nota": "Hasta 150 € se paga la cantidad fija; por encima, el arancel normal del producto."
+    }
+   },
+   "recargo_anuncios": null,
+   "facilidad_entrada": {
+    "valor": 0.9,
+    "tipo": "estimacion",
+    "fuente": "",
+    "fecha": "2026-12-29",
+    "nota": "Muy cerca, idioma parecido y transporte desde España en pocos días."
+   },
+   "pagos": "Multibanco, MB Way y tarjeta",
+   "obligaciones": [
+    "Hasta 10.000 € al año de ventas a otros países de la UE desde stock propio en España se aplica el IVA español; por encima, el del cliente mediante la ventanilla única (OSS). El umbral no cubre envíos desde China ni desde otro país de la UE."
+   ],
+   "finanzas": {}
+  }
+ },
+ "cambios_respaldo": {
+  "fecha": "2026-12-28",
+  "consultado": "2026-12-29",
+  "fuente": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+  "tasas": {
+   "USD": 1.0677,
+   "GBP": 0.83538,
+   "AUD": 1.6424,
+   "CAD": 1.5321,
+   "CNY": 7.1355
+  }
+ }
+}

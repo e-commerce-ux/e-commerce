@@ -1,0 +1,104 @@
+{
+ "_ayuda": [
+  "Aquí se ajusta cómo puntúa el sistema. Los puntos de los criterios tienen que sumar 100 y los pesos dentro de cada criterio, 1.",
+  "Cada escala traduce un valor medido en una nota de 0 a 1: [[valor, nota], [valor, nota]...]. Entre dos puntos se reparte en proporción.",
+  "Los umbrales son criterio nuestro, no una norma: ajustadlos cuando tengáis tests propios.",
+  "existencias_minimas: un proveedor al que le quedan menos unidades no alcanza ni para el primer test, así que no suma.",
+  "demanda_clara: nota de demanda (0 a 1) desde la que un país cuenta como «con señales de demanda». Un anunciante suelto no llega.",
+  "cpa_equilibrio_minimo: 15 € es lo que paga por venta la tienda mediana ya rodada con pedidos de menos de 50 $ (Lebesgue, 7-9-2026).",
+  "Después de cambiar algo: python -m dropship doctor"
+ ],
+ "factor_tipo": {"dato": 1.0, "estimacion": 0.7, "hipotesis": 0.4},
+ "factor_otro_mercado": 0.6,
+ "frescura_dias": [[30, 1], [90, 0.8], [180, 0.5], [365, 0.2]],
+ "ventana_estacional_meses": [2, 7],
+ "clasificacion": [
+  [90, "Oportunidad excepcional"],
+  [80, "Producto muy interesante"],
+  [70, "Merece un test"],
+  [50, "Oportunidad arriesgada"],
+  [0, "Descartar"]
+ ],
+ "veredicto": {
+  "puntos_para_testear": 70,
+  "confianza_minima": 60,
+  "puntos_descarte": 50,
+  "potencial_minimo": 60,
+  "cpa_equilibrio_minimo": 15,
+  "proveedores_verificados_minimos": 1,
+  "existencias_minimas": 20,
+  "momento_estacional_minimo": 0.6
+ },
+ "criterios": {
+  "demanda": {
+   "nombre": "Demanda", "puntos": 20, "comando": "/markets", "tope_con_una_fuente": 0.6,
+   "senales": {
+    "constancia_busqueda": {"peso": 0.30, "nombre": "Constancia de las búsquedas en Google", "unidad": "% de periodos con búsquedas", "origen": "calculado", "desde": "las series de Google Trends", "escala": [[20, 0], [50, 0.3], [80, 0.7], [100, 1]]},
+    "resenas_mercado": {"peso": 0.20, "nombre": "Reseñas del producto comparable más vendido del país", "unidad": "reseñas", "origen": "evidencia", "escala": [[10, 0.1], [100, 0.4], [1000, 0.8], [5000, 1]]},
+    "ventas_marketplace": {"peso": 0.20, "nombre": "Unidades vendidas que muestra el marketplace", "unidad": "unidades (mejor anuncio)", "origen": "calculado", "desde": "«pedidos» de los proveedores", "comando": "/suppliers", "escala": [[10, 0], [100, 0.2], [1000, 0.6], [5000, 0.9], [10000, 1]]},
+    "alcance_diario_anuncios": {"peso": 0.20, "nombre": "Alcance diario en la UE del mejor anuncio de la competencia", "unidad": "personas al día", "origen": "calculado", "desde": "«anuncios» de los competidores", "comando": "/competitors", "escala": [[50, 0.1], [500, 0.5], [2000, 0.8], [5000, 1]]},
+    "mercados_con_demanda": {"peso": 0.10, "nombre": "Países con señales de demanda", "unidad": "de 10 países", "origen": "calculado", "desde": "series y anunciantes por país", "escala": [[0, 0], [1, 0.2], [3, 0.6], [6, 1]]}
+   }
+  },
+  "tendencia": {
+   "nombre": "Tendencia de crecimiento", "puntos": 15, "comando": "/markets",
+   "senales": {
+    "crecimiento_interanual": {"peso": 0.50, "nombre": "Último trimestre frente al mismo del año anterior", "unidad": "%", "origen": "calculado", "desde": "las series de Google Trends", "escala": [[-30, 0], [0, 0.4], [20, 0.75], [50, 1]]},
+    "crecimiento_largo_plazo": {"peso": 0.20, "nombre": "Crecimiento anual a largo plazo", "unidad": "% al año", "origen": "calculado", "desde": "las series de Google Trends", "escala": [[-20, 0], [0, 0.5], [15, 1]]},
+    "momento_estacional": {"peso": 0.30, "nombre": "Interés esperado en los próximos meses", "unidad": "veces la media del año", "origen": "calculado", "desde": "las series de Google Trends", "escala": [[0.4, 0], [0.8, 0.5], [1.0, 0.7], [1.4, 1]]}
+   }
+  },
+  "competencia": {
+   "nombre": "Competencia", "puntos": 15, "comando": "/competitors", "tope_con_una_fuente": 0.6,
+   "senales": {
+    "anunciantes_activos": {"peso": 0.20, "nombre": "Anunciantes activos en Meta en el país", "unidad": "anunciantes", "origen": "evidencia", "escala": [[0, 0.9], [5, 1], [15, 0.7], [40, 0.3], [80, 0]]},
+    "anunciantes_google": {"peso": 0.15, "nombre": "Tiendas que pagan anuncios en Google Shopping en el país", "unidad": "tiendas", "origen": "evidencia", "escala": [[0, 0.9], [3, 1], [10, 0.6], [20, 0.2], [30, 0]]},
+    "precio_vs_mercado": {"peso": 0.40, "nombre": "Precio de mercado frente al vuestro", "unidad": "veces vuestro precio", "origen": "calculado", "desde": "«precio_mercado» y vuestro precio de venta", "escala": [[0.3, 0], [0.5, 0.2], [0.8, 0.6], [1.0, 0.9], [1.2, 1]]},
+    "hueco_de_marca": {"peso": 0.25, "nombre": "Hueco frente a marcas conocidas y Amazon", "unidad": "sobre 1", "origen": "evidencia", "rubrica": {"0": "marcas conocidas dominan con precio bajo y miles de reseñas, o Amazon vende lo mismo por menos de la mitad de vuestro precio", "0.5": "hay marcas, pero dejan huecos claros de precio, uso o público", "1": "no hay ninguna marca de referencia"}}
+   }
+  },
+  "margen": {
+   "nombre": "Margen potencial", "puntos": 20, "comando": "/profit",
+   "senales": {
+    "contribucion_pct": {"peso": 0.50, "nombre": "Margen antes de publicidad", "unidad": "% del ingreso sin IVA", "origen": "calculado", "desde": "la calculadora de rentabilidad", "escala": [[25, 0], [40, 0.35], [55, 0.7], [70, 1]]},
+    "cpa_equilibrio": {"peso": 0.50, "nombre": "CPA máximo de equilibrio", "unidad": "€", "origen": "calculado", "desde": "la calculadora de rentabilidad", "escala": [[8, 0], [15, 0.4], [25, 0.8], [35, 1]]}
+   }
+  },
+  "publicidad": {
+   "nombre": "Facilidad de captar clientes con anuncios", "puntos": 10, "comando": "/competitors",
+   "senales": {
+    "anuncios_30_dias": {"peso": 0.30, "nombre": "Anuncios que llevan 30 días o más", "unidad": "anuncios", "origen": "evidencia", "escala": [[0, 0], [3, 0.4], [10, 0.8], [20, 1]]},
+    "holgura_cpa": {"peso": 0.40, "nombre": "CPA que podéis pagar frente al CPA de referencia", "unidad": "veces", "origen": "calculado", "desde": "la calculadora de rentabilidad", "comando": "/profit", "escala": [[0.6, 0], [1.0, 0.4], [1.5, 0.8], [2.0, 1]]},
+    "demostrable_en_video": {"peso": 0.30, "nombre": "Se entiende en un vídeo corto", "unidad": "sobre 1", "origen": "evidencia", "rubrica": {"0": "hay que explicarlo; no se ve ningún cambio", "0.5": "se entiende el uso, pero el resultado no impresiona", "1": "el antes y el después se ven en menos de cinco segundos"}}
+   }
+  },
+  "proveedores": {
+   "nombre": "Calidad de los proveedores", "puntos": 10, "comando": "/suppliers",
+   "senales": {
+    "proveedores_verificados": {"peso": 0.30, "nombre": "Proveedores comprobados y con existencias", "unidad": "proveedores", "origen": "calculado", "desde": "los proveedores de la ficha", "escala": [[0, 0], [1, 0.4], [2, 0.7], [3, 1]]},
+    "plazo_entrega": {"peso": 0.30, "nombre": "Días de entrega del más rápido", "unidad": "días", "origen": "calculado", "desde": "los proveedores de la ficha", "escala": [[4, 1], [7, 0.8], [12, 0.4], [20, 0.1], [30, 0]]},
+    "valoracion_proveedor": {"peso": 0.20, "nombre": "Mejor valoración", "unidad": "sobre 5", "origen": "calculado", "desde": "los proveedores de la ficha", "escala": [[4, 0], [4.5, 0.6], [4.8, 1]]},
+    "pedidos_proveedor": {"peso": 0.20, "nombre": "Pedidos servidos por el que más vende", "unidad": "pedidos", "origen": "calculado", "desde": "los proveedores de la ficha", "escala": [[10, 0.1], [100, 0.4], [1000, 0.8], [5000, 1]]}
+   }
+  },
+  "diferenciacion": {
+   "nombre": "Potencial de diferenciación", "puntos": 10, "comando": "/competitors",
+   "senales": {
+    "personalizacion": {"peso": 0.30, "nombre": "Se puede poner vuestra marca o packaging", "unidad": "sobre 1", "origen": "calculado", "desde": "«branding» y «packaging» de los proveedores", "comando": "/suppliers", "escala": [[0, 0], [1, 1]]},
+    "problema_sin_resolver": {"peso": 0.35, "nombre": "Quejas repetidas que podéis resolver mejor", "unidad": "sobre 1", "origen": "evidencia", "rubrica": {"0": "los compradores están contentos con lo que hay", "0.5": "hay una queja repetida, pero cuesta resolverla", "1": "hay una queja repetida y un proveedor que ya la resuelve"}},
+    "potencial_marca": {"peso": 0.35, "nombre": "Da para una marca", "unidad": "sobre 1", "origen": "evidencia", "rubrica": {"0": "compra única, sin accesorios ni público definido", "0.5": "público claro o accesorios, pero no las dos cosas", "1": "público claro, recompra o accesorios, y gama ampliable"}}
+   }
+  }
+ },
+ "auxiliares": {
+  "precio_mercado": {"nombre": "Precio central en Google Shopping o marketplaces", "unidad": "moneda local, producto comparable", "origen": "evidencia"},
+  "interes_pais": {"nombre": "Interés por país en Google Trends", "unidad": "índice de 0 a 100 entre países", "origen": "evidencia"}
+ },
+ "mercados": {
+  "_ayuda": "Pesos para comparar países. Suman 1.",
+  "_demanda_clara": 0.3,
+  "_escala_interes": [[0, 0], [5, 0.3], [20, 0.6], [50, 0.85], [100, 1]],
+  "_escala_anunciantes": [[0, 0], [3, 0.4], [10, 0.8], [20, 1]],
+  "demanda": 0.30, "crecimiento": 0.15, "poca_competencia": 0.15, "poder_adquisitivo": 0.10, "logistica": 0.15, "facilidad_entrada": 0.15
+ }
+}

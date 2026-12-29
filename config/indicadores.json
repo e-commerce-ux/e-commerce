@@ -1,0 +1,301 @@
+{
+ "consultado": "2026-12-29",
+ "paises": {
+  "ES": {
+   "pib_ppa": {
+    "valor": 59964.25,
+    "ano": "2025",
+    "nombre": "PIB por habitante ajustado al coste de vida ($ internacionales)",
+    "fuente": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD"
+   },
+   "consumo": {
+    "valor": 16610.03,
+    "ano": "2025",
+    "nombre": "Consumo de los hogares por habitante ($ de 2015)",
+    "fuente": "https://data.worldbank.org/indicator/NE.CON.PRVT.PC.KD"
+   },
+   "logistica": {
+    "valor": 3.9,
+    "ano": "2022",
+    "nombre": "Índice de desempeño logístico (1 a 5)",
+    "fuente": "https://data.worldbank.org/indicator/LP.LPI.OVRL.XQ"
+   },
+   "poblacion": {
+    "valor": 49359198,
+    "ano": "2025",
+    "nombre": "Habitantes",
+    "fuente": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+   },
+   "compra_online": {
+    "valor": 65.73,
+    "ano": "2026",
+    "nombre": "Personas que han comprado por internet en los últimos tres meses (%)",
+    "fuente": "https://ec.europa.eu/eurostat/databrowser/view/isoc_ec_ib20/default/table"
+   }
+  },
+  "FR": {
+   "pib_ppa": {
+    "valor": 63974.44,
+    "ano": "2025",
+    "nombre": "PIB por habitante ajustado al coste de vida ($ internacionales)",
+    "fuente": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD"
+   },
+   "consumo": {
+    "valor": 21174.6,
+    "ano": "2025",
+    "nombre": "Consumo de los hogares por habitante ($ de 2015)",
+    "fuente": "https://data.worldbank.org/indicator/NE.CON.PRVT.PC.KD"
+   },
+   "logistica": {
+    "valor": 3.9,
+    "ano": "2022",
+    "nombre": "Índice de desempeño logístico (1 a 5)",
+    "fuente": "https://data.worldbank.org/indicator/LP.LPI.OVRL.XQ"
+   },
+   "poblacion": {
+    "valor": 68997455,
+    "ano": "2025",
+    "nombre": "Habitantes",
+    "fuente": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+   },
+   "compra_online": {
+    "valor": 68.97,
+    "ano": "2026",
+    "nombre": "Personas que han comprado por internet en los últimos tres meses (%)",
+    "fuente": "https://ec.europa.eu/eurostat/databrowser/view/isoc_ec_ib20/default/table"
+   }
+  },
+  "DE": {
+   "pib_ppa": {
+    "valor": 76387.25,
+    "ano": "2025",
+    "nombre": "PIB por habitante ajustado al coste de vida ($ internacionales)",
+    "fuente": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD"
+   },
+   "consumo": {
+    "valor": 24816.51,
+    "ano": "2025",
+    "nombre": "Consumo de los hogares por habitante ($ de 2015)",
+    "fuente": "https://data.worldbank.org/indicator/NE.CON.PRVT.PC.KD"
+   },
+   "logistica": {
+    "valor": 4.1,
+    "ano": "2022",
+    "nombre": "Índice de desempeño logístico (1 a 5)",
+    "fuente": "https://data.worldbank.org/indicator/LP.LPI.OVRL.XQ"
+   },
+   "poblacion": {
+    "valor": 83522129,
+    "ano": "2025",
+    "nombre": "Habitantes",
+    "fuente": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+   },
+   "compra_online": {
+    "valor": 72.63,
+    "ano": "2026",
+    "nombre": "Personas que han comprado por internet en los últimos tres meses (%)",
+    "fuente": "https://ec.europa.eu/eurostat/databrowser/view/isoc_ec_ib20/default/table"
+   }
+  },
+  "IT": {
+   "pib_ppa": {
+    "valor": 62966.53,
+    "ano": "2025",
+    "nombre": "PIB por habitante ajustado al coste de vida ($ internacionales)",
+    "fuente": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD"
+   },
+   "consumo": {
+    "valor": 20050.68,
+    "ano": "2025",
+    "nombre": "Consumo de los hogares por habitante ($ de 2015)",
+    "fuente": "https://data.worldbank.org/indicator/NE.CON.PRVT.PC.KD"
+   },
+   "logistica": {
+    "valor": 3.7,
+    "ano": "2022",
+    "nombre": "Índice de desempeño logístico (1 a 5)",
+    "fuente": "https://data.worldbank.org/indicator/LP.LPI.OVRL.XQ"
+   },
+   "poblacion": {
+    "valor": 58943146,
+    "ano": "2025",
+    "nombre": "Habitantes",
+    "fuente": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+   },
+   "compra_online": {
+    "valor": 49.82,
+    "ano": "2026",
+    "nombre": "Personas que han comprado por internet en los últimos tres meses (%)",
+    "fuente": "https://ec.europa.eu/eurostat/databrowser/view/isoc_ec_ib20/default/table"
+   }
+  },
+  "GB": {
+   "pib_ppa": {
+    "valor": 64693.12,
+    "ano": "2025",
+    "nombre": "PIB por habitante ajustado al coste de vida ($ internacionales)",
+    "fuente": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD"
+   },
+   "consumo": {
+    "valor": 29566.6,
+    "ano": "2025",
+    "nombre": "Consumo de los hogares por habitante ($ de 2015)",
+    "fuente": "https://data.worldbank.org/indicator/NE.CON.PRVT.PC.KD"
+   },
+   "logistica": {
+    "valor": 3.7,
+    "ano": "2022",
+    "nombre": "Índice de desempeño logístico (1 a 5)",
+    "fuente": "https://data.worldbank.org/indicator/LP.LPI.OVRL.XQ"
+   },
+   "poblacion": {
+    "valor": 69502000,
+    "ano": "2025",
+    "nombre": "Habitantes",
+    "fuente": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+   }
+  },
+  "US": {
+   "pib_ppa": {
+    "valor": 90026.52,
+    "ano": "2025",
+    "nombre": "PIB por habitante ajustado al coste de vida ($ internacionales)",
+    "fuente": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD"
+   },
+   "consumo": {
+    "valor": 46040.6,
+    "ano": "2024",
+    "nombre": "Consumo de los hogares por habitante ($ de 2015)",
+    "fuente": "https://data.worldbank.org/indicator/NE.CON.PRVT.PC.KD"
+   },
+   "logistica": {
+    "valor": 3.8,
+    "ano": "2022",
+    "nombre": "Índice de desempeño logístico (1 a 5)",
+    "fuente": "https://data.worldbank.org/indicator/LP.LPI.OVRL.XQ"
+   },
+   "poblacion": {
+    "valor": 341784857,
+    "ano": "2025",
+    "nombre": "Habitantes",
+    "fuente": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+   }
+  },
+  "CA": {
+   "pib_ppa": {
+    "valor": 66782.7,
+    "ano": "2025",
+    "nombre": "PIB por habitante ajustado al coste de vida ($ internacionales)",
+    "fuente": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD"
+   },
+   "consumo": {
+    "valor": 26974.01,
+    "ano": "2025",
+    "nombre": "Consumo de los hogares por habitante ($ de 2015)",
+    "fuente": "https://data.worldbank.org/indicator/NE.CON.PRVT.PC.KD"
+   },
+   "logistica": {
+    "valor": 4,
+    "ano": "2022",
+    "nombre": "Índice de desempeño logístico (1 a 5)",
+    "fuente": "https://data.worldbank.org/indicator/LP.LPI.OVRL.XQ"
+   },
+   "poblacion": {
+    "valor": 41651653,
+    "ano": "2025",
+    "nombre": "Habitantes",
+    "fuente": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+   }
+  },
+  "AU": {
+   "pib_ppa": {
+    "valor": 72198.41,
+    "ano": "2025",
+    "nombre": "PIB por habitante ajustado al coste de vida ($ internacionales)",
+    "fuente": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD"
+   },
+   "consumo": {
+    "valor": 34020.37,
+    "ano": "2025",
+    "nombre": "Consumo de los hogares por habitante ($ de 2015)",
+    "fuente": "https://data.worldbank.org/indicator/NE.CON.PRVT.PC.KD"
+   },
+   "logistica": {
+    "valor": 3.7,
+    "ano": "2022",
+    "nombre": "Índice de desempeño logístico (1 a 5)",
+    "fuente": "https://data.worldbank.org/indicator/LP.LPI.OVRL.XQ"
+   },
+   "poblacion": {
+    "valor": 27611026,
+    "ano": "2025",
+    "nombre": "Habitantes",
+    "fuente": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+   }
+  },
+  "NL": {
+   "pib_ppa": {
+    "valor": 86665.27,
+    "ano": "2025",
+    "nombre": "PIB por habitante ajustado al coste de vida ($ internacionales)",
+    "fuente": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD"
+   },
+   "consumo": {
+    "valor": 22448.67,
+    "ano": "2025",
+    "nombre": "Consumo de los hogares por habitante ($ de 2015)",
+    "fuente": "https://data.worldbank.org/indicator/NE.CON.PRVT.PC.KD"
+   },
+   "logistica": {
+    "valor": 4.1,
+    "ano": "2022",
+    "nombre": "Índice de desempeño logístico (1 a 5)",
+    "fuente": "https://data.worldbank.org/indicator/LP.LPI.OVRL.XQ"
+   },
+   "poblacion": {
+    "valor": 18087118,
+    "ano": "2025",
+    "nombre": "Habitantes",
+    "fuente": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+   },
+   "compra_online": {
+    "valor": 87.58,
+    "ano": "2026",
+    "nombre": "Personas que han comprado por internet en los últimos tres meses (%)",
+    "fuente": "https://ec.europa.eu/eurostat/databrowser/view/isoc_ec_ib20/default/table"
+   }
+  },
+  "PT": {
+   "pib_ppa": {
+    "valor": 50637.39,
+    "ano": "2025",
+    "nombre": "PIB por habitante ajustado al coste de vida ($ internacionales)",
+    "fuente": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD"
+   },
+   "consumo": {
+    "valor": 14264.08,
+    "ano": "2025",
+    "nombre": "Consumo de los hogares por habitante ($ de 2015)",
+    "fuente": "https://data.worldbank.org/indicator/NE.CON.PRVT.PC.KD"
+   },
+   "logistica": {
+    "valor": 3.4,
+    "ano": "2022",
+    "nombre": "Índice de desempeño logístico (1 a 5)",
+    "fuente": "https://data.worldbank.org/indicator/LP.LPI.OVRL.XQ"
+   },
+   "poblacion": {
+    "valor": 11405627,
+    "ano": "2025",
+    "nombre": "Habitantes",
+    "fuente": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+   },
+   "compra_online": {
+    "valor": 51.08,
+    "ano": "2026",
+    "nombre": "Personas que han comprado por internet en los últimos tres meses (%)",
+    "fuente": "https://ec.europa.eu/eurostat/databrowser/view/isoc_ec_ib20/default/table"
+   }
+  }
+ }
+}

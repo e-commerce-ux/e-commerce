@@ -1,3 +1,11 @@
+# Investigación de productos: proveedores, costes y márgenes.
+# Mientras el repositorio sea público no se sube. Cuando sea privado, borrad la línea siguiente para compartirla.
+investigacion/
+
+# Python
+__pycache__/
+*.pyc
+
 # Claves y configuración personal
 .env
 .env.*

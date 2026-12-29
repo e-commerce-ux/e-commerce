@@ -27,6 +27,18 @@ Actualiza esta sección cuando los socios decidan algo. No rellenes los pendient
 - Datos personales de clientes, incluidas las exportaciones de clientes o pedidos.
 - Mientras el repositorio sea público: proveedores, costes, márgenes ni estrategia.
 
+## Investigación de productos
+
+El repositorio incluye DROPSHIP INTELLIGENCE. Para buscar, analizar, comparar o descartar productos usa siempre sus comandos, aunque los socios lo pidan con otras palabras: `/discover`, `/analyze`, `/markets`, `/competitors`, `/suppliers`, `/profit`, `/test-plan` y `/weekly-report`. El manual para los socios es `MANUAL.md`.
+
+- Antes de investigar un producto, mira si ya está: `python -m dropship buscar "<nombre>"`.
+- Todo lo que averigües va a su ficha con su fuente, como dato, estimación o hipótesis. El formato está en `metodo/evidencia.md`.
+- Las cuentas y la nota las hace el programa. No las calcules a mano ni cambies valoraciones para que salga otro resultado.
+- Un anuncio activo no demuestra que sea rentable, y facturar no es ganar.
+- No rodees los bloqueos de las webs. Amazon y Reddit no permiten que Claude los lea. Las alternativas están en `metodo/fuentes.md`.
+- Si cambias `dropship/`, `config/` o un extractor, pasa las pruebas: `python -m unittest discover -s tests -t .`
+- La carpeta `investigacion/` no se sube mientras el repositorio sea público.
+
 ## Tienda de Shopify
 
 - Pide confirmación antes de publicar productos o temas, cambiar precios, contratar planes o apps, o activar anuncios.
