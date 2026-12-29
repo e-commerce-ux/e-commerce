@@ -1,0 +1,46 @@
+{%- comment -%}
+  Fresh Clean. Una reseña con fotos y vídeo. La usa la sección fc-opiniones.
+  photos: url^ancho^alto, separadas por ~
+{%- endcomment -%}
+{%- liquid
+  assign shots = photos | split: '~'
+  assign n_media = shots.size
+  if video != blank
+    assign n_media = n_media | plus: 1
+  endif
+-%}
+<article class="fc-op__item{% if extra %} fc-op__item--extra{% endif %}" data-stars="{{ stars }}"{% if shots.size > 0 %} data-photo{% endif %}{% if video != blank %} data-video{% endif %} {{ attrs }}>
+  {%- if n_media > 0 -%}
+    <button type="button" class="fc-op__media" data-fc-open aria-label="{{ st.open_label | escape }}">
+      {%- if video != blank -%}
+        {%- if poster != blank -%}
+          <img src="{{ poster | escape }}" alt="" loading="lazy">
+        {%- else -%}
+          <video data-fc-src="{{ video | escape }}#t=0.1" muted playsinline preload="metadata" tabindex="-1"></video>
+        {%- endif -%}
+        <svg class="fc-op__play" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#fff"/><path d="M19 15l15 9-15 9z" fill="#12343a"/></svg>
+      {%- else -%}
+        {%- assign p = shots[0] | split: '^' -%}
+        <img src="{{ p[0] | replace: 'width=1400', 'width=700' | escape }}" alt="{{ st.photo_alt | escape }}" loading="lazy" onerror="this.closest('.fc-op__media').hidden = true"{% if p[2] != blank %} width="{{ p[1] | escape }}" height="{{ p[2] | escape }}"{% endif %}>
+      {%- endif -%}
+      {%- if n_media > 1 -%}<span class="fc-op__plus" aria-hidden="true">+{{ n_media | minus: 1 }}</span>{%- endif -%}
+    </button>
+    <template>
+      {%- if video != blank -%}<video src="{{ video | escape }}"{% if poster != blank %} poster="{{ poster | escape }}"{% endif %} controls playsinline preload="metadata"></video>{%- endif -%}
+      {%- for s in shots -%}{%- assign p = s | split: '^' -%}<img src="{{ p[0] | escape }}" alt="{{ st.photo_alt | escape }}">{%- endfor -%}
+    </template>
+  {%- endif -%}
+  <div class="fc-op__body">
+    <p class="fc-op__who"><strong>{{ name | default: st.no_name | escape }}</strong>
+      {%- if badge == 'ok' and st.ok_label != blank -%}
+        <span class="fc-op__ok"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M6 10.300l2.800 2.800L14.200 7.500" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ st.ok_label | escape }}</span>
+      {%- elsif badge == 'imp' -%}
+        <span class="fc-op__small">{{ st.imp_label | default: 'Importada' | escape }}</span>
+      {%- endif -%}
+    </p>
+    {%- if st.show_date and date != blank -%}<p class="fc-op__small">{{ date | escape }}</p>{%- endif -%}
+    <span class="fc-stars" style="--fc-pct: {{ stars | times: 20 }}%" role="img" aria-label="{{ stars }} {{ st.of_five | escape }}"></span>
+    {%- if text != blank -%}<div class="fc-op__text">{{ text }}</div>{%- endif -%}
+    {%- if gift -%}<p class="fc-op__small">{{ st.gift_label | default: 'Recibió el producto gratis' | escape }}</p>{%- endif -%}
+  </div>
+</article>

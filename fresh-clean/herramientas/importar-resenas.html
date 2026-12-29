@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Importar reseñas · Fresh Clean</title>
+<style>
+  :root { --ink: #12343a; --soft: #f1f7f5; --line: #cfe0dc; --tint: #d9ece7; --bad: #9a2c12; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--soft); color: var(--ink); font: 17px/1.5 Jost, Futura, system-ui, sans-serif; }
+  main { max-width: 980px; margin: auto; padding: 40px 20px 80px; display: grid; gap: 20px; }
+  h1 { margin: 0; font-size: clamp(1.75rem, 5vw, 2.5rem); line-height: 1.1; }
+  h2 { margin: 0; font-size: 1.25rem; }
+  p, ol, ul { margin: 0; }
+  section { display: grid; gap: 14px; padding: 24px; background: #fff; border: 1px solid var(--line); border-radius: 18px; }
+  [hidden] { display: none !important; }
+  .small { font-size: .9rem; }
+  .bad { color: var(--bad); font-weight: 600; }
+  button, .file { justify-self: start; min-height: 46px; padding: 10px 22px; border: 1px solid var(--ink); border-radius: 40px; background: var(--ink); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  button.alt { background: #fff; color: var(--ink); }
+  button:disabled { opacity: .5; cursor: default; }
+  .file input { position: absolute; opacity: 0; pointer-events: none; }
+  :focus-visible, .file:focus-within { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .cols { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+  .cols label { display: grid; gap: 4px; }
+  select, input[type=url], textarea { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: inherit; font: inherit; }
+  textarea { min-height: 140px; font: 13px/1.5 ui-monospace, Menlo, monospace; }
+  fieldset { margin: 0; padding: 0; border: 0; display: grid; gap: 6px; }
+  legend { padding: 0; font-weight: 600; margin-bottom: 4px; }
+  .list { list-style: none; padding: 0; max-height: 560px; overflow: auto; border-top: 1px solid var(--line); }
+  .list li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .list li.off { opacity: .5; }
+  .list input[type=checkbox] { width: 20px; height: 20px; margin-top: 3px; }
+  .list .t { overflow-wrap: anywhere; }
+  .pics { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .pics img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; background: var(--tint); }
+  .vid { margin-top: 8px; display: grid; gap: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Importar reseñas</h1>
+    <p>Elige el CSV y sigue los pasos. El archivo no sale de tu ordenador.</p>
+  </header>
+
+  <section>
+    <h2>1. Elige el CSV</h2>
+    <label class="file"><input type="file" id="file" accept=".csv,.tsv,.txt,text/csv">Elegir archivo</label>
+    <p id="fileinfo" class="small" role="status"></p>
+  </section>
+
+  <section id="s2" hidden>
+    <h2>2. Revisa las reseñas</h2>
+    <details id="colbox"><summary>Columnas del archivo</summary>
+      <div class="cols" id="cols" style="margin-top:12px"></div>
+      <p class="small" id="mediacols" style="margin-top:10px"></p>
+    </details>
+    <fieldset id="origin"><legend>¿De dónde vienen?</legend>
+      <label><input type="radio" name="src" value="importada" checked> De AliExpress u otra tienda. Salen con la marca «Importada».</label>
+      <label><input type="radio" name="src" value="propia"> De clientes de Fresh Clean, exportadas de una app de reseñas.</label>
+      <p class="small" id="forced" hidden>El archivo tiene enlaces de AliExpress, así que salen como importadas.</p>
+    </fieldset>
+    <p id="summary"></p>
+    <p class="small">Desmarca las que sean de otro producto o tengan datos personales. Las de pocas estrellas también se importan.</p>
+    <ul class="list" id="list"></ul>
+  </section>
+
+  <section id="s3" hidden>
+    <h2>3. Prepara las fotos y los vídeos</h2>
+    <p>Se descargan en un ZIP, con las fotos ya reducidas. Usa solo las que tengáis permiso para publicar.</p>
+    <button id="media" type="button">Descargar fotos y vídeos</button>
+    <p id="mediainfo" role="status"></p>
+    <ul id="fails" class="small"></ul>
+    <ol id="upload" hidden>
+      <li>Abre el ZIP. En Shopify, entra en Contenido &gt; Archivos y sube todo lo que hay dentro, sin cambiar los nombres.</li>
+      <li id="vidstep" hidden>En cada vídeo subido, copia su enlace en Shopify y pégalo en su reseña, en el paso 2.</li>
+    </ol>
+  </section>
+
+  <section id="s4" hidden>
+    <h2>4. Pega el texto en Shopify</h2>
+    <p>Personalizar &gt; Página de producto &gt; Opiniones Fresh Clean &gt; Añadir bloque &gt; Reseñas importadas. Pégalo en «Texto del importador».</p>
+    <textarea id="out" readonly aria-label="Texto para Shopify"></textarea>
+    <button id="copy" type="button">Copiar el texto</button>
+    <p id="outinfo" class="small" role="status"></p>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const FIELDS = { stars: 'Estrellas', text: 'Opinión', title: 'Título', name: 'Nombre', date: 'Fecha' };
+const LOOK = {
+  stars: [/rating|\bstars?\b|\bscore\b|estrella|puntuacion|valoracion|\bnota\b|evaluation|buyer ?eval/, /count|total|average|date|media/],
+  title: [/title|titulo|heading/, /product|producto/],
+  date: [/date|fecha|created|\btime\b/, /updated|reply|respuesta/],
+  text: [/\bbody\b|feedback|content|comment|review ?text|\btext\b|texto|opinion|resena|comentario|\breview\b|\bmessage\b/, /date|fecha|title|titulo|\bid\b|image|photo|picture|foto|video|url|link|rating|count|name|email|reply|respuesta|additional|star/],
+  name: [/reviewer|author|nickname|buyer|\buser|usuario|\bname\b|nombre|autor|comprador|cliente|customer/, /product|producto|store|shop|email|variant|sku|country|pais|\bid\b|avatar|image|photo|eval|rating|feedback|url/],
+};
+const PIC = /\.(jpe?g|png|webp|avif|heic|gif|bmp)(?=$|[?_#/])|\/kf\//i, VID = /\.(mp4|mov|webm|m4v)(?=$|[?#])|video\.aliexpress/i;
+let head = [], rows = [], map = {}, mediaCols = [], reviews = [], ready = new Map();
+let links = {}; try { links = JSON.parse(localStorage.fcVideos || '{}'); } catch {}
+
+const pl = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/([a-z])(\d)/g, '$1 $2').replace(/[^a-z0-9]+/g, ' ').trim();
+const clean = (s) => (new DOMParser().parseFromString(String(s || ''), 'text/html').body.textContent || '').replace(/<[^>]*>/g, ' ').replace(/\|/g, '/').replace(/[\s\u0000-\u001f]+/g, ' ').trim();
+
+function parseCSV(t) {
+  const first = t.slice(0, 5000).replace(/"[^"]*"/g, '').split(/\r?\n/)[0];
+  const sep = [',', ';', '\t'].sort((a, b) => first.split(b).length - first.split(a).length)[0];
+  const all = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (q) { if (c === '"') { if (t[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"' && cell === '') q = true;
+    else if (c === sep) { row.push(cell); cell = ''; }
+    else if (c === '\n') { row.push(cell.replace(/\r$/, '')); all.push(row); row = []; cell = ''; }
+    else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); all.push(row); }
+  return all.filter((r) => r.some((c) => c.trim()));
+}
+function stars(v) {
+  v = String(v || '').trim();
+  const full = (v.match(/★|⭐/g) || []).length;
+  if (full) return full <= 5 ? full : 0;
+  const n = parseFloat((v.match(/\d+([.,]\d+)?/) || ['0'])[0].replace(',', '.'));
+  return Math.round(n > 5 && n <= 100 ? n / 20 : n > 100 ? 0 : n);
+}
+const MONTHS = ['jan|ene', 'feb', 'mar', 'apr|abr', 'may', 'jun', 'jul', 'aug|ago', 'sep', 'oct', 'nov', 'dec|dic'];
+function date(v) {
+  v = clean(v); const p = (n) => String(n).padStart(2, '0');
+  let m = v.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/);
+  if (m) return `${p(m[3])}/${p(m[2])}/${m[1]}`;
+  const y = v.match(/\b(20\d\d)\b/), d = v.replace(/20\d\d.*$/, ' ').match(/\b(\d{1,2})\b/) || v.match(/\b(\d{1,2})\b/);
+  const mo = MONTHS.findIndex((x) => new RegExp(`(^|[^a-z])(${x})`, 'i').test(v));
+  return y && d && mo >= 0 ? `${p(d[1])}/${p(mo + 1)}/${y[1]}` : v.slice(0, 24);
+}
+function name(v) {
+  v = clean(v).slice(0, 40);
+  if (!v || /aliexpress|shopper|anonym|anonim/i.test(v)) return 'Comprador';
+  const w = v.split(' ');
+  return w.length > 1 && !v.includes('*') ? `${w[0]} ${w[1][0].toUpperCase()}.` : v;
+}
+function urls(row) {
+  const pics = [], vids = [];
+  for (const c of mediaCols) for (let u of (row[c] || '').match(/(https?:)?\/\/[^\s"'<>,;|\\\]\)]+/g) || []) {
+    if (u.startsWith('//')) u = 'https:' + u;
+    u = u.replace(/^http:/, 'https:');
+    if (VID.test(u)) vids.push(u);
+    else if (PIC.test(u)) pics.push(u.replace(/(\.(?:jpe?g|png|webp))_.*$/i, '$1'));
+  }
+  return { pics: [...new Set(pics)].slice(0, 6), vids: [...new Set(vids)].slice(0, 1) };
+}
+function hash(s) {
+  let a = 0xdeadbeef, b = 0x41c6ce57;
+  for (const ch of s) { const c = ch.codePointAt(0); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
+  a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909);
+  b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+  return (b >>> 0).toString(16).padStart(8, '0') + (a >>> 0).toString(16).padStart(8, '0').slice(0, 4);
+}
+
+$('file').addEventListener('change', async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  e.target.value = '';
+  const buf = await f.arrayBuffer(), b = new Uint8Array(buf);
+  for (const s of ['s2', 's3', 's4']) $(s).hidden = true;
+  const say = (t, bad) => { $('fileinfo').textContent = t; $('fileinfo').className = 'small' + (bad ? ' bad' : ''); };
+  if (b[0] === 0x50 && b[1] === 0x4b) return say('Es un archivo de Excel. Ábrelo y guárdalo como CSV.', true);
+  let t; try { t = new TextDecoder(b[0] === 0xff && b[1] === 0xfe ? 'utf-16le' : 'utf-8', { fatal: true }).decode(buf); } catch { t = new TextDecoder('windows-1252').decode(buf); }
+  const all = parseCSV(t.replace(/^\ufeff/, ''));
+  if (all.length < 2) return say('No encuentro reseñas en ese archivo.', true);
+  head = all[0].map((h) => h.trim()); rows = all.slice(1); ready = new Map();
+  $('mediainfo').textContent = ''; $('fails').replaceChildren(); $('upload').hidden = true;
+  const names = head.map(norm); map = {};
+  for (const k of ['stars', 'title', 'date', 'text', 'name']) {
+    const [yes, no] = LOOK[k], used = Object.values(map);
+    map[k] = names.findIndex((n, i) => yes.test(n) && !no.test(n) && !used.includes(i));
+  }
+  mediaCols = head.map((_, i) => i).filter((i) => !/avatar|product|producto|profile|perfil|cover|portada|thumb|reply|flag|bandera/.test(names[i]) && rows.some((r) => PIC.test(r[i] || '') || VID.test(r[i] || '')));
+  const ali = /aliexpress|alicdn/i.test(t);
+  document.querySelector('[value=propia]').disabled = ali; $('forced').hidden = !ali;
+  document.querySelector('[value=importada]').checked = true;
+  say(`${f.name}: ${pl(rows.length, 'fila', 'filas')}.`);
+  $('cols').replaceChildren(...Object.entries(FIELDS).map(([k, label]) => {
+    const l = document.createElement('label'), s = document.createElement('select');
+    s.append(new Option('Ninguna', -1), ...head.map((h, i) => new Option(h || `Columna ${i + 1}`, i)));
+    s.value = map[k]; s.onchange = () => { map[k] = +s.value; build(); };
+    l.append(label, s); return l;
+  }));
+  $('mediacols').textContent = mediaCols.length ? 'Fotos y vídeos: ' + mediaCols.map((i) => head[i]).join(', ') + '.' : 'No hay columnas con fotos ni vídeos.';
+  $('s2').hidden = false; build();
+});
+document.querySelectorAll('[name=src]').forEach((r) => r.addEventListener('change', output));
+
+function build() {
+  const seen = new Set(), skip = { stars: 0, empty: 0, dup: 0 }; reviews = [];
+  for (const r of rows) {
+    const get = (k) => (map[k] >= 0 ? r[map[k]] || '' : '');
+    const s = stars(get('stars')), title = clean(get('title'));
+    let text = clean(get('text')); if (title && !text.toLowerCase().startsWith(title.toLowerCase())) text = [title.replace(/[.\s]+$/, ''), text].filter(Boolean).join('. ');
+    const { pics, vids } = urls(r);
+    if (s < 1 || s > 5) { skip.stars++; continue; }
+    if (!text && !pics.length && !vids.length) { skip.empty++; continue; }
+    const key = [clean(get('name')), get('date'), text, pics[0]].join('|').toLowerCase();
+    if (seen.has(key)) { skip.dup++; continue; } seen.add(key);
+    reviews.push({ on: true, s, text, name: name(get('name')), date: date(get('date')), pics, vid: vids[0] || '' });
+  }
+  reviews.sort((a, b) => (!!(b.vid || b.pics.length)) - (!!(a.vid || a.pics.length)));
+  const bad = map.stars < 0 || (map.text < 0 && !mediaCols.length) || !reviews.length;
+  $('colbox').open = bad;
+  const out = [skip.dup && pl(skip.dup, 'repetida', 'repetidas'), skip.empty && `${skip.empty} sin texto ni foto`, skip.stars && `${skip.stars} sin estrellas`].filter(Boolean);
+  $('summary').textContent = bad ? 'Elige arriba qué columna tiene las estrellas y cuál la opinión.'
+    : `${pl(reviews.length, 'reseña', 'reseñas')}, ${reviews.filter((x) => x.pics.length).length} con foto y ${reviews.filter((x) => x.vid).length} con vídeo.` + (out.length ? ` Fuera: ${out.join(', ')}.` : '');
+  $('summary').className = bad ? 'bad' : '';
+  $('list').replaceChildren(...reviews.map((x) => {
+    const li = document.createElement('li'), c = document.createElement('input'), d = document.createElement('div'), t = document.createElement('p'), h = document.createElement('p');
+    c.type = 'checkbox'; c.checked = true; c.setAttribute('aria-label', `Importar la reseña de ${x.name}`);
+    c.onchange = () => { x.on = c.checked; li.classList.toggle('off', !x.on); output(); };
+    h.innerHTML = '<strong></strong> <span class="small"></span>'; h.firstChild.textContent = `${'★'.repeat(x.s)}${'☆'.repeat(5 - x.s)} ${x.name}`; h.lastChild.textContent = x.date;
+    t.className = 't'; t.textContent = x.text; d.append(h, t);
+    if (x.pics.length) { const p = document.createElement('div'); p.className = 'pics'; p.append(...x.pics.map((u) => Object.assign(new Image(), { loading: 'lazy', alt: '', src: u }))); d.append(p); }
+    if (x.vid) {
+      const l = document.createElement('label'), i = document.createElement('input'); l.className = 'vid small';
+      i.type = 'url'; i.placeholder = 'https://cdn.shopify.com/videos/…'; i.value = links[x.vid] || '';
+      i.oninput = () => { links[x.vid] = i.value.trim(); try { localStorage.fcVideos = JSON.stringify(links); } catch {} output(); };
+      l.append(`Enlace en Shopify del vídeo ${vidName(x.vid)}`, i); d.append(l);
+    }
+    li.append(c, d); return li;
+  }));
+  $('s3').hidden = bad || !reviews.some((x) => x.pics.length || x.vid);
+  $('s4').hidden = bad;
+  output();
+}
+const picName = (u) => `fc-resena-${hash(u)}.jpg`;
+const vidName = (u) => `fc-resena-${hash(u)}.${(u.match(/\.(mov|webm|m4v)(?=$|[?#])/i) || [0, 'mp4'])[1].toLowerCase()}`;
+const goodLink = (l) => /^https:\/\/cdn\.shopify\.com\/[^\s|]+$/.test(l || '');
+
+function output() {
+  const src = document.querySelector('[name=src]:checked').value, on = reviews.filter((x) => x.on);
+  let noPic = 0, noVid = 0, gone = 0;
+  const lines = on.map((x) => {
+    const pics = x.pics.filter((u) => ready.has(u)).map((u) => { const r = ready.get(u); return `${picName(u)}:${r.w}x${r.h}`; });
+    const vid = goodLink(links[x.vid]) ? links[x.vid] : '';
+    if (x.pics.length > pics.length) noPic++;
+    if (x.vid && !vid) noVid++;
+    if (!x.text && !pics.length && !vid) { gone++; return ''; }
+    return [x.s, src, x.name, x.date, pics.join(','), vid, x.text, '.'].join('|');
+  }).filter(Boolean);
+  $('out').value = lines.join('\n');
+  const kb = Math.ceil(new Blob([$('out').value]).size / 1024);
+  $('outinfo').textContent = [`${pl(lines.length, 'reseña', 'reseñas')}, ${kb} KB.`,
+    noPic && (ready.size ? `${noPic} sin alguna de sus fotos.` : `${noPic} todavía sin sus fotos: haz antes el paso 3.`), noVid && `${noVid} todavía sin el enlace de su vídeo.`, gone && pl(gone, 'no sale porque solo tenía foto o vídeo.', 'no salen porque solo tenían foto o vídeo.'),
+    lines.length > 100 && 'La sección enseña 100 como máximo. Puedes subirlo a 250 en sus ajustes.', kb > 300 && 'Es mucho texto para Shopify: desmarca algunas.'].filter(Boolean).join(' ');
+  $('copy').disabled = !lines.length;
+}
+
+async function photo(u) {
+  const r = await fetch(u, { referrerPolicy: 'no-referrer' }); if (!r.ok) throw 0;
+  const bmp = await createImageBitmap(await r.blob()), k = Math.min(1, 1400 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height); bmp.close();
+  const blob = await new Promise((ok) => c.toBlob(ok, 'image/jpeg', 0.84));
+  return { w: c.width, h: c.height, name: picName(u), data: new Uint8Array(await blob.arrayBuffer()) };
+}
+async function video(u) {
+  const r = await fetch(u, { referrerPolicy: 'no-referrer' }); if (!r.ok) throw 0;
+  return { name: vidName(u), data: new Uint8Array(await r.arrayBuffer()) };
+}
+const CRC = Uint32Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+function zip(files) {
+  const enc = new TextEncoder(), parts = [], dir = []; let at = 0;
+  for (const f of files) {
+    let c = 0xffffffff; for (const x of f.data) c = CRC[(c ^ x) & 255] ^ (c >>> 8); c = (c ^ 0xffffffff) >>> 0;
+    const n = enc.encode(f.name), size = f.data.length;
+    const h = new DataView(new ArrayBuffer(30)); h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(12, 0x21, true); h.setUint32(14, c, true); h.setUint32(18, size, true); h.setUint32(22, size, true); h.setUint16(26, n.length, true);
+    const d = new DataView(new ArrayBuffer(46)); d.setUint32(0, 0x02014b50, true); d.setUint16(4, 20, true); d.setUint16(6, 20, true); d.setUint16(14, 0x21, true); d.setUint32(16, c, true); d.setUint32(20, size, true); d.setUint32(24, size, true); d.setUint16(28, n.length, true); d.setUint32(42, at, true);
+    parts.push(h, n, f.data); dir.push(d, n); at += 30 + n.length + size;
+  }
+  const len = dir.reduce((s, x) => s + x.byteLength, 0), end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, len, true); end.setUint32(16, at, true);
+  return new Blob([...parts, ...dir, end], { type: 'application/zip' });
+}
+$('media').addEventListener('click', async () => {
+  const on = reviews.filter((x) => x.on), jobs = [...new Set(on.flatMap((x) => x.pics))].map((u) => [u, photo]).concat([...new Set(on.map((x) => x.vid).filter(Boolean))].map((u) => [u, video]));
+  if (!jobs.length) { $('mediainfo').textContent = 'Las reseñas marcadas no tienen fotos ni vídeos.'; return; }
+  const total = jobs.length, files = [], fails = []; let n = 0;
+  $('media').disabled = true;
+  await Promise.all(Array.from({ length: 5 }, async () => {
+    for (let j; (j = jobs.shift());) {
+      const [u, get] = j;
+      try { const r = await get(u); files.push(r); if (r.w) ready.set(u, { w: r.w, h: r.h }); } catch { fails.push(j); }
+      $('mediainfo').textContent = `Descargando ${++n} de ${total}…`;
+    }
+  }));
+  $('media').disabled = false;
+  if (files.length) {
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(zip(files)), download: 'resenas-fotos-y-videos.zip' });
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  }
+  $('mediainfo').textContent = `${pl(files.length, 'archivo descargado', 'archivos descargados')} de ${total}.` + (fails.length ? ' Estos no se han podido descargar solos:' : '');
+  $('fails').replaceChildren(...fails.map(([u, get]) => {
+    const li = document.createElement('li'), a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noreferrer noopener';
+    a.textContent = get === video ? `Vídeo ${vidName(u)}` : 'Foto'; li.append(a, get === video ? ': ábrelo, guárdalo y súbelo a Shopify.' : ': su reseña saldrá sin esta foto.'); return li;
+  }));
+  $('upload').hidden = false; $('vidstep').hidden = !on.some((x) => x.vid);
+  output();
+});
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('out').value); } catch { $('out').select(); document.execCommand('copy'); }
+  $('copy').textContent = 'Copiado'; setTimeout(() => { $('copy').textContent = 'Copiar el texto'; }, 2000);
+});
+</script>
+</body>
+</html>

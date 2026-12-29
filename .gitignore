@@ -10,6 +10,11 @@
 customers_export*.csv
 orders_export*.csv
 
+# Reseñas descargadas: llevan nombres y fotos de personas
+fresh-clean/herramientas/*.csv
+fresh-clean/herramientas/*.zip
+resenas-fotos-y-videos*.zip
+
 # Sistema y dependencias
 node_modules/
 .shopify/

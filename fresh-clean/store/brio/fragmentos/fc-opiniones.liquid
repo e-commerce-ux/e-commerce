@@ -1,6 +1,7 @@
 {%- comment -%}
   Fresh Clean. Sección de opiniones.
-  Una sola lista, sin pestañas: opiniones de clientes y, debajo, datos externos con su nota de origen.
+  Una sola lista, sin pestañas: reseñas de clientes, reseñas importadas (con su marca) y datos externos con su nota de origen.
+  Las importadas se pegan en el bloque "Reseñas importadas" con el texto que prepara el importador (fresh-clean/herramientas).
   Los externos se quitan cuando una app publica opiniones, igual que en las estrellas del título. Las medias no se mezclan.
   Textos, colores y tamaños: ajustes de esta sección.
   Números externos y estrellas: Ajustes del tema > Opiniones Fresh Clean.
@@ -25,32 +26,178 @@
     assign s_avg = s_sum | times: 1.0 | divided_by: s_total | round: 1
   endif
 
+  assign st = section.settings
   assign seen = '||'
-  assign ok_ids = ','
   assign o_total = 0
   assign o_sum = 0
   assign o_all = ''
+  assign i_total = 0
+  assign i_sum = 0
+  assign i_all = ''
+  assign n_shown = 0
+  assign n_photo = 0
+  assign n_video = 0
+  assign star_set = ''
   assign has_app = false
-  for block in section.blocks
-    if block.type == '@app'
-      assign has_app = true
-    elsif block.type == 'opinion'
-      assign body = block.settings.text | strip_html | strip | downcase
+-%}
+{%- capture cards -%}
+  {%- for block in section.blocks -%}
+    {%- liquid
+      if block.type == '@app'
+        assign has_app = true
+      endif
+      if block.type != 'opinion'
+        continue
+      endif
+      assign b = block.settings
+      assign body = b.text | strip_html | strip | downcase
       assign key = '||' | append: body | append: '||'
-      unless body == blank or block.settings.stars == 0 or seen contains key
-        assign seen = seen | append: body | append: '||'
-        assign ok_ids = ok_ids | append: block.id | append: ','
+      if body == blank or b.stars == 0 or seen contains key
+        continue
+      endif
+      assign seen = seen | append: body | append: '||'
+      assign photos = ''
+      assign video = ''
+      assign poster = ''
+      if b.photo_ok
+        for i in (1..4)
+          assign pid = 'photo_' | append: i
+          if i == 1
+            assign pid = 'photo'
+          endif
+          assign img = b[pid]
+          if img != blank
+            assign u = img | image_url: width: 1400
+            assign photos = photos | append: '~' | append: u | append: '^' | append: img.width | append: '^' | append: img.height
+          endif
+        endfor
+        assign photos = photos | remove_first: '~'
+        if b.video != blank
+          assign v_h = 9999
+          for source in b.video.sources
+            if source.format != 'mp4'
+              continue
+            endif
+            assign better = false
+            if video == blank or v_h > 720 and source.height < v_h
+              assign better = true
+            elsif source.height <= 720 and source.height > v_h
+              assign better = true
+            endif
+            if better
+              assign video = source.url
+              assign v_h = source.height
+            endif
+          endfor
+          assign poster = b.video.preview_image | image_url: width: 700
+        endif
+      endif
+      assign badge = ''
+      if b.imported
+        assign badge = 'imp'
+        assign i_total = i_total | plus: 1
+        assign i_sum = i_sum | plus: b.stars
+        assign i_all = i_all | append: b.stars | append: ','
+      else
+        if b.verified
+          assign badge = 'ok'
+        endif
         assign o_total = o_total | plus: 1
-        assign o_sum = o_sum | plus: block.settings.stars
-        assign o_all = o_all | append: block.settings.stars | append: ','
-      endunless
-    endif
-  endfor
-  assign o_list = o_all | split: ','
-
+        assign o_sum = o_sum | plus: b.stars
+        assign o_all = o_all | append: b.stars | append: ','
+      endif
+      assign n_shown = n_shown | plus: 1
+      assign star_set = star_set | append: b.stars | append: ','
+      if photos != blank
+        assign n_photo = n_photo | plus: 1
+      endif
+      if video != blank
+        assign n_video = n_video | plus: 1
+      endif
+      assign extra = false
+      if n_shown > st.first_items
+        assign extra = true
+      endif
+      render 'fc-resena', st: st, stars: b.stars, name: b.name, date: b.date, text: b.text, photos: photos, video: video, poster: poster, badge: badge, gift: b.gift, extra: extra, attrs: block.shopify_attributes
+    -%}
+  {%- endfor -%}
+  {%- for block in section.blocks -%}
+    {%- liquid
+      if block.type != 'importadas'
+        continue
+      endif
+      assign rows = block.settings.data | newline_to_br | split: '<br />'
+      for row in rows
+        if n_shown >= st.max_items
+          break
+        endif
+        assign f = row | strip | split: '|'
+        assign stars = f[0] | plus: 0
+        if f.size != 8 or stars < 1 or stars > 5
+          continue
+        endif
+        assign photos = ''
+        assign video = ''
+        if block.settings.media_ok
+          assign names = f[4] | split: ','
+          for nm in names
+            assign parts_nm = nm | strip | split: ':'
+            if parts_nm[0] == blank or parts_nm[0] contains '/'
+              continue
+            endif
+            assign size = parts_nm[1] | split: 'x'
+            assign u = parts_nm[0] | file_url
+            if u contains '?'
+              assign u = u | append: '&width=1400'
+            else
+              assign u = u | append: '?width=1400'
+            endif
+            assign photos = photos | append: '~' | append: u | append: '^' | append: size[0] | append: '^' | append: size[1]
+          endfor
+          assign photos = photos | remove_first: '~'
+          assign v = f[5] | strip
+          if v contains 'https://cdn.shopify.com/'
+            assign video = v
+          endif
+        endif
+        if f[6] == blank and photos == blank and video == blank
+          continue
+        endif
+        assign text = ''
+        if f[6] != blank
+          assign text = f[6] | escape | prepend: '<p>' | append: '</p>'
+        endif
+        if f[1] == 'propia'
+          assign badge = ''
+          assign o_total = o_total | plus: 1
+          assign o_sum = o_sum | plus: stars
+          assign o_all = o_all | append: stars | append: ','
+        else
+          assign badge = 'imp'
+          assign i_total = i_total | plus: 1
+          assign i_sum = i_sum | plus: stars
+          assign i_all = i_all | append: stars | append: ','
+        endif
+        assign n_shown = n_shown | plus: 1
+        assign star_set = star_set | append: stars | append: ','
+        if photos != blank
+          assign n_photo = n_photo | plus: 1
+        endif
+        if video != blank
+          assign n_video = n_video | plus: 1
+        endif
+        assign extra = false
+        if n_shown > st.first_items
+          assign extra = true
+        endif
+        render 'fc-resena', st: st, stars: stars, name: f[2], date: f[3], text: text, photos: photos, video: video, poster: '', badge: badge, gift: false, extra: extra, attrs: ''
+      endfor
+    -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- liquid
   assign app_total = product.metafields.reviews.rating_count.value | default: 0
   assign own_total = o_total | plus: app_total
-  assign st = section.settings
   assign show_ext = false
   if s_total > 0
     if app_total == 0 or st.keep_ext
@@ -68,11 +215,31 @@
   endif
   assign note = note | replace: '[fecha]', s_date | replace: '[plataforma]', platform | replace: '[similares]', s_similar | replace: '[total]', s_total | replace: '[nota]', s_avg_text
 
+  comment
+    Resumen de la lista: con las de clientes si las hay. Si no, y si tampoco salen los datos externos, con las importadas.
+  endcomment
+  assign h_total = o_total
+  assign h_sum = o_sum
+  assign h_all = o_all
+  assign h_word = st.word_many
+  assign h_mark = ''
+  if o_total == 1
+    assign h_word = st.word_one
+  endif
+  if o_total == 0 and show_ext == false and i_total > 0
+    assign h_total = i_total
+    assign h_sum = i_sum
+    assign h_all = i_all
+    assign h_word = st.ext_word
+    assign h_mark = '* '
+  endif
+  assign h_list = h_all | split: ','
+
   assign star_color = settings.fc_star_color | default: settings.star_color | default: '#12343a'
   assign star_empty = settings.fc_star_empty | default: '#c3d3d0'
 -%}
 <div class="section color-{{ st.color_scheme }}" style="--pt: {{ st.padding }}px; --pb: {{ st.padding }}px">
-  <div class="container fc-op fc-op--{{ st.button_style }}{% if settings.fc_star_shape == 'heart' %} fc-heart{% endif %}" id="opiniones" style="--fc-star: {{ star_color }}; --fc-star-empty: {{ star_empty }}; --fc-big: {{ st.star_big }}px; --fc-small: {{ st.star_small }}px; --fc-title: {{ st.title_size }}px; --fc-text: {{ st.text_scale }}%; --fc-cols: {{ st.columns }}; --fc-radius: {{ st.radius }}px; --fc-tab: {{ st.tab_bg }}; --fc-tab-text: {{ st.tab_text }}; --fc-bar: {{ st.bar_fill }}; --fc-track: {{ st.bar_track }}; --fc-card: {{ st.card_bg }}; --fc-card-text: {{ st.card_text }}; --fc-line: {{ st.card_border }}; --fc-ok: {{ st.ok_color }}; --fc-btn: {{ st.button_color }}; --fc-btn-text: {{ st.button_text }}">
+  <div class="container fc-op fc-op--{{ st.button_style }}{% if settings.fc_star_shape == 'heart' %} fc-heart{% endif %}{% if o_total > 0 %} fc-op--own{% endif %}" id="opiniones" style="--fc-star: {{ star_color }}; --fc-star-empty: {{ star_empty }}; --fc-big: {{ st.star_big }}px; --fc-small: {{ st.star_small }}px; --fc-title: {{ st.title_size }}px; --fc-text: {{ st.text_scale }}%; --fc-cols: {{ st.columns }}; --fc-radius: {{ st.radius }}px; --fc-tab: {{ st.tab_bg }}; --fc-tab-text: {{ st.tab_text }}; --fc-bar: {{ st.bar_fill }}; --fc-track: {{ st.bar_track }}; --fc-card: {{ st.card_bg }}; --fc-card-text: {{ st.card_text }}; --fc-line: {{ st.card_border }}; --fc-ok: {{ st.ok_color }}; --fc-btn: {{ st.button_color }}; --fc-btn-text: {{ st.button_text }}">
     {%- if st.heading != blank -%}<h2 class="fc-op__title">{{ st.heading | escape }}</h2>{%- endif -%}
     {%- if st.intro != blank -%}<div class="fc-op__intro">{{ st.intro }}</div>{%- endif -%}
 
@@ -99,33 +266,31 @@
             <div class="fc-op__card">{% if st.bad_title != blank %}<h3>{{ st.bad_title | escape }}</h3>{% endif %}{{ st.bad }}</div>
           {%- endif -%}
         </div>
-        <div class="fc-op__small fc-op__note">{{ note }}</div>
       </div>
     {%- endif -%}
 
     {%- assign can_write = false -%}{%- if st.write_url != blank and st.write_label != blank -%}{%- assign can_write = true -%}{%- endif -%}
-    {%- if own_total > 0 or has_app or can_write or show_ext == false -%}
+    {%- if n_shown > 0 or has_app or can_write or show_ext == false -%}
     <div class="fc-op__own">
-      {%- if o_total > 0 or can_write -%}
+      {%- if h_total > 0 or can_write -%}
         <div class="fc-op__head">
-          {%- if o_total > 0 -%}
-            {%- assign o_avg = o_sum | times: 1.0 | divided_by: o_total | round: 1 -%}
+          {%- if h_total > 0 -%}
+            {%- assign h_avg = h_sum | times: 1.0 | divided_by: h_total | round: 1 -%}
             <details class="fc-op__dist">
               <summary>
-                <span class="fc-stars" style="--fc-pct: {{ o_avg | times: 20 }}%" aria-hidden="true"></span>
-                <strong>{{ o_avg | replace: '.', ',' }} {{ st.of_five | escape }}</strong>
-                <span class="fc-op__count">{{ o_total }} {% if o_total == 1 %}{{ st.word_one | escape }}{% else %}{{ st.word_many | escape }}{% endif %}
+                <span class="fc-stars" style="--fc-pct: {{ h_avg | times: 20 }}%" aria-hidden="true"></span>
+                <strong>{{ h_avg | replace: '.', ',' }} {{ st.of_five | escape }}</strong>
+                <span class="fc-op__count">{{ h_total }} {{ h_word | escape }}
                 <svg class="fc-op__chevron" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 7l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               </summary>
-              <fieldset class="fc-op__bars"><legend class="visually-hidden">{{ st.filter_legend | escape }}</legend>
+              <ul class="fc-op__bars" aria-label="{{ st.ext_bars | escape }}">
                 {%- for i in (1..5) reversed -%}
                   {%- assign n = 0 -%}
-                  {%- for x in o_list -%}{%- assign v = x | plus: 0 -%}{%- if v == i -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
-                  {%- assign w = n | times: 100.0 | divided_by: o_total | round: 1 -%}
-                  <label class="fc-op__row"><input type="radio" name="fc-op-{{ section.id }}" value="{{ i }}"{% if n == 0 %} disabled{% endif %}><span class="fc-op__n">{{ i }}<span class="fc-stars fc-stars--one" aria-hidden="true"></span><span class="visually-hidden">{{ st.of_five | escape }}</span></span><span class="fc-op__bar" aria-hidden="true"><i style="width: {{ w }}%"></i></span><span>{{ n }}</span></label>
+                  {%- for x in h_list -%}{%- assign v = x | plus: 0 -%}{%- if v == i -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+                  {%- assign w = n | times: 100.0 | divided_by: h_total | round: 1 -%}
+                  <li class="fc-op__row"><span class="fc-op__n">{{ i }}<span class="fc-stars fc-stars--one" aria-hidden="true"></span><span class="visually-hidden">{{ st.of_five | escape }}</span></span><span class="fc-op__bar" aria-hidden="true"><i style="width: {{ w }}%"></i></span><span>{{ n }}</span></li>
                 {%- endfor -%}
-                <label class="fc-op__all"><input type="radio" name="fc-op-{{ section.id }}" value="0" checked><span>{{ st.all_label | escape }}</span></label>
-              </fieldset>
+              </ul>
             </details>
           {%- endif -%}
           {%- if can_write -%}
@@ -134,35 +299,44 @@
         </div>
       {%- endif -%}
 
-      {%- if o_total > 0 -%}
-        <div class="fc-op__list">
-          {%- for block in section.blocks -%}
-            {%- assign id_key = ',' | append: block.id | append: ',' -%}
-            {%- if block.type == 'opinion' and ok_ids contains id_key -%}
-              <article class="fc-op__item" data-stars="{{ block.settings.stars }}" {{ block.shopify_attributes }}>
-                {%- if block.settings.photo != blank and block.settings.photo_ok -%}
-                  {{ block.settings.photo | image_url: width: 800 | image_tag: loading: 'lazy', widths: '300, 500, 800', sizes: '(min-width: 990px) 380px, (min-width: 600px) 45vw, 92vw', alt: st.photo_alt }}
-                {%- endif -%}
-                <div class="fc-op__body">
-                  <p class="fc-op__who"><strong>{{ block.settings.name | default: st.no_name | escape }}</strong>
-                    {%- if block.settings.verified and st.ok_label != blank -%}
-                      <span class="fc-op__ok"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M6 10.300l2.800 2.800L14.200 7.500" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ st.ok_label | escape }}</span>
-                    {%- endif -%}
-                  </p>
-                  {%- if st.show_date and block.settings.date != blank -%}<p class="fc-op__small">{{ block.settings.date | escape }}</p>{%- endif -%}
-                  <span class="fc-stars" style="--fc-pct: {{ block.settings.stars | times: 20 }}%" role="img" aria-label="{{ block.settings.stars }} {{ st.of_five | escape }}"></span>
-                  <div class="fc-op__text">{{ block.settings.text }}</div>
-                  {%- if block.settings.gift -%}<p class="fc-op__small">{{ st.gift_label | default: 'Recibió el producto gratis' | escape }}</p>{%- endif -%}
-                </div>
-              </article>
-            {%- endif -%}
-          {%- endfor -%}
-        </div>
+      {%- if n_shown > 0 -%}
+        {%- if st.show_filters and n_shown > 3 -%}
+          <div class="fc-op__chips" role="group" aria-label="{{ st.filter_legend | escape }}">
+            <button type="button" data-fc-filter="" aria-pressed="true">{{ st.f_all | escape }}</button>
+            {%- if n_photo > 0 -%}<button type="button" data-fc-filter="photo" aria-pressed="false">{{ st.f_photo | escape }}</button>{%- endif -%}
+            {%- if n_video > 0 -%}<button type="button" data-fc-filter="video" aria-pressed="false">{{ st.f_video | escape }}</button>{%- endif -%}
+            {%- for i in (1..5) reversed -%}
+              {%- assign k = i | append: ',' -%}
+              {%- if star_set contains k -%}<button type="button" data-fc-filter="{{ i }}" aria-pressed="false">{{ i }}<span class="fc-stars fc-stars--one" aria-hidden="true"></span><span class="visually-hidden">{{ st.of_five | escape }}</span></button>{%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+        <div class="fc-op__list" data-filter="">{{ cards }}</div>
+        {%- if n_shown > st.first_items -%}
+          <button type="button" class="fc-op__write fc-op__more" data-fc-more>{{ st.more_label | default: 'Ver más' | escape }}</button>
+        {%- endif -%}
+        {%- if n_photo > 0 or n_video > 0 -%}
+          <dialog class="fc-op__box" aria-label="{{ st.open_label | escape }}">
+            <button type="button" class="fc-op__x" data-fc-close aria-label="{{ st.close_label | escape }}"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+            <div class="fc-op__stage"><div class="fc-op__full"></div>
+              <button type="button" class="fc-op__x fc-op__x--prev" data-fc-go="-1" aria-label="{{ st.prev_label | escape }}"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M13 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <button type="button" class="fc-op__x fc-op__x--next" data-fc-go="1" aria-label="{{ st.next_label | escape }}"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+            <div class="fc-op__side"></div>
+          </dialog>
+        {%- endif -%}
       {%- elsif has_app == false and show_ext == false -%}
         <div class="fc-op__empty">{{ st.empty_text }}</div>
       {%- endif -%}
       {%- for block in section.blocks -%}{%- if block.type == '@app' -%}{% render block %}{%- endif -%}{%- endfor -%}
     </div>
+    {%- endif -%}
+
+    {%- if show_ext or i_total > 0 -%}
+      <div class="fc-op__small fc-op__note">
+        {%- if show_ext -%}{{ note }}{%- endif -%}
+        {%- if i_total > 0 -%}<p>{{ h_mark }}{{ st.imp_note | default: 'Las opiniones marcadas como importadas son de compradores en otro comercio online.' | escape }}</p>{%- endif -%}
+      </div>
     {%- endif -%}
 
     {%- if st.process != blank and own_total > 0 -%}
@@ -174,15 +348,15 @@
 {% stylesheet %}
   .fc-op { scroll-margin-top: calc(var(--header-h, 70px) + 1.5rem); display: grid; gap: 24px; }
   .fc-op p, .fc-op h2, .fc-op h3, .fc-op ul { margin: 0; }
-  .fc-op fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
   .fc-op__title { font-size: clamp(min(1.75rem, var(--fc-title)), 1rem + 3.5vw, var(--fc-title)); }
   .fc-op__intro { max-width: 46rem; }
   .fc-op__intro, .fc-op__own, .fc-op__ext, .fc-op__how { font-size: var(--fc-text); }
   .fc-op__small { font-size: 0.875em; opacity: 0.85; }
 
   .fc-op__own, .fc-op__ext { display: grid; gap: 24px; }
-  .fc-op:has(.fc-op__list) > .fc-op__ext { order: 1; }
-  .fc-op > .fc-op__how { order: 2; }
+  .fc-op--own > .fc-op__ext { order: 1; }
+  .fc-op > .fc-op__note { order: 2; }
+  .fc-op > .fc-op__how { order: 3; }
   .fc-op__empty { max-width: 34rem; font-size: 1.0625em; }
   .fc-op__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 24px; }
   .fc-op__dist { flex: 0 1 auto; min-width: min(100%, 24rem); }
@@ -201,28 +375,45 @@
   .fc-op__row > :last-child { text-align: end; }
   .fc-op__bar { height: 10px; border-radius: 99px; background: var(--fc-track); overflow: hidden; }
   .fc-op__bar i { display: block; height: 100%; background: var(--fc-bar); }
-  label.fc-op__row { min-height: 44px; margin-inline: -10px; padding-inline: 10px; border-radius: 10px; cursor: pointer; }
-  label.fc-op__row:has(input:checked) { background: var(--fc-tab); color: var(--fc-tab-text); font-weight: 700; }
-  label.fc-op__row:has(input:checked) .fc-op__bar { background: var(--fc-card); }
-  label.fc-op__row:has(input:disabled) { opacity: 0.5; cursor: default; }
-  label.fc-op__row input, .fc-op__all input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
-  .fc-op__all { position: relative; display: flex; align-items: center; width: fit-content; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-  .fc-op__all:has(input:checked) { visibility: hidden; }
-
-  .fc-op__own:has(.fc-op__row input[value='5']:checked) .fc-op__item:not([data-stars='5']),
-  .fc-op__own:has(.fc-op__row input[value='4']:checked) .fc-op__item:not([data-stars='4']),
-  .fc-op__own:has(.fc-op__row input[value='3']:checked) .fc-op__item:not([data-stars='3']),
-  .fc-op__own:has(.fc-op__row input[value='2']:checked) .fc-op__item:not([data-stars='2']),
-  .fc-op__own:has(.fc-op__row input[value='1']:checked) .fc-op__item:not([data-stars='1']) { display: none; }
+  .fc-op__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fc-op__chips button { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 16px; border: 1px solid var(--fc-line); border-radius: 40px; background: var(--fc-card); color: var(--fc-card-text); font: inherit; cursor: pointer; }
+  .fc-op__chips button[aria-pressed='true'] { background: var(--fc-tab); border-color: var(--fc-tab-text); color: var(--fc-tab-text); font-weight: 700; }
+  .fc-op__list[data-filter='']:not(.is-all) .fc-op__item--extra,
+  .fc-op__list[data-filter='photo'] .fc-op__item:not([data-photo]),
+  .fc-op__list[data-filter='video'] .fc-op__item:not([data-video]),
+  .fc-op__list[data-filter='5'] .fc-op__item:not([data-stars='5']),
+  .fc-op__list[data-filter='4'] .fc-op__item:not([data-stars='4']),
+  .fc-op__list[data-filter='3'] .fc-op__item:not([data-stars='3']),
+  .fc-op__list[data-filter='2'] .fc-op__item:not([data-stars='2']),
+  .fc-op__list[data-filter='1'] .fc-op__item:not([data-stars='1']),
+  .fc-op__list.is-all ~ .fc-op__more, .fc-op__list:not([data-filter='']) ~ .fc-op__more { display: none; }
+  .fc-op__more { justify-self: center; background: none; font: inherit; font-weight: 700; cursor: pointer; }
 
   .fc-op__list { columns: var(--fc-cols) 16rem; column-gap: 16px; }
   .fc-op__item { break-inside: avoid; margin-bottom: 16px; border: 1px solid var(--fc-line); border-radius: var(--fc-radius); background: var(--fc-card); color: var(--fc-card-text); overflow: hidden; }
-  .fc-op__item img { display: block; width: 100%; height: auto; }
+  .fc-op__media { position: relative; display: block; width: 100%; padding: 0; border: 0; background: var(--fc-track); cursor: pointer; }
+  .fc-op__media[hidden] { display: none; }
+  .fc-op__media img, .fc-op__media video { display: block; width: 100%; height: auto; max-height: 460px; object-fit: cover; }
+  .fc-op__media video { aspect-ratio: 4 / 5; pointer-events: none; }
+  .fc-op__play { position: absolute; inset: 0; margin: auto; }
+  .fc-op__plus { position: absolute; right: 10px; bottom: 10px; padding: 3px 10px; border-radius: 20px; background: #fff; color: #12343a; font-size: 0.875rem; font-weight: 700; }
+  .fc-op__box { width: min(960px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 0; border-radius: var(--fc-radius); background: var(--fc-card); color: var(--fc-card-text); overflow: auto; }
+  .fc-op__box::backdrop { background: rgb(0 0 0 / 0.7); }
+  .fc-op__box[open] { display: grid; }
+  .fc-op__stage { position: relative; min-width: 0; background: #0d2226; }
+  .fc-op__full { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .fc-op__full::-webkit-scrollbar { display: none; }
+  .fc-op__full > * { flex: 0 0 100%; width: 100%; height: min(70dvh, 640px); object-fit: contain; scroll-snap-align: center; }
+  .fc-op__x { position: absolute; z-index: 1; top: 10px; right: 10px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #12343a; cursor: pointer; }
+  .fc-op__x--prev, .fc-op__x--next { top: calc(50% - 22px); }
+  .fc-op__x--prev { right: auto; left: 10px; }
+  .is-one > .fc-op__stage > .fc-op__x { display: none; }
+  @media (min-width: 800px) { .fc-op__box[open] { grid-template-columns: 1.6fr 1fr; } .fc-op__side { padding-top: 44px; } }
   .fc-op__body { display: grid; gap: 8px; padding: 20px; }
   .fc-op__who { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; }
   .fc-op__ok { display: inline-flex; align-items: center; gap: 5px; font-size: 0.875em; }
   .fc-op__ok svg { color: var(--fc-ok); }
-  .fc-op__item .fc-stars { font-size: var(--fc-small); }
+  .fc-op__body .fc-stars { font-size: var(--fc-small); }
   .fc-op__text { overflow-wrap: anywhere; }
 
   .fc-op__cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
@@ -238,8 +429,56 @@
 
   .fc-op__how summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; text-decoration: underline; text-underline-offset: 3px; }
   .fc-op__how div { max-width: 46rem; }
-  .fc-op__row:has(input:focus-visible), .fc-op__all:has(input:focus-visible), .fc-op__write:focus-visible, .fc-op summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .fc-op__write:focus-visible, .fc-op__media:focus-visible, .fc-op__x:focus-visible, .fc-op__chips button:focus-visible, .fc-op summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 {% endstylesheet %}
+
+{% javascript %}
+  (() => {
+    if (window.fcOpiniones) return;
+    window.fcOpiniones = true;
+    const seen = new IntersectionObserver((list) => list.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.src = e.target.dataset.fcSrc;
+      seen.unobserve(e.target);
+    }), { rootMargin: '300px' });
+    const watch = () => document.querySelectorAll('video[data-fc-src]:not([src])').forEach((v) => seen.observe(v));
+    const empty = (box) => box.querySelectorAll('.fc-op__full, .fc-op__side').forEach((n) => n.replaceChildren());
+    document.addEventListener('click', (e) => {
+      const el = e.target.closest?.('[data-fc-open], [data-fc-close], [data-fc-go], [data-fc-more], [data-fc-filter], .fc-op__box');
+      const root = el?.closest('.fc-op');
+      if (!root) return;
+      const list = root.querySelector('.fc-op__list');
+      const box = root.querySelector('.fc-op__box');
+      if (el.matches('[data-fc-filter]')) {
+        list.dataset.filter = el.dataset.fcFilter;
+        root.querySelectorAll('[data-fc-filter]').forEach((b) => b.setAttribute('aria-pressed', b === el));
+      } else if (el.matches('[data-fc-more]')) {
+        list.classList.add('is-all');
+        list.querySelector('.fc-op__item--extra button, .fc-op__item--extra')?.focus?.();
+      } else if (el.matches('[data-fc-open]')) {
+        const item = el.closest('.fc-op__item');
+        empty(box);
+        box.querySelector('.fc-op__full').append(item.querySelector('template').content.cloneNode(true));
+        box.querySelector('.fc-op__side').append(item.querySelector('.fc-op__body').cloneNode(true));
+        box.classList.toggle('is-one', box.querySelector('.fc-op__full').children.length < 2);
+        box.addEventListener('close', () => empty(box), { once: true });
+        box.showModal();
+        box.querySelector('.fc-op__full').scrollLeft = 0;
+        box.querySelector('video')?.play().catch(() => {});
+      } else if (el.matches('[data-fc-go]')) {
+        const full = box.querySelector('.fc-op__full');
+        const n = full.children.length;
+        const at = Math.round(full.scrollLeft / full.clientWidth);
+        box.querySelector('video')?.pause();
+        full.scrollTo({ left: ((at + Number(el.dataset.fcGo) + n) % n) * full.clientWidth, behavior: 'smooth' });
+      } else if (el.matches('[data-fc-close]') || e.target === box) {
+        box.close();
+      }
+    });
+    document.addEventListener('shopify:section:load', watch);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
+  })();
+{% endjavascript %}
 
 {% schema %}
 {
@@ -250,11 +489,17 @@
     {"type": "text", "id": "heading", "label": "Título", "default": "Opiniones"},
     {"type": "richtext", "id": "intro", "label": "Texto bajo el título"},
     {"type": "header", "content": "Opiniones de clientes"},
-    {"type": "paragraph", "content": "Cada opinión es un bloque de esta sección. La nota media se calcula con las estrellas de esos bloques."},
+    {"type": "paragraph", "content": "Añade un bloque «Reseña» por cada una, o pega muchas a la vez en un bloque «Reseñas importadas»."},
     {"type": "text", "id": "of_five", "label": "Texto tras la nota", "default": "de 5"},
     {"type": "text", "id": "word_one", "label": "Palabra en singular", "default": "opinión"},
     {"type": "text", "id": "word_many", "label": "Palabra en plural", "default": "opiniones"},
-    {"type": "text", "id": "all_label", "label": "Quitar el filtro", "default": "Ver todas"},
+    {"type": "range", "id": "first_items", "label": "Cuántas se ven al principio", "min": 3, "max": 48, "step": 3, "default": 12},
+    {"type": "range", "id": "max_items", "label": "Máximo en la página", "min": 10, "max": 250, "step": 10, "default": 100, "info": "Con muchas, la página tarda más en cargar."},
+    {"type": "text", "id": "more_label", "label": "Botón para ver más", "default": "Ver más opiniones"},
+    {"type": "checkbox", "id": "show_filters", "label": "Mostrar los filtros", "default": true},
+    {"type": "text", "id": "f_all", "label": "Filtro: todas", "default": "Todas"},
+    {"type": "text", "id": "f_photo", "label": "Filtro: con foto", "default": "Con foto"},
+    {"type": "text", "id": "f_video", "label": "Filtro: con vídeo", "default": "Con vídeo"},
     {"type": "text", "id": "ok_label", "label": "Marca de compra comprobada", "default": "Compra comprobada"},
     {"type": "text", "id": "gift_label", "label": "Marca de producto gratis", "default": "Recibió el producto gratis", "info": "Vacío: vuelve al texto original."},
     {"type": "text", "id": "no_name", "label": "Nombre si falta", "default": "Cliente"},
@@ -262,6 +507,9 @@
     {"type": "richtext", "id": "empty_text", "label": "Texto cuando no hay nada que mostrar", "default": "<p>Todavía no hay opiniones. Las publicaremos aquí, las buenas y las malas.</p>"},
     {"type": "text", "id": "write_label", "label": "Texto del botón", "default": "Escribir una opinión"},
     {"type": "url", "id": "write_url", "label": "Enlace del botón", "info": "Sin enlace, el botón no aparece."},
+    {"type": "header", "content": "Reseñas importadas"},
+    {"type": "text", "id": "imp_label", "label": "Marca de cada una", "default": "Importada", "info": "Vacío: vuelve al texto original."},
+    {"type": "text", "id": "imp_note", "label": "Nota al final", "default": "Las opiniones marcadas como importadas son de compradores en otro comercio online.", "info": "Vacío: vuelve al texto original."},
     {"type": "header", "content": "Valoraciones externas"},
     {"type": "paragraph", "content": "Salen hasta que una app publique opiniones de clientes. Nunca se suman a las vuestras."},
     {"type": "checkbox", "id": "keep_ext", "label": "Seguir mostrándolas también después", "default": false},
@@ -298,15 +546,19 @@
     {"type": "color", "id": "button_text", "label": "Botón: texto cuando está relleno", "default": "#ffffff"},
     {"type": "header", "content": "Textos para lectores de pantalla"},
     {"type": "paragraph", "content": "No se ven. Los leen en voz alta los programas que usan las personas ciegas."},
-    {"type": "text", "id": "filter_legend", "label": "Filtro", "default": "Filtrar por puntuación"},
+    {"type": "text", "id": "filter_legend", "label": "Filtros", "default": "Filtrar opiniones"},
     {"type": "text", "id": "ext_bars", "label": "Barras", "default": "Reparto de las valoraciones"},
-    {"type": "text", "id": "photo_alt", "label": "Fotos", "default": "Foto enviada con la opinión"}
+    {"type": "text", "id": "photo_alt", "label": "Fotos", "default": "Foto enviada con la opinión"},
+    {"type": "text", "id": "open_label", "label": "Abrir fotos y vídeos", "default": "Ver las fotos y vídeos de esta opinión"},
+    {"type": "text", "id": "close_label", "label": "Cerrar", "default": "Cerrar"},
+    {"type": "text", "id": "prev_label", "label": "Flecha anterior", "default": "Anterior"},
+    {"type": "text", "id": "next_label", "label": "Flecha siguiente", "default": "Siguiente"}
   ],
   "blocks": [
     { "type": "@app" },
     {
       "type": "opinion",
-      "name": "Opinión de cliente",
+      "name": "Reseña",
       "settings": [
         {"type": "paragraph", "content": "Si falta el texto o las estrellas, o si está repetida, la opinión no se muestra."},
         {"type": "range", "id": "stars", "label": "Estrellas", "min": 0, "max": 5, "step": 1, "default": 0},
@@ -315,8 +567,23 @@
         {"type": "text", "id": "date", "label": "Fecha"},
         {"type": "checkbox", "id": "verified", "label": "He comprobado el pedido en Shopify", "default": false},
         {"type": "checkbox", "id": "gift", "label": "Recibió el producto gratis", "default": false},
-        {"type": "image_picker", "id": "photo", "label": "Foto"},
-        {"type": "checkbox", "id": "photo_ok", "label": "Tenemos permiso para usar la foto", "default": false}
+        {"type": "checkbox", "id": "imported", "label": "Viene de otra tienda, como AliExpress", "default": false, "info": "Lleva la marca de importada y no cuenta en vuestra nota media."},
+        {"type": "header", "content": "Fotos y vídeo"},
+        {"type": "checkbox", "id": "photo_ok", "label": "Tenemos permiso para usarlos", "default": false, "info": "Sin marcar, no se muestran."},
+        {"type": "video", "id": "video", "label": "Vídeo"},
+        {"type": "image_picker", "id": "photo", "label": "Foto 1"},
+        {"type": "image_picker", "id": "photo_2", "label": "Foto 2"},
+        {"type": "image_picker", "id": "photo_3", "label": "Foto 3"},
+        {"type": "image_picker", "id": "photo_4", "label": "Foto 4"}
+      ]
+    },
+    {
+      "type": "importadas",
+      "name": "Reseñas importadas",
+      "settings": [
+        {"type": "paragraph", "content": "Abre el importador, elige el CSV y pega aquí el texto que te da."},
+        {"type": "textarea", "id": "data", "label": "Texto del importador"},
+        {"type": "checkbox", "id": "media_ok", "label": "Tenemos permiso para usar sus fotos y vídeos", "default": false, "info": "Sin marcar, salen solo los textos."}
       ]
     }
   ],
