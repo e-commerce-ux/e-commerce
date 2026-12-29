@@ -1,6 +1,8 @@
 # La tienda en Shopify
 
-La tienda parte del tema **Brio**. Trabajamos en una copia sin publicar llamada **Fresh Clean (Brio)**. El Brio original no se ha tocado.
+La tienda parte del tema **Brio**. Trabajamos en un tema llamado **Fresh Clean (Brio)**. El Brio original no se ha tocado.
+
+**Ojo: el 29-12-2026 este tema pasó de copia sin publicar a tema publicado.** La tienda sigue cerrada con contraseña, así que no lo ven los clientes. Antes de más cambios de diseño, duplicadlo en Tienda online > Temas y trabajad en la copia.
 
 - `brio/`: los archivos de la copia que llevan nuestros colores, textos e imágenes (portada, producto, preguntas, cabecera, pie y ajustes).
 - `pages/`: los textos de las páginas. En Shopify están creadas y ocultas. "Contacto" ya existía y sigue visible, con la dirección `/pages/contact`.
@@ -18,25 +20,75 @@ Está hecho dentro del archivo `blocks/product-variants.liquid` de la copia. En 
 
 ## Valoraciones y reseñas
 
-Es una sección propia, sin app de pago ni marca de agua. Admite fotos y vídeos. Hay tres cosas distintas:
+Son secciones propias, sin app de pago ni marca de agua. Admiten fotos y vídeos. Hay tres cosas distintas:
 
 - **Números del proveedor.** Nota, total y reparto por estrellas, con su origen y fecha. No son de clientes nuestros, y la página lo dice.
 - **Reseñas importadas**, por ejemplo de AliExpress. Salen con la marca "Importada" y no cuentan en nuestra nota media.
-- **Reseñas de clientes de Fresh Clean.** Aún no hay. Las escriben ellos con el botón "Escribir una opinión", se añaden a mano o llegan con una app de reseñas.
+- **Reseñas de clientes de Fresh Clean.** Las escriben ellos con el botón "Escribir una opinión" o las añadimos nosotros en el panel.
 
-### Dónde está cada cosa (copia "Fresh Clean (Brio)")
+### Panel de reseñas
+
+Está en Shopify > Contenido > Metaobjetos > **Reseñas**. Cada reseña es una ficha:
+
+| Campo | Para qué sirve |
+|---|---|
+| Nombre | Vacío: sale "Cliente" |
+| Estrellas y Texto | Tal como los escribió el cliente |
+| Fecha | El día real en que la escribió |
+| Compra verificada | Pone la insignia. Solo si habéis buscado su pedido en Shopify |
+| Insignia | Texto libre junto al nombre, por ejemplo "Cliente habitual" |
+| Respuesta | Vuestra contestación. Sale debajo de la reseña |
+| Destacada | Sale antes que las demás en todas las secciones |
+| Importada | La escribió un comprador de otra web. Lleva su marca y no cuenta en la nota media |
+| Producto gratis | Sale "Recibió el producto gratis" |
+| Código web | Enlaza la ficha con una reseña que llegó por la web |
+| Vídeo y Fotos | Solo con permiso de quien las hizo |
+
+- En "Estado", **Activo** la enseña y **Borrador** la oculta.
+- Hay sitio para 250 fichas activas.
+
+**Poner fecha, insignia, respuesta o fotos a una reseña llegada por la web:**
+
+1. Abre el editor del tema en la página de producto. Debajo de cada reseña de la web pone "Código de la web: …". Solo se ve ahí, no en la tienda.
+2. Crea una ficha en el panel y copia ese número en "Código web".
+3. Rellena solo lo que quieras añadir. El texto y las estrellas del cliente no cambian aunque los rellenes.
+
+**Fechas e insignias tienen que ser ciertas.** Loox funciona igual: la insignia sale sola con los pedidos, o la pone la tienda si ha comprobado la compra, y las importadas llevan su aviso. Fuente: help.loox.io/article/523-review-transparency, 29-12-2026.
+
+### Secciones y bloques
+
+| Nombre en el editor | Qué hace | Dónde está puesta |
+|---|---|---|
+| Opiniones Fresh Clean | Todas las reseñas, con filtros y botón para escribir | Producto |
+| Carrusel de reseñas FC | Cinco diseños: tarjetas, textos, galería de fotos y vídeos, vídeos verticales e historias en círculos | Portada, con tarjetas |
+| Reseñas flotantes FC | Pestaña lateral que abre todas las reseñas, y aviso emergente en la esquina | Pie, con el aviso apagado |
+| Reseñas junto al botón (bloque) | Frases que se deslizan, caras y nota, o sello con la nota | Producto, bajo el botón de compra |
+| Valoración Fresh Clean (bloque) | Estrellas bajo el título | Producto |
+
+Si no hay reseñas que encajen, las piezas nuevas no salen en la tienda. En el editor sale un aviso. El carrusel se puede repetir en cualquier página con "Añadir sección".
+
+Brio ya trae otras secciones parecidas a las de Shrine Pro: antes y después, comparativa, cifras, frases de prensa, logos, cinta de texto, línea de tiempo, puntos sobre la foto y botón de compra fijo. No se han duplicado.
+
+### Archivos del tema
 
 | Archivo del tema | Para qué sirve |
 |---|---|
-| `snippets/fc-datos-opiniones.liquid` | Pasa los números del proveedor a las estrellas y a la sección. No hace falta tocarlo |
 | `config/settings_schema.json` | Lleva añadido nuestro grupo de ajustes (`ajustes-opiniones.json`) |
+| `sections/fc-opiniones.liquid` | Sección de opiniones |
+| `sections/fc-carrusel.liquid` | Carrusel |
+| `sections/fc-flotante.liquid` | Pestaña lateral y aviso emergente |
 | `blocks/fc-valoracion.liquid` | Estrellas bajo el título y resumen junto al botón |
-| `sections/fc-opiniones.liquid` | Sección de opiniones: resumen, filtros, tarjetas y visor de fotos y vídeos |
+| `blocks/fc-prueba.liquid` | Reseñas junto al botón de compra |
+| `snippets/fc-filas-web.liquid` | Junta las fichas del panel y las reseñas de la web |
 | `snippets/fc-resena.liquid` | La tarjeta de cada reseña |
+| `snippets/fc-tira.liquid` | La tira que se desliza |
+| `snippets/fc-visor.liquid` y `fc-video.liquid` | Fotos y vídeos en grande |
+| `snippets/fc-nota.liquid` | Calcula la nota media |
+| `snippets/fc-estilos.liquid` | Estilos compartidos |
 | `snippets/fc-escribir.liquid` | Botón y formulario para escribir una reseña |
-| `snippets/fc-filas-web.liquid` | Lee las reseñas que llegan con el formulario |
+| `snippets/fc-datos-opiniones.liquid` | Pasa los números del proveedor a las estrellas y a la sección |
 
-Hay copia de todo en `brio/fragmentos/`.
+Hay copia de todo en `brio/fragmentos/`. El panel es de Shopify, no del tema: su tipo es `resenas` y no hay que cambiarlo.
 
 ### Cómo se ve la sección
 
@@ -57,8 +109,11 @@ Todo se cambia en Shopify: Tienda online > Temas > Fresh Clean (Brio) > Personal
 |---|---|
 | Títulos, botón, nota de origen, tarjetas y textos | Página de producto > Opiniones Fresh Clean |
 | Tamaños, columnas, esquinas, colores y estilo del botón | Página de producto > Opiniones Fresh Clean |
-| Estrellas, texto, fotos y vídeo de una reseña | El bloque "Reseña", dentro de la sección |
-| Marca "Importada", nota, filtros y cuántas se ven | Página de producto > Opiniones Fresh Clean |
+| Estrellas, texto, fecha, insignias, fotos y vídeo de una reseña | Contenido > Metaobjetos > Reseñas |
+| Nota de las importadas, filtros y cuántas se ven | Página de producto > Opiniones Fresh Clean |
+| Textos, color y estilo de las insignias, y formato de la fecha | Ajustes del tema > Opiniones Fresh Clean |
+| Blogs de las reseñas y datos de Cloudinary | Ajustes del tema > Opiniones Fresh Clean |
+| Pestaña "Opiniones" del lateral: lado, altura, texto y colores | Pie de página > Reseñas flotantes FC |
 | Texto y tamaño de las estrellas bajo el título | Página de producto > bloque Valoración Fresh Clean |
 | Botón de escribir reseñas, textos del formulario y desde cuántas estrellas se publican solas | Página de producto > Opiniones Fresh Clean |
 | Forma y color de las estrellas | Ajustes del tema > Opiniones Fresh Clean |
@@ -69,9 +124,11 @@ Todo se cambia en Shopify: Tienda online > Temas > Fresh Clean (Brio) > Personal
 - En la nota de origen, `[fecha]`, `[plataforma]`, `[similares]`, `[total]` y `[nota]` se rellenan solos.
 - El nombre de la plataforma se escribe solo en Shopify, no aquí, porque el repositorio es público.
 
-**Puesto en la copia de Shopify el 29-12-2026.** Sustituye los textos que alguien había cambiado allí ("Opiniones", "Nuestras valoraciones" y "Reparto de las valoraciones"). La versión anterior sigue en el historial de cada archivo, en el editor de código.
+**Puesto en Shopify el 29-12-2026.** La versión anterior de cada archivo sigue en su historial, en el editor de código.
 
-Probado dentro de Shopify: el diseño y las reseñas importadas con foto. Falta probar allí los filtros, el visor, los vídeos y la vista de móvil; solo se han probado en una copia local.
+Probado en la tienda, en ordenador: la sección, el bloque bajo el botón, el visor de fotos y una ficha del panel con fecha, insignias, respuesta y foto. En móvil: la portada, la pestaña lateral y la página de producto. Con una sola reseña no salen los filtros ni las flechas: eso, los vídeos y los otros cuatro diseños del carrusel solo se han probado en una copia local.
+
+Pendiente: en el móvil, la pestaña "Opiniones" toca el borde del botón "Ver la escoba" de la portada. Se arregla poniendo "Altura" en 60 en vez de 45 (medido en pantallas de 375 × 667 y 375 × 812).
 
 ### Botón para que los clientes escriban reseñas
 
@@ -82,7 +139,7 @@ Shopify no guarda comentarios sin email, así que el formulario pone siempre `si
 - **4 y 5 estrellas:** salen solas en la página, las primeras de la lista.
 - **1 a 3 estrellas:** quedan pendientes hasta que las aprobéis. Aprobadlas también si son reales: la página dice que publicamos las buenas y las malas, y la nota media solo es cierta con todas.
 
-**Estado a 29-12-2026: los dos blogs están creados y el botón ya sale en la copia "Fresh Clean (Brio)".** Falta la cuenta de Cloudinary; sin ella, el formulario sale sin fotos ni vídeos. Falta también confirmar un envío real desde un navegador normal.
+**Estado a 29-12-2026:** los dos blogs están creados, el botón sale y una reseña de 5 estrellas enviada desde un navegador normal se publicó sola. Falta la cuenta de Cloudinary: sin ella, el formulario no enseña el campo de fotos y vídeos. Falta también probar un envío de 1 a 3 estrellas.
 
 **1. Los blogs, donde se guardan las reseñas** (Shopify > Contenido > Artículos de blog > Gestionar blogs)
 
@@ -99,17 +156,19 @@ Cada blog tiene una entrada visible, "Opiniones de la escoba". No los pongáis e
 
 1. Crea la cuenta en cloudinary.com.
 2. En los ajustes de subida (Upload), crea un "upload preset" de tipo **Unsigned**. En formatos permitidos pon `jpg,png,webp,heic,mp4,mov,webm`.
-3. Copia el "cloud name" y el nombre del preset en la sección Opiniones Fresh Clean. No son contraseñas. La "API secret" no se pone en ningún sitio.
+3. Copia el "cloud name" y el nombre del preset en Ajustes del tema > Opiniones Fresh Clean. No son contraseñas. La "API secret" no se pone en ningún sitio.
 
 **Aprobar o borrar reseñas:** Contenido > Artículos de blog > Gestionar comentarios. Empiezan por la nota, por ejemplo `2/5`. Lo que va detrás de `##` son las fotos y el vídeo: no lo cambiéis.
 
-- Puede escribir cualquiera, no solo quien haya comprado, y por eso no llevan la marca "Compra comprobada".
+- Puede escribir cualquiera, no solo quien haya comprado, y por eso no llevan "Compra verificada" hasta que la pongáis en el panel.
 - Shopify filtra el spam solo. Alguna buena puede quedar retenida: miradlo de vez en cuando.
 - El envío pasa por el antispam de Shopify (hCaptcha). Si desconfía de alguien, le enseña la pantalla "Soy humano" y después envía la reseña. No lo desactivéis: sin él entraría spam directo a la página.
 - Al borrar una reseña, su foto o vídeo sigue en Cloudinary y se borra allí.
 - Nombre, fotos y vídeos son datos personales. Antes de abrir la tienda, contadlo en la política de privacidad, Cloudinary incluido.
 
-Probado en una copia local, con foto y vídeo, en ordenador y móvil. En Shopify, el formulario envía y llega hasta la pantalla "Soy humano", que no deja pasar al navegador integrado de Claude. Falta ver una reseña publicada en Shopify y una subida real a Cloudinary.
+Las fotos y vídeos del formulario solo se han probado en una copia local. Falta una subida real a Cloudinary.
+
+**Antes de abrir la tienda:** borrad la reseña de prueba "mme a encantado" en Gestionar comentarios, y la ficha "Anthony (prueba del panel)", que está en borrador, en el panel.
 
 ### Importar reseñas desde un CSV
 
@@ -131,10 +190,10 @@ El importador es [`herramientas/importar-resenas.html`](../herramientas/importar
 
 ### Añadir a mano una reseña de un cliente
 
-1. Editor del tema > Página de producto > Opiniones Fresh Clean > Añadir bloque > Reseña.
+1. Contenido > Metaobjetos > Reseñas > Agregar entrada.
 2. Copia la opinión tal como la escribió, con sus estrellas y su fecha.
-3. Marca "He comprobado el pedido" solo si lo has buscado en Shopify.
-4. Si le regalasteis la escoba, marca "Recibió el producto gratis".
-5. Añade hasta cuatro fotos y un vídeo, solo con permiso. Sin la casilla de permiso, no se muestran.
+3. Marca "Compra verificada" solo si has buscado el pedido en Shopify.
+4. Si le regalasteis la escoba, marca "Producto gratis".
+5. Añade fotos y vídeo solo con permiso.
 
-Las repetidas, las que no tienen texto y las que no tienen estrellas no salen. La media se calcula sola. Las añadidas a mano cuentan en la sección, pero no en las estrellas de arriba: esas necesitan la app.
+Las repetidas y las que no tienen estrellas no salen. La media se calcula sola. Las añadidas a mano cuentan en las secciones de reseñas, pero no en las estrellas de arriba: esas necesitan una app.

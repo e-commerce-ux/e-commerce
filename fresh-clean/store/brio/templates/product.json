@@ -27,6 +27,12 @@
           "type": "product-inventory",
           "settings": {}
         },
+        "fc_quotes": {
+          "type": "fc-prueba",
+          "settings": {
+            "style": "quote"
+          }
+        },
         "description": {
           "type": "product-description",
           "settings": {
@@ -60,6 +66,7 @@
         "buy",
         "fc_rate_buy",
         "inventory",
+        "fc_quotes",
         "description",
         "share"
       ],
@@ -289,7 +296,7 @@
         "color_scheme": "scheme-2",
         "good": "<ul><li>El agua y el baño: es el tema que más se repite.</li><li>El polvo y el pelo en suelos lisos.</li><li>La facilidad para aclararla.</li></ul>",
         "bad": "<ul><li>Hay quien encuentra el mango corto o la escoba pequeña.</li><li>Alguna persona la recibió con la goma doblada.</li><li>Alguna opinión avisa de que no sustituye a otra escoba para restos grandes.</li></ul>",
-        "process": "<p>Pedimos la opinión por correo después de la entrega, y también se puede escribir en esta página. Las de 4 y 5 estrellas enviadas aquí salen al momento; las demás, cuando las revisamos. Antes de marcar una opinión como compra comprobada, buscamos el pedido en nuestra tienda. Publicamos las buenas y las malas, y solo retiramos las que contienen insultos, datos personales o no tratan del producto. Las fotos se publican con permiso de quien las envía.</p>"
+        "process": "<p>Pedimos la opinión por correo después de la entrega, y también se puede escribir en esta página. Las de 4 y 5 estrellas enviadas aquí salen al momento; las demás, cuando las revisamos. Antes de marcar una opinión como compra verificada, buscamos el pedido en nuestra tienda. Publicamos las buenas y las malas, y solo retiramos las que contienen insultos, datos personales o no tratan del producto. Las fotos se publican con permiso de quien las envía.</p>"
       }
     },
     "videos": {

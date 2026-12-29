@@ -334,6 +334,13 @@
         "step_3"
       ]
     },
+    "opiniones": {
+      "type": "fc-carrusel",
+      "settings": {
+        "layout": "cards",
+        "color_scheme": "scheme-2"
+      }
+    },
     "preguntas": {
       "type": "faq",
       "settings": {
@@ -444,6 +451,7 @@
     "detalles",
     "comparativa",
     "pasos",
+    "opiniones",
     "preguntas",
     "garantia"
   ]

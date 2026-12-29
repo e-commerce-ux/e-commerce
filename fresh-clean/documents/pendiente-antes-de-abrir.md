@@ -26,7 +26,9 @@
 - [ ] Actualizar los números del proveedor antes de abrir (los actuales son del 29-12-2026).
 - [ ] Banner de cookies y correos automáticos.
 - [ ] Pedido de prueba completo.
-- [ ] Publicar el tema y quitar la contraseña, con el visto bueno de los dos.
+- [ ] Borrar la reseña de prueba "mme a encantado" (Gestionar comentarios) y la ficha "Anthony (prueba del panel)" (Contenido > Metaobjetos > Reseñas).
+- [ ] Crear la cuenta de Cloudinary para que los clientes puedan subir fotos y vídeos. Pasos en `store/LEEME.md`.
+- [ ] Quitar la contraseña, con el visto bueno de los dos. El tema "Fresh Clean (Brio)" ya figura como publicado desde el 29-12-2026.
 
 ## Imágenes
 Son recreaciones 3D hechas a partir de las proporciones vistas en fotos del producto. No son fotografías. El mango y la caja con logo son propuestas sin confirmar.

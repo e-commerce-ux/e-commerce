@@ -48,6 +48,12 @@
       "disabled": true,
       "settings": {}
     },
+    "fc_flotante": {
+      "type": "fc-flotante",
+      "settings": {
+        "pop_on": false
+      }
+    },
     "whatsapp": {
       "type": "whatsapp",
       "disabled": true,
@@ -57,6 +63,7 @@
   "order": [
     "footer",
     "popup",
+    "fc_flotante",
     "whatsapp"
   ]
 }

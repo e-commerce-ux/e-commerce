@@ -8,9 +8,9 @@
 {%- endcomment -%}
 {%- assign fmt = settings.fc_date_style | default: '%d/%m/%Y' -%}
 {%- capture panel -%}
-  {%- if metaobjects.resena.values_count > 0 -%}
-    {%- paginate metaobjects.resena.values by 250 -%}
-      {%- for m in metaobjects.resena.values -%}
+  {%- if metaobjects.resenas.values_count > 0 -%}
+    {%- paginate metaobjects.resenas.values by 250 -%}
+      {%- for m in metaobjects.resenas.values -%}
         {%- liquid
           assign secs = '0000000000'
           assign day = ''
