@@ -1,0 +1,67 @@
+{%- comment -%}
+  Fresh Clean. Estrellas bajo el título y resumen junto al botón de compra.
+  Si hay reseñas propias (app de reseñas), muestra esas. Si no, las del proveedor, diciéndolo.
+{%- endcomment -%}
+{%- liquid
+  assign item = closest.product | default: product
+  assign own = item.metafields.reviews.rating.value
+  assign own_count = item.metafields.reviews.rating_count.value | default: 0
+  assign total = 0
+  assign avg = 0
+  if own != blank and own_count > 0
+    assign avg = own.rating | times: 5.0 | divided_by: own.scale_max | round: 1
+    assign total = own_count
+    assign origin = 'Opiniones de clientes'
+  else
+    capture raw
+      render 'fc-datos-opiniones'
+    endcapture
+    assign raw = raw | strip
+    if raw != blank
+      assign counts = raw | split: '|' | first | split: ','
+      assign sum = 0
+      for c in counts
+        assign stars = 5 | minus: forloop.index0
+        assign n = c | plus: 0
+        assign points = n | times: stars
+        assign sum = sum | plus: points
+        assign total = total | plus: n
+      endfor
+      if total > 0
+        assign avg = sum | times: 1.0 | divided_by: total | round: 1
+      endif
+      assign origin = 'Opiniones del proveedor'
+    endif
+  endif
+  assign pct = avg | times: 20
+  assign avg_text = avg | replace: '.', ','
+-%}
+{%- if total > 0 -%}
+  <a class="fc-rate fc-rate--{{ block.settings.style }}" href="#opiniones" {{ block.shopify_attributes }}>
+    <span class="fc-stars" style="--fc-pct: {{ pct }}%" aria-hidden="true"></span>
+    <span class="visually-hidden">Valoración:</span>
+    <strong>{{ avg_text }}/5</strong>
+    <span class="fc-rate__origin">{{ origin }}: {{ total }}</span>
+  </a>
+{%- endif -%}
+
+{% stylesheet %}
+  .fc-stars { display: inline-block; flex: none; width: 5.5em; height: 1.1em; background: linear-gradient(90deg, #12343a var(--fc-pct), #c3d3d0 var(--fc-pct)); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.900l-5.200 2.700 1-5.800L1.600 7.700l5.800-.8z'/%3E%3C/svg%3E") 0 0 / 1.1em 1.1em repeat-x; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.900l-5.200 2.700 1-5.800L1.600 7.700l5.800-.8z'/%3E%3C/svg%3E") 0 0 / 1.1em 1.1em repeat-x; }
+  .fc-rate { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; width: fit-content; min-height: 32px; color: inherit; text-decoration: none; }
+  .fc-rate__origin { text-decoration: underline; text-underline-offset: 3px; }
+  .fc-rate:hover .fc-rate__origin { text-decoration-thickness: 2px; }
+  .fc-rate:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .fc-rate--compact { font-size: 0.875rem; margin-inline: auto; justify-content: center; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Valoración Fresh Clean",
+  "tag": null,
+  "settings": [
+    { "type": "paragraph", "content": "Enlaza con la sección Opiniones Fresh Clean. Los datos del proveedor se cambian en snippets/fc-datos-opiniones.liquid." },
+    { "type": "select", "id": "style", "label": "Tamaño", "options": [ { "value": "full", "label": "Bajo el título" }, { "value": "compact", "label": "Junto al botón de compra" } ], "default": "full" }
+  ],
+  "presets": [ { "name": "Valoración Fresh Clean", "category": "Producto" } ]
+}
+{% endschema %}

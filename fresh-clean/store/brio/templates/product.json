@@ -7,13 +7,6 @@
           "type": "product-title",
           "settings": {}
         },
-        "rating": {
-          "type": "product-rating",
-          "settings": {
-            "anchor": "",
-            "manual_value": 0
-          }
-        },
         "price": {
           "type": "product-price",
           "settings": {}
@@ -44,15 +37,28 @@
         "share": {
           "type": "product-share",
           "settings": {}
+        },
+        "fc_rate": {
+          "type": "fc-valoracion",
+          "settings": {
+            "style": "full"
+          }
+        },
+        "fc_rate_buy": {
+          "type": "fc-valoracion",
+          "settings": {
+            "style": "compact"
+          }
         }
       },
       "block_order": [
         "title",
-        "rating",
+        "fc_rate",
         "price",
         "variants",
         "quantity",
         "buy",
+        "fc_rate_buy",
         "inventory",
         "description",
         "share"
@@ -277,42 +283,14 @@
       ]
     },
     "opiniones": {
-      "type": "testimonials",
-      "disabled": true,
+      "type": "fc-opiniones",
       "settings": {
-        "color_scheme": "scheme-2"
-      },
-      "blocks": {
-        "opinion_1": {
-          "type": "testimonial",
-          "settings": {
-            "text": "<p>Pega aquí la opinión de alguien que haya comprado, tal como la escribió. Pide permiso para usar su foto.</p>",
-            "name": "Nombre",
-            "detail": "Ciudad"
-          }
-        },
-        "opinion_2": {
-          "type": "testimonial",
-          "settings": {
-            "text": "<p>Pega aquí la opinión de alguien que haya comprado, tal como la escribió. Pide permiso para usar su foto.</p>",
-            "name": "Nombre",
-            "detail": "Ciudad"
-          }
-        },
-        "opinion_3": {
-          "type": "testimonial",
-          "settings": {
-            "text": "<p>Pega aquí la opinión de alguien que haya comprado, tal como la escribió. Pide permiso para usar su foto.</p>",
-            "name": "Nombre",
-            "detail": "Ciudad"
-          }
-        }
-      },
-      "block_order": [
-        "opinion_1",
-        "opinion_2",
-        "opinion_3"
-      ]
+        "heading": "Opiniones",
+        "color_scheme": "scheme-2",
+        "good": "<ul><li>El agua y el baño: es el tema que más se repite.</li><li>El polvo y el pelo en suelos lisos.</li><li>La facilidad para aclararla.</li></ul>",
+        "bad": "<ul><li>Hay quien encuentra el mango corto o la escoba pequeña.</li><li>Alguna persona la recibió con la goma doblada.</li><li>Alguna opinión avisa de que no sustituye a otra escoba para restos grandes.</li></ul>",
+        "process": "<p>Pedimos la opinión por correo después de la entrega. Antes de marcar una opinión como compra comprobada, buscamos el pedido en nuestra tienda. Publicamos las buenas y las malas, y solo retiramos las que contienen insultos, datos personales o no tratan del producto. Las fotos se publican con permiso de quien las envía.</p>"
+      }
     },
     "videos": {
       "type": "video-reviews",

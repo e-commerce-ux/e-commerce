@@ -14,8 +14,16 @@ Sigue ahí, con el color y el pack que elegiste. Por si te quedó alguna duda: e
 **Asunto:** Pedido recibido. Esto es lo que viene ahora
 Gracias por tu compra. Te escribiremos con el seguimiento cuando salga. Cuando la tengas: apoya el labio plano, tira en pasadas largas y acláralo con agua al acabar. ¿Algo no va bien? Responde a este correo.
 
-## Petición de opinión (dos semanas después de la entrega)
+## Petición de opinión (una semana después de la entrega)
 **Asunto:** ¿Qué tal la escoba?
-Cuéntanos lo bueno y lo malo. Publicamos las dos cosas.
+Ya has tenido unos días para probarla. ¿Nos cuentas cómo te ha ido? Lo bueno y lo malo: publicamos las dos cosas. Si quieres, añade una foto. Al enviarla nos das permiso para mostrarla en la tienda.
+**Botón:** Dejar mi opinión
+
+## Recordatorio (una semana después, solo si no ha respondido)
+**Asunto:** ¿Nos dejas tu opinión?
+Con dos líneas basta. Si algo no va bien, responde a este correo y lo miramos.
+**Botón:** Dejar mi opinión
+
+No ofrezcáis descuentos a cambio de buenas opiniones. Estos correos los envía la app de reseñas: hasta instalarla, no se mandan solos.
 
 Los correos comerciales solo pueden enviarse a quien haya dado su consentimiento.
