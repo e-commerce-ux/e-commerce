@@ -30,7 +30,7 @@
       if total > 0
         assign avg = sum | times: 1.0 | divided_by: total | round: 1
       endif
-      assign origin = block.settings.text_supplier | default: 'Opiniones del proveedor'
+      assign origin = block.settings.text_supplier | default: 'Valoraciones en otra tienda'
     endif
   endif
   assign pct = avg | times: 20
@@ -65,7 +65,7 @@
   "settings": [
     {"type": "paragraph", "content": "Los números del proveedor y la forma y el color de las estrellas están en Ajustes del tema > Opiniones Fresh Clean."},
     {"type": "select", "id": "style", "label": "Posición", "options": [{"value": "full", "label": "Bajo el título"}, {"value": "compact", "label": "Junto al botón de compra"}], "default": "full"},
-    {"type": "text", "id": "text_supplier", "label": "Texto con datos del proveedor", "default": "Opiniones del proveedor", "info": "Vacío: vuelve al texto original."},
+    {"type": "text", "id": "text_supplier", "label": "Texto con datos del proveedor", "default": "Valoraciones en otra tienda", "info": "Vacío: vuelve al texto original."},
     {"type": "text", "id": "text_own", "label": "Texto con opiniones de clientes", "default": "Opiniones de clientes", "info": "Vacío: vuelve al texto original."},
     {"type": "checkbox", "id": "show_score", "label": "Mostrar la nota", "default": true},
     {"type": "text", "id": "score_suffix", "label": "Texto tras la nota", "default": "/5"},

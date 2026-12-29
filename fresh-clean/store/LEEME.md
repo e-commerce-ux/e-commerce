@@ -36,7 +36,8 @@ Hay copia de todo en `brio/fragmentos/`.
 
 ### Cómo se ve la sección
 
-- Dos pestañas: "Clientes de Fresh Clean" y "Tienda del proveedor". Mientras no haya opiniones propias, se abre primero la del proveedor, que indica su origen y que no son clientes nuestros.
+- Dos pestañas: "Clientes de Fresh Clean" y "En otra tienda". Mientras no haya opiniones propias, se abre primero la segunda, que indica que no son clientes nuestros.
+- La palabra "proveedor" no aparece en la página de producto. Solo la vemos nosotros, en los nombres de los ajustes.
 - En la de clientes, al pulsar la nota media se abre el reparto por estrellas, y cada fila sirve de filtro.
 
 ### Cambiar textos, estrellas y colores sin tocar código
@@ -57,10 +58,9 @@ Todo se cambia en Shopify: Tienda online > Temas > Fresh Clean (Brio) > Personal
 - En la nota al pie, `[fecha]`, `[plataforma]`, `[similares]`, `[total]` y `[nota]` se rellenan solos.
 - El nombre de la plataforma se escribe solo en Shopify, no aquí, porque el repositorio es público.
 
-**Pendiente de poner en la copia de Shopify (29-12-2026):**
+**Puesto en la copia de Shopify el 29-12-2026.** Sustituye los textos que alguien había cambiado allí ("Opiniones", "Nuestras valoraciones" y "Reparto de las valoraciones"). La versión anterior sigue en el historial de cada archivo, en el editor de código.
 
-1. Copiar `fc-datos-opiniones.liquid`, `fc-valoracion.liquid` y `fc-opiniones.liquid` en su sitio (ver la tabla de archivos).
-2. Añadir el contenido de `ajustes-opiniones.json` como último grupo de `config/settings_schema.json`, sin borrar nada de Brio.
+Falta comprobar en un móvil la vista previa de Shopify; solo se ha probado en una copia local.
 
 ### Añadir a mano una opinión de un cliente
 

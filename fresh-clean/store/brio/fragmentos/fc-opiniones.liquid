@@ -71,9 +71,9 @@
   assign s_avg_text = s_avg | replace: '.', ','
   assign notice = st.notice
   if notice == blank
-    assign notice = '<p>Estas valoraciones son de la tienda del proveedor. <strong>No son de clientes de Fresh Clean.</strong></p>'
+    assign notice = '<p>Valoraciones de compradores en otra tienda online, no de clientes de Fresh Clean.</p>'
   endif
-  assign platform = st.platform | strip | escape | default: 'una plataforma externa'
+  assign platform = st.platform | strip | escape | default: 'otra tienda online'
   assign s_date = parts[2] | strip | escape
   assign s_similar = parts[1] | strip
   assign source = st.source | replace: '[fecha]', s_date | replace: '[plataforma]', platform | replace: '[similares]', s_similar | replace: '[total]', s_total | replace: '[nota]', s_avg_text
@@ -89,7 +89,7 @@
     {%- if s_total > 0 and show_own -%}
       <fieldset class="fc-op__tabs"><legend class="visually-hidden">{{ st.tabs_legend | escape }}</legend>
         <label><input type="radio" name="fc-op-tab-{{ section.id }}" value="own"{% if first_tab == 'own' %} checked{% endif %}><span>{{ st.tab_own | escape }}{% if st.show_counts %} <b>{{ own_total }}</b>{% endif %}</span></label>
-        <label><input type="radio" name="fc-op-tab-{{ section.id }}" value="supplier"{% if first_tab == 'supplier' %} checked{% endif %}><span>{{ st.tab_supplier | default: 'Tienda del proveedor' | escape }}{% if st.show_counts %} <b>{{ s_total }}</b>{% endif %}</span></label>
+        <label><input type="radio" name="fc-op-tab-{{ section.id }}" value="supplier"{% if first_tab == 'supplier' %} checked{% endif %}><span>{{ st.tab_supplier | default: 'En otra tienda' | escape }}{% if st.show_counts %} <b>{{ s_total }}</b>{% endif %}</span></label>
       </fieldset>
     {%- endif -%}
 
@@ -278,7 +278,7 @@
     {"type": "richtext", "id": "intro", "label": "Texto bajo el título"},
     {"type": "header", "content": "Pestañas"},
     {"type": "text", "id": "tab_own", "label": "Pestaña de clientes", "default": "Clientes de Fresh Clean"},
-    {"type": "text", "id": "tab_supplier", "label": "Pestaña del proveedor", "default": "Tienda del proveedor", "info": "Vacío: vuelve al texto original."},
+    {"type": "text", "id": "tab_supplier", "label": "Pestaña del proveedor", "default": "En otra tienda", "info": "Vacío: vuelve al texto original."},
     {"type": "select", "id": "first_tab", "label": "Pestaña que se abre primero", "options": [{"value": "auto", "label": "Automática"}, {"value": "own", "label": "Clientes"}, {"value": "supplier", "label": "Proveedor"}], "default": "auto", "info": "Automática: la del proveedor hasta que haya opiniones de clientes."},
     {"type": "checkbox", "id": "show_counts", "label": "Mostrar cuántas hay en cada pestaña", "default": true},
     {"type": "checkbox", "id": "show_empty_own", "label": "Mostrar la pestaña de clientes aunque esté vacía", "default": true},
@@ -296,14 +296,14 @@
     {"type": "text", "id": "write_label", "label": "Texto del botón", "default": "Escribir una opinión"},
     {"type": "url", "id": "write_url", "label": "Enlace del botón", "info": "Sin enlace, el botón no aparece."},
     {"type": "header", "content": "Proveedor"},
-    {"type": "richtext", "id": "notice", "label": "Aviso de origen", "default": "<p>Estas valoraciones son de la tienda del proveedor. <strong>No son de clientes de Fresh Clean.</strong></p>", "info": "Vacío: vuelve al texto original."},
+    {"type": "richtext", "id": "notice", "label": "Aviso de origen", "default": "<p>Valoraciones de compradores en otra tienda online, no de clientes de Fresh Clean.</p>", "info": "Vacío: vuelve al texto original."},
     {"type": "text", "id": "supplier_word", "label": "Palabra tras el total", "default": "valoraciones"},
     {"type": "text", "id": "good_title", "label": "Tarjeta 1: título", "default": "Lo que mencionan"},
     {"type": "richtext", "id": "good", "label": "Tarjeta 1: texto", "info": "Vacío: la tarjeta no aparece."},
     {"type": "text", "id": "bad_title", "label": "Tarjeta 2: título", "default": "Las pegas"},
     {"type": "richtext", "id": "bad", "label": "Tarjeta 2: texto", "info": "Vacío: la tarjeta no aparece."},
-    {"type": "text", "id": "platform", "label": "Nombre de la plataforma", "info": "Vacío: «una plataforma externa»."},
-    {"type": "richtext", "id": "source", "label": "Nota al pie", "default": "<p>Datos consultados el [fecha] en la página del proveedor, un vendedor en [plataforma]. [similares] de las [total] valoraciones son de artículos similares, según la propia plataforma. Esta indica que proceden de compras verificadas; nosotros no lo hemos comprobado. El resumen es nuestro.</p>", "info": "Se rellenan solos: [fecha], [plataforma], [similares], [total] y [nota]."},
+    {"type": "text", "id": "platform", "label": "Nombre de la plataforma", "info": "Vacío: «otra tienda online»."},
+    {"type": "richtext", "id": "source", "label": "Nota al pie", "default": "<p>Datos consultados el [fecha] en [plataforma]. [similares] de las [total] valoraciones son de artículos similares, según esa tienda, que indica que proceden de compras verificadas; nosotros no lo hemos comprobado. El resumen es nuestro.</p>", "info": "Se rellenan solos: [fecha], [plataforma], [similares], [total] y [nota]."},
     {"type": "header", "content": "Texto desplegable"},
     {"type": "text", "id": "process_title", "label": "Título", "default": "Cómo gestionamos las opiniones"},
     {"type": "richtext", "id": "process", "label": "Texto", "info": "Vacío: el desplegable no aparece."},
@@ -333,7 +333,7 @@
     {"type": "paragraph", "content": "No se ven. Los leen en voz alta los programas que usan las personas ciegas."},
     {"type": "text", "id": "tabs_legend", "label": "Pestañas", "default": "De quién son las opiniones"},
     {"type": "text", "id": "filter_legend", "label": "Filtro", "default": "Filtrar por puntuación"},
-    {"type": "text", "id": "supplier_bars", "label": "Barras del proveedor", "default": "Reparto de las valoraciones del proveedor"},
+    {"type": "text", "id": "supplier_bars", "label": "Barras del proveedor", "default": "Reparto de las valoraciones en otra tienda"},
     {"type": "text", "id": "photo_alt", "label": "Fotos", "default": "Foto enviada con la opinión"}
   ],
   "blocks": [
