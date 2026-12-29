@@ -21,7 +21,8 @@
 - [ ] Hacer visibles las páginas cuando estén completas.
 - [ ] Peso y medidas del paquete en el producto, y referencias (SKU).
 - [ ] Copiar los textos legales también en Configuración > Políticas.
-- [ ] Banner de cookies, app de reseñas y correos automáticos.
+- [ ] Elegir app de reseñas (con fotos y vídeo) y pedir la opinión por correo después de cada entrega.
+- [ ] Banner de cookies y correos automáticos.
 - [ ] Pedido de prueba completo.
 - [ ] Publicar el tema y quitar la contraseña, con el visto bueno de los dos.
 

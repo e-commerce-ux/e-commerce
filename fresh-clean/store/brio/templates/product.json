@@ -7,6 +7,13 @@
           "type": "product-title",
           "settings": {}
         },
+        "rating": {
+          "type": "product-rating",
+          "settings": {
+            "anchor": "",
+            "manual_value": 0
+          }
+        },
         "price": {
           "type": "product-price",
           "settings": {}
@@ -41,6 +48,7 @@
       },
       "block_order": [
         "title",
+        "rating",
         "price",
         "variants",
         "quantity",
@@ -267,12 +275,80 @@
         "condition_2",
         "condition_3"
       ]
+    },
+    "opiniones": {
+      "type": "testimonials",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-2"
+      },
+      "blocks": {
+        "opinion_1": {
+          "type": "testimonial",
+          "settings": {
+            "text": "<p>Pega aquí la opinión de alguien que haya comprado, tal como la escribió. Pide permiso para usar su foto.</p>",
+            "name": "Nombre",
+            "detail": "Ciudad"
+          }
+        },
+        "opinion_2": {
+          "type": "testimonial",
+          "settings": {
+            "text": "<p>Pega aquí la opinión de alguien que haya comprado, tal como la escribió. Pide permiso para usar su foto.</p>",
+            "name": "Nombre",
+            "detail": "Ciudad"
+          }
+        },
+        "opinion_3": {
+          "type": "testimonial",
+          "settings": {
+            "text": "<p>Pega aquí la opinión de alguien que haya comprado, tal como la escribió. Pide permiso para usar su foto.</p>",
+            "name": "Nombre",
+            "detail": "Ciudad"
+          }
+        }
+      },
+      "block_order": [
+        "opinion_1",
+        "opinion_2",
+        "opinion_3"
+      ]
+    },
+    "videos": {
+      "type": "video-reviews",
+      "disabled": true,
+      "settings": {
+        "heading": "Míralo en manos de quien lo usa",
+        "text": "",
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "video_1": {
+          "type": "video",
+          "settings": {}
+        },
+        "video_2": {
+          "type": "video",
+          "settings": {}
+        },
+        "video_3": {
+          "type": "video",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "video_1",
+        "video_2",
+        "video_3"
+      ]
     }
   },
   "order": [
     "main",
     "pasos",
     "comparativa",
+    "opiniones",
+    "videos",
     "preguntas",
     "garantia",
     "recently_viewed"
