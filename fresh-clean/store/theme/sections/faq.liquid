@@ -1,0 +1,6 @@
+<section class="sec wrap faq" id="dudas"><h{{ section.settings.level }} class="h-l">{{ section.settings.title }}</h{{ section.settings.level }}>
+  <div class="faq__l">{%- for b in section.blocks -%}<details name="faq-{{ section.id }}" {{ b.shopify_attributes }}><summary>{{ b.settings.q }}</summary><p>{{ b.settings.a | replace: '{plazo}', settings.ship_time | replace: '{coste}', settings.ship_cost | replace: '{correo}', settings.email }}</p></details>{%- endfor -%}</div>
+</section>
+{% schema %}
+{"name":"Preguntas frecuentes","settings":[{"type":"text","id":"title","label":"Título","default":"Dudas normales"},{"type":"select","id":"level","label":"Nivel del título","options":[{"value":"1","label":"Principal de la página"},{"value":"2","label":"Sección"}],"default":"2"}],"blocks":[{"type":"q","name":"Pregunta","settings":[{"type":"text","id":"q","label":"Pregunta"},{"type":"textarea","id":"a","label":"Respuesta"}]}],"presets":[{"name":"Preguntas"}]}
+{% endschema %}

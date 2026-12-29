@@ -1,0 +1,43 @@
+{%- assign v = product.selected_or_first_available_variant -%}
+<section class="wrap pdp" data-product data-url="{{ product.url }}" data-section="{{ section.id }}">
+  <div class="gal" aria-label="{{ 'product.images' | t }}">
+    <div class="gal__main" data-gallery>
+    {%- if product.media.size > 0 -%}
+      {%- for m in product.media -%}<figure id="m-{{ m.id }}" data-media="{{ m.id }}">
+        {%- case m.media_type -%}{%- when 'image' -%}{% if forloop.first %}{{ m | image_url: width: 1600 | image_tag: widths: '400,700,1000,1600', sizes: '(max-width:900px) 100vw, 55vw', loading: 'eager', fetchpriority: 'high' }}{% else %}{{ m | image_url: width: 1600 | image_tag: widths: '400,700,1000,1600', sizes: '(max-width:900px) 100vw, 55vw', loading: 'lazy' }}{% endif %}
+        {%- when 'video' -%}{{ m | video_tag: controls: true, muted: true }}{%- when 'external_video' -%}{{ m | external_video_tag }}{%- when 'model' -%}{{ m | model_viewer_tag }}{%- endcase -%}</figure>{%- endfor -%}
+    {%- else -%}
+      {%- assign demo = 'fc-blanco,fc-cabezal,fc-salon,fc-bano,fc-migas,fc-labio' | split: ',' -%}
+      {%- for d in demo -%}{% assign f = d | append: '.webp' %}<figure>{% render 'pic', asset: f, alt: product.title, eager: forloop.first %}</figure>{%- endfor -%}
+    {%- endif -%}
+    </div>
+    <div class="gal__dots" data-thumbs></div>
+  </div>
+  <div class="buy">
+    <h1 class="h-l">{{ product.title }}</h1>
+    <p class="price" data-price><span class="strong">{{ v.price | money }}</span>{% if v.compare_at_price > v.price %} <s>{{ v.compare_at_price | money }}</s>{% endif %} <span class="small">{{ 'product.taxes' | t }}</span></p>
+    {%- for b in section.blocks -%}{%- case b.type -%}
+    {%- when 'short' -%}<p class="lead" {{ b.shopify_attributes }}>{{ b.settings.text }}</p>
+    {%- when 'buy' -%}
+    <div {{ b.shopify_attributes }}>{%- form 'product', product, data-buy: '' -%}
+      <input type="hidden" name="id" value="{{ v.id }}">
+      {%- unless product.has_only_default_variant -%}{%- for o in product.options_with_values -%}
+      <fieldset class="opt"><legend>{{ o.name }}</legend><div class="opt__r">{%- for val in o.values -%}<label><input type="radio" name="opt-{{ o.position }}" value="{{ val | escape }}" {% if o.selected_value == val %}checked{% endif %}><span>{{ val }}</span></label>{%- endfor -%}</div></fieldset>
+      {%- endfor -%}{%- endunless -%}
+      <div class="buy__row"><div class="qty" data-qty><button type="button" data-step="-1" aria-label="{{ 'cart.less' | t }}">−</button><input type="number" name="quantity" min="1" value="1" aria-label="{{ 'cart.quantity' | t }}"><button type="button" data-step="1" aria-label="{{ 'cart.more' | t }}">+</button></div>
+      <button class="btn btn--full" type="submit" name="add" data-add {% unless v.available %}disabled{% endunless %}>{% if v.available %}{{ 'product.add' | t }}{% else %}{{ 'product.sold_out' | t }}{% endif %}</button></div>
+      {% if b.settings.dynamic %}{{ form | payment_button }}{% endif %}
+      <p class="err" role="alert" data-error hidden></p>
+    {%- endform -%}</div>
+    {%- when 'facts' -%}<ul class="marks" {{ b.shopify_attributes }}>{% assign a = b.settings.list | newline_to_br | split: '<br />' %}{% for i in a %}<li>{% render 'mark' %}<span>{{ i | strip | replace: '{plazo}', settings.ship_time | replace: '{coste}', settings.ship_cost }}</span></li>{% endfor %}</ul>
+    {%- when 'desc' -%}{% if product.description != blank %}<details class="tile" open {{ b.shopify_attributes }}><summary>{{ b.settings.title }}</summary><div class="rte">{{ product.description }}</div></details>{% endif %}
+    {%- when 'tab' -%}<details class="tile" {{ b.shopify_attributes }}><summary>{{ b.settings.title }}</summary><div class="rte">{{ b.settings.text | replace: '{plazo}', settings.ship_time | replace: '{coste}', settings.ship_cost | replace: '{correo}', settings.email }}</div></details>
+    {%- when '@app' -%}{% render b %}
+    {%- endcase -%}{%- endfor -%}
+  </div>
+  <script type="application/json" data-variants>[{%- for x in product.variants -%}{"id":{{ x.id }},"o":{{ x.options | json }},"a":{{ x.available | json }},"p":{{ x.price | money | json }},"c":{% if x.compare_at_price > x.price %}{{ x.compare_at_price | money | json }}{% else %}null{% endif %},"m":{{ x.featured_media.id | default: 'null' }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]</script>
+  <div class="stick" data-stick hidden><span class="strong">{{ product.title }}</span><button class="btn" type="button" data-stick-add>{{ 'product.add' | t }} · <span data-stick-price>{{ v.price | money }}</span></button></div>
+</section>
+{% schema %}
+{"name":"Producto","blocks":[{"type":"@app"},{"type":"short","name":"Frase","settings":[{"type":"textarea","id":"text","label":"Texto"}]},{"type":"buy","name":"Botones de compra","limit":1,"settings":[{"type":"checkbox","id":"dynamic","label":"Mostrar “Comprar ahora”","default":true}]},{"type":"facts","name":"Lista de datos","settings":[{"type":"textarea","id":"list","label":"Uno por línea"}]},{"type":"desc","name":"Descripción","limit":1,"settings":[{"type":"text","id":"title","label":"Título","default":"Descripción"}]},{"type":"tab","name":"Desplegable","settings":[{"type":"text","id":"title","label":"Título"},{"type":"richtext","id":"text","label":"Texto"}]}]}
+{% endschema %}

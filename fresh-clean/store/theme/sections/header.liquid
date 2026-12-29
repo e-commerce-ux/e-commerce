@@ -1,0 +1,15 @@
+<div class="bar"><p>{{ section.settings.notice | replace: '{plazo}', settings.ship_time }}</p></div>
+<header class="head wrap">
+  <a class="brand" href="{{ routes.root_url }}" aria-label="{{ shop.name }}">{% if section.settings.logo != blank %}{{ section.settings.logo | image_url: width: 400 | image_tag: alt: shop.name, class: 'brand__img' }}{% else %}{% render 'mark' %}<span>Fresh Clean</span>{% endif %}</a>
+  <nav class="nav" id="menu" aria-label="{{ 'general.menu' | t }}">
+    {%- if section.settings.menu.links.size > 0 -%}{%- for l in section.settings.menu.links -%}<a href="{{ l.url }}" {% if l.active %}aria-current="page"{% endif %}>{{ l.title }}</a>{%- endfor -%}
+    {%- else -%}<a href="{{ routes.root_url }}#usos">Para qué sirve</a><a href="{{ routes.root_url }}#como">Cómo se usa</a><a href="{{ routes.root_url }}#dudas">Dudas</a>{%- endif -%}
+  </nav>
+  <div class="head__act">
+    <button class="textbtn only-phone" type="button" data-menu aria-expanded="false" aria-controls="menu">{{ 'general.menu' | t }}</button>
+    <a class="textbtn" href="{{ routes.cart_url }}" data-cart-open aria-label="{{ 'cart.open' | t }}">Carrito <span data-cart-count>{{ cart.item_count }}</span></a>
+  </div>
+</header>
+{% schema %}
+{"name":"Cabecera","settings":[{"type":"text","id":"notice","label":"Aviso superior","info":"{plazo} se cambia por el plazo de entrega","default":"Entrega en {plazo} · 14 días para devolver"},{"type":"image_picker","id":"logo","label":"Logotipo (opcional)"},{"type":"link_list","id":"menu","label":"Menú","default":"main-menu"}]}
+{% endschema %}

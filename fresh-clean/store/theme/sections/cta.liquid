@@ -1,0 +1,6 @@
+{%- assign p = section.settings.product | default: collections.all.products.first -%}
+<section class="close"><div class="wrap close__in"><div><h2 class="h-l">{{ section.settings.title }}</h2><p class="lead">{{ section.settings.text }}</p><a class="btn btn--mint" href="{{ p.url | default: routes.all_products_collection_url }}">{{ section.settings.cta }}</a></div>
+{% render 'pic', image: section.settings.image, asset: 'fc-pack2.webp', alt: 'Dos escobas Fresh Clean, una menta y otra gris', class: 'shape', w: 1200, h: 1500, sizes: '(max-width:800px) 100vw, 40vw' %}</div></section>
+{% schema %}
+{"name":"Cierre","settings":[{"type":"text","id":"title","label":"Título","default":"Una para casa, otra para el baño"},{"type":"textarea","id":"text","label":"Texto","default":"Elige una o llévate dos y deja cada una en su sitio."},{"type":"text","id":"cta","label":"Botón","default":"Elegir color y pack"},{"type":"product","id":"product","label":"Producto"},{"type":"image_picker","id":"image","label":"Imagen"}],"presets":[{"name":"Cierre"}]}
+{% endschema %}

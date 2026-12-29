@@ -1,0 +1,15 @@
+<section class="sec wrap how" id="como">
+  <div class="split"><h2 class="h-l">{{ section.settings.title }}</h2><p class="lead">{{ section.settings.text }}</p></div>
+  <div class="acc" data-acc>
+    {%- for b in section.blocks -%}
+    <article class="acc__p acc__p--{{ forloop.index }}" {% if forloop.first %}data-on{% endif %} {{ b.shopify_attributes }}>
+      <h3><button type="button" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}">{{ b.settings.name }}</button></h3>
+      <div class="acc__b"><p>{{ b.settings.text }}</p>{% render 'pic', image: b.settings.image, asset: b.settings.asset, alt: b.settings.alt, sizes: '(max-width:800px) 100vw, 30vw' %}</div>
+    </article>
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{"name":"Cómo se usa","settings":[{"type":"text","id":"title","label":"Título","default":"Cómo se usa"},{"type":"textarea","id":"text","label":"Texto"}],
+"blocks":[{"type":"paso","name":"Paso","limit":5,"settings":[{"type":"text","id":"name","label":"Nombre"},{"type":"textarea","id":"text","label":"Texto"},{"type":"image_picker","id":"image","label":"Imagen"},{"type":"text","id":"asset","label":"Imagen del tema"},{"type":"text","id":"alt","label":"Descripción de la imagen"}]}],"presets":[{"name":"Cómo se usa"}]}
+{% endschema %}

@@ -1,0 +1,15 @@
+{%- for item in cart.items -%}
+<li class="line" data-line="{{ forloop.index }}">
+  <a class="line__pic" href="{{ item.url }}">{% if item.image %}{{ item.image | image_url: width: 240 | image_tag: alt: item.product.title, loading: 'lazy' }}{% else %}<img src="{{ 'fc-blanco.webp' | asset_url }}" alt="{{ item.product.title | escape }}" width="120" height="150">{% endif %}</a>
+  <div class="line__info"><a class="strong" href="{{ item.url }}">{{ item.product.title }}</a>
+    {%- unless item.product.has_only_default_variant %}<span class="muted">{{ item.variant.title }}</span>{% endunless -%}
+    <div class="qty" data-qty>
+      <button type="button" data-step="-1" aria-label="{{ 'cart.less' | t }}">−</button>
+      <input type="number" name="updates[]" min="0" value="{{ item.quantity }}" aria-label="{{ 'cart.quantity' | t }}" data-line-input>
+      <button type="button" data-step="1" aria-label="{{ 'cart.more' | t }}">+</button>
+    </div>
+    <a class="link small" href="{{ item.url_to_remove }}" data-remove>{{ 'cart.remove' | t }}</a>
+  </div>
+  <span class="line__price strong">{{ item.final_line_price | money }}</span>
+</li>
+{%- endfor -%}

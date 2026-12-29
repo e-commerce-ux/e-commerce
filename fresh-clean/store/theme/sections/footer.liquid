@@ -1,0 +1,15 @@
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p class="foot__word" aria-hidden="true"><span>FRESH</span><span>CLEAN</span></p>
+    <div class="foot__cols">
+      <div><h2 class="h-s">Tienda</h2>{% for l in section.settings.menu.links %}<a href="{{ l.url }}">{{ l.title }}</a>{% endfor %}{% if section.settings.menu.links.size == 0 %}<a href="{{ routes.all_products_collection_url }}">La escoba</a><a href="/pages/sobre-fresh-clean">Sobre Fresh Clean</a><a href="/pages/preguntas-frecuentes">Preguntas frecuentes</a>{% endif %}</div>
+      <div><h2 class="h-s">Ayuda</h2><a href="/pages/contacto">Contacto</a><a href="/pages/seguimiento">Seguir mi pedido</a><a href="/pages/envios">Envíos</a><a href="/pages/devoluciones">Devoluciones</a><a href="/pages/desistimiento">Desistir de mi compra</a></div>
+      <div><h2 class="h-s">Legal</h2>{% for p in shop.policies %}<a href="{{ p.url }}">{{ p.title }}</a>{% endfor %}{% if shop.policies.size == 0 %}<a href="/pages/privacidad">Privacidad</a><a href="/pages/condiciones">Condiciones de venta</a>{% endif %}</div>
+      <div><h2 class="h-s">Escríbenos</h2><p>{{ settings.email }}</p><p class="pays">{% for t in shop.enabled_payment_types %}{{ t | payment_type_svg_tag }}{% endfor %}</p></div>
+    </div>
+    <p class="small">© {{ 'now' | date: '%Y' }} {{ shop.name }}</p>
+  </div>
+</footer>
+{% schema %}
+{"name":"Pie de página","settings":[{"type":"link_list","id":"menu","label":"Menú de tienda"}]}
+{% endschema %}

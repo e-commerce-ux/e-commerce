@@ -1,0 +1,5 @@
+{%- assign others = 0 -%}{%- for p in collections.all.products limit: 5 -%}{%- if p.id != product.id -%}{%- assign others = others | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- if others > 0 -%}<section class="sec wrap"><h2 class="h-l">{{ section.settings.title }}</h2><div class="grid">{%- for p in collections.all.products limit: 5 -%}{%- if p.id != product.id -%}{% render 'card', product: p %}{%- endif -%}{%- endfor -%}</div></section>{%- endif -%}
+{% schema %}
+{"name":"Otros productos","settings":[{"type":"text","id":"title","label":"Título","default":"También en la tienda"}],"presets":[{"name":"Otros productos"}]}
+{% endschema %}

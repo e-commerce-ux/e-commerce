@@ -16,3 +16,7 @@ node_modules/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Trabajo interno: costes, proveedores y estrategia (el repositorio es publico)
+privado/
+.taste-skill/

@@ -1,0 +1,7 @@
+{%- comment -%} image: imagen elegida en el editor · asset: imagen del tema si no hay otra · alt, w, h, class, eager, sizes {%- endcomment -%}
+{%- if image != blank -%}
+  {%- if eager -%}{{ image | image_url: width: 1800 | image_tag: widths: '400,700,1000,1400,1800', sizes: sizes, class: class, alt: alt, loading: 'eager', fetchpriority: 'high' }}
+  {%- else -%}{{ image | image_url: width: 1800 | image_tag: widths: '400,700,1000,1400,1800', sizes: sizes, class: class, alt: alt, loading: 'lazy' }}{%- endif -%}
+{%- else -%}
+  <img src="{{ asset | asset_url }}" alt="{{ alt | escape }}" width="{{ w | default: 1600 }}" height="{{ h | default: 1200 }}" class="{{ class }}" {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+{%- endif -%}

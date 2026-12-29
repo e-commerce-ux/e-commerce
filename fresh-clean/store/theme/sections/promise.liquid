@@ -1,0 +1,6 @@
+<section class="sec wrap prom"><h2 class="h-l">{{ section.settings.title }}</h2>
+  <div class="prom__g">{%- for b in section.blocks -%}<div {{ b.shopify_attributes }}><h3 class="h-m">{{ b.settings.name }}</h3><p>{{ b.settings.text | replace: '{plazo}', settings.ship_time | replace: '{coste}', settings.ship_cost | replace: '{correo}', settings.email }}</p></div>{%- endfor -%}</div>
+</section>
+{% schema %}
+{"name":"Envío y garantía","settings":[{"type":"text","id":"title","label":"Título","default":"Qué pasa después de comprar"}],"blocks":[{"type":"p","name":"Promesa","settings":[{"type":"text","id":"name","label":"Título"},{"type":"textarea","id":"text","label":"Texto","info":"{plazo}, {coste} y {correo} se rellenan con los ajustes del tema"}]}],"presets":[{"name":"Envío y garantía"}]}
+{% endschema %}

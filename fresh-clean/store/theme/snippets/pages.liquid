@@ -1,0 +1,1 @@
+{%- if paginate.pages > 1 -%}<nav class="pagenav">{% if paginate.previous %}<a class="link" href="{{ paginate.previous.url }}">{{ 'general.prev' | t }}</a>{% endif %}{% if paginate.next %}<a class="link" href="{{ paginate.next.url }}">{{ 'general.next' | t }}</a>{% endif %}</nav>{%- endif -%}

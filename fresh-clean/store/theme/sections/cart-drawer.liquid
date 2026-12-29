@@ -1,0 +1,15 @@
+<dialog class="drawer" id="carrito" aria-labelledby="carrito-t" data-drawer>
+  <div class="drawer__top"><h2 class="h-m" id="carrito-t">{{ 'cart.title' | t }}</h2><button class="textbtn" type="button" data-close>{{ 'general.close' | t }}</button></div>
+  {%- if cart.item_count == 0 -%}
+    <div class="drawer__empty"><p class="lead">{{ 'cart.empty' | t }}</p><p>{{ 'cart.empty_text' | t }}</p><a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.shop' | t }}</a></div>
+  {%- else -%}
+    <ul class="lines">{% render 'line-items' %}</ul>
+    <div class="drawer__end"><p class="sum"><span>{{ 'cart.subtotal' | t }}</span><span>{{ cart.total_price | money }}</span></p><p class="small">{{ 'cart.taxes' | t }}</p>
+    <form action="{{ routes.cart_url }}" method="post"><button class="btn btn--full" name="checkout">{{ 'cart.checkout' | t }}</button></form><a class="link" href="{{ routes.cart_url }}">{{ 'cart.view' | t }}</a></div>
+  {%- endif -%}
+  <p class="err" role="alert" data-cart-error hidden>{{ 'cart.error' | t }}</p>
+  <span hidden data-count-source>{{ cart.item_count }}</span>
+</dialog>
+{% schema %}
+{"name":"Carrito lateral","settings":[]}
+{% endschema %}

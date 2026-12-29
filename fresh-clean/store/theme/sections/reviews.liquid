@@ -1,0 +1,7 @@
+<section class="sec wrap rev" id="opiniones">
+  <h2 class="h-l">{{ section.settings.title }}</h2>
+  <div class="rev__b">{%- if section.blocks.size > 0 -%}{%- for b in section.blocks -%}{% render b %}{%- endfor -%}{%- else -%}<p class="lead">{{ section.settings.empty }}</p>{%- endif -%}</div>
+</section>
+{% schema %}
+{"name":"Opiniones","settings":[{"type":"paragraph","content":"Añade aquí el bloque de tu app de reseñas. No escribas opiniones a mano."},{"type":"text","id":"title","label":"Título","default":"Opiniones"},{"type":"textarea","id":"empty","label":"Texto mientras no haya opiniones","default":"Acabamos de empezar y todavía no hay opiniones. Aquí saldrán las de quienes hayan comprado, sean buenas o malas."}],"blocks":[{"type":"@app"}],"presets":[{"name":"Opiniones"}]}
+{% endschema %}

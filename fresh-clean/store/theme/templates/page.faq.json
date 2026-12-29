@@ -1,0 +1,74 @@
+{
+  "sections": {
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "title": "Preguntas frecuentes",
+        "level": "1"
+      },
+      "blocks": {
+        "q1": {
+          "type": "q",
+          "settings": {
+            "q": "¿Sirve para cualquier suelo?",
+            "a": "Está pensada para suelos lisos: baldosa, parqué, laminado, vinilo o linóleo. En suelos con mucha junta o relieve, la goma no llega al fondo del hueco."
+          }
+        },
+        "q2": {
+          "type": "q",
+          "settings": {
+            "q": "¿Funciona en alfombras?",
+            "a": "No la recomendamos para alfombras. Está pensada para suelos lisos."
+          }
+        },
+        "q3": {
+          "type": "q",
+          "settings": {
+            "q": "¿Puedo usarla en mojado?",
+            "a": "Sí. El labio de goma arrastra el agua hacia el desagüe o el recogedor. Sécala o déjala colgada al terminar."
+          }
+        },
+        "q4": {
+          "type": "q",
+          "settings": {
+            "q": "¿Cómo se limpia?",
+            "a": "Pasa la goma por agua y quita el pelo con la mano. Al no tener cerdas, no hay dónde se enrede."
+          }
+        },
+        "q5": {
+          "type": "q",
+          "settings": {
+            "q": "¿Cuánto mide?",
+            "a": "Unos 30 cm de ancho y unos 93 cm de largo. Son medidas aproximadas: las confirmaremos midiendo la nuestra antes de abrir."
+          }
+        },
+        "q6": {
+          "type": "q",
+          "settings": {
+            "q": "¿Cuánto tarda el pedido?",
+            "a": "El plazo es de {plazo}. Te mandamos el número de seguimiento por correo en cuanto sale."
+          }
+        },
+        "q7": {
+          "type": "q",
+          "settings": {
+            "q": "¿Y si no me convence?",
+            "a": "Tienes 14 días naturales desde que la recibes para devolverla sin dar explicaciones. Escríbenos a {correo} y te decimos cómo."
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7"
+      ]
+    }
+  },
+  "order": [
+    "faq"
+  ]
+}

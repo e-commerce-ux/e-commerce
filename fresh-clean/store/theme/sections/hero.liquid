@@ -1,0 +1,17 @@
+{%- assign p = section.settings.product | default: collections.all.products.first -%}
+<section class="hero">
+  <div class="wrap hero__in">
+    <div class="hero__copy">
+      <h1 class="h-xl">{{ section.settings.title | newline_to_br }}</h1>
+      <p class="lead">{{ section.settings.text }}</p>
+      <a class="btn" href="{{ p.url | default: routes.all_products_collection_url }}">{{ section.settings.cta }}{% if p != blank %} · {{ p.price_min | money }}{% endif %}</a>
+    </div>
+    <div class="hero__art">
+      {% render 'mark', class: 'hero__mark' %}
+      {% render 'pic', image: section.settings.image, asset: 'fc-recorte-mint.webp', alt: 'Escoba de goma Fresh Clean en color menta', class: 'hero__pic', w: 937, h: 1050, eager: true, sizes: '(max-width:800px) 100vw, 60vw' %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"Portada","settings":[{"type":"textarea","id":"title","label":"Titular","default":"Barre pelo.\nArrastra agua."},{"type":"text","id":"text","label":"Frase","default":"La escoba de goma sin cerdas, para suelos lisos."},{"type":"text","id":"cta","label":"Botón","default":"Comprar"},{"type":"product","id":"product","label":"Producto"},{"type":"image_picker","id":"image","label":"Imagen (fondo transparente)"}],"presets":[{"name":"Portada"}]}
+{% endschema %}

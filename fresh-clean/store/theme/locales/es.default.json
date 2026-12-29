@@ -1,0 +1,11 @@
+{"general":{"skip":"Saltar al contenido","page":"Página {{ page }}","menu":"Menú","close":"Cerrar","search":"Buscar","account":"Cuenta","prev":"Anterior","next":"Siguiente"},
+"cart":{"title":"Tu carrito","empty":"Tu carrito está vacío","empty_text":"Cuando añadas una escoba, la verás aquí.","shop":"Ver la escoba","subtotal":"Subtotal","taxes":"Impuestos incluidos. El envío se calcula al pagar.","checkout":"Ir a pagar","view":"Ver carrito completo","remove":"Quitar","quantity":"Cantidad","less":"Quitar una unidad","more":"Añadir una unidad","update":"Actualizar","error":"No se ha podido actualizar el carrito. Inténtalo otra vez.","open":"Abrir carrito","note":"Nota para el pedido"},
+"product":{"add":"Añadir al carrito","adding":"Añadiendo…","sold_out":"Agotado","unavailable":"No disponible","sale":"Antes","price":"Precio","taxes":"IVA incluido","images":"Imágenes del producto","view_image":"Ver imagen {{ n }}"},
+"search":{"title":"Buscar","placeholder":"¿Qué buscas?","none":"No hay resultados para “{{ terms }}”.","results":"Resultados para “{{ terms }}”"},
+"contact":{"name":"Nombre","email":"Correo electrónico","order":"Número de pedido (si lo tienes)","message":"Mensaje","send":"Enviar mensaje","sent":"Mensaje enviado. Te responderemos por correo.","errors":"Revisa estos campos:"},
+"newsletter":{"done":"Listo. Te hemos apuntado."},
+"collection":{"empty":"Todavía no hay productos aquí.","products":"Productos"},
+"blog":{"empty":"Todavía no hay artículos."},
+"notfound":{"title":"Esta página ya no está","text":"Puede que el enlace sea antiguo.","home":"Volver al inicio"},
+"password":{"title":"Abrimos pronto","text":"Estamos preparando la tienda.","enter":"Entrar con contraseña","password":"Contraseña","submit":"Entrar"},
+"gift":{"title":"Tarjeta regalo","code":"Código","shop":"Ir a la tienda"}}

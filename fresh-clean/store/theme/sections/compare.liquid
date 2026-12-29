@@ -1,0 +1,10 @@
+<section class="field"><div class="sec wrap cmp">
+  <div class="cmp__copy"><h2 class="h-l">{{ section.settings.title }}</h2><p class="lead">{{ section.settings.text }}</p></div>
+  <div class="cmp__cols">
+    <div class="cmp__c cmp__c--yes"><h3 class="h-m">{{ section.settings.yes_title }}</h3><ul class="marks">{% assign a = section.settings.yes | newline_to_br | split: '<br />' %}{% for i in a %}<li>{% render 'mark' %}{{ i | strip }}</li>{% endfor %}</ul></div>
+    <div class="cmp__c"><h3 class="h-m">{{ section.settings.no_title }}</h3><ul class="marks">{% assign a = section.settings.no | newline_to_br | split: '<br />' %}{% for i in a %}<li>{% render 'mark' %}{{ i | strip }}</li>{% endfor %}</ul></div>
+  </div>
+</div></section>
+{% schema %}
+{"name":"Para qué sí y para qué no","settings":[{"type":"text","id":"title","label":"Título","default":"Qué sí, qué no"},{"type":"textarea","id":"text","label":"Texto"},{"type":"text","id":"yes_title","label":"Columna 1","default":"Úsala para"},{"type":"textarea","id":"yes","label":"Lista 1 (una por línea)"},{"type":"text","id":"no_title","label":"Columna 2","default":"Usa otra cosa para"},{"type":"textarea","id":"no","label":"Lista 2 (una por línea)"}],"presets":[{"name":"Para qué sí y para qué no"}]}
+{% endschema %}

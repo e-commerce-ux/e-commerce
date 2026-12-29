@@ -1,0 +1,4 @@
+<section class="sec wrap"><h1 class="h-l">{{ blog.title }}</h1>{%- paginate blog.articles by 9 -%}{%- if blog.articles.size == 0 -%}<p class="lead">{{ 'blog.empty' | t }}</p>{%- endif -%}<div class="grid">{%- for a in blog.articles -%}<a class="card" href="{{ a.url }}">{% if a.image %}{{ a.image | image_url: width: 900 | image_tag: loading: 'lazy', class: 'shape' }}{% endif %}<span class="strong">{{ a.title }}</span></a>{%- endfor -%}</div>{% render 'pages', paginate: paginate %}{%- endpaginate -%}</section>
+{% schema %}
+{"name":"Blog","settings":[]}
+{% endschema %}

@@ -1,0 +1,10 @@
+<section class="sec wrap det">
+  <h2 class="h-l">{{ section.settings.title }}</h2>
+  <div class="det__in">
+    {% render 'pic', image: section.settings.image, asset: 'fc-cabezal.webp', alt: 'Cabezal en abanico con labio de goma', class: 'shape det__pic', sizes: '(max-width:800px) 100vw, 50vw' %}
+    <dl class="det__list">{%- for b in section.blocks -%}<div {{ b.shopify_attributes }}><dt>{% render 'mark' %}{{ b.settings.name }}</dt><dd>{{ b.settings.text }}</dd></div>{%- endfor -%}</dl>
+  </div>
+</section>
+{% schema %}
+{"name":"Detalles del producto","settings":[{"type":"text","id":"title","label":"Título","default":"Pieza a pieza"},{"type":"image_picker","id":"image","label":"Imagen"}],"blocks":[{"type":"d","name":"Detalle","settings":[{"type":"text","id":"name","label":"Nombre"},{"type":"textarea","id":"text","label":"Texto"}]}],"presets":[{"name":"Detalles"}]}
+{% endschema %}

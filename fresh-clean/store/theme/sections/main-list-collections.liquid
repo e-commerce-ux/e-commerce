@@ -1,0 +1,4 @@
+<section class="sec wrap"><h1 class="h-l">{{ 'collection.products' | t }}</h1><div class="grid">{%- for c in collections -%}<a class="card" href="{{ c.url }}"><span class="h-m">{{ c.title }}</span></a>{%- endfor -%}</div></section>
+{% schema %}
+{"name":"Colecciones","settings":[]}
+{% endschema %}

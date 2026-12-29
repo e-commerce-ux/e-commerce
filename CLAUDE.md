@@ -5,10 +5,10 @@ Este repositorio es el lugar común de trabajo: lo que no está aquí, el otro s
 
 ## Contexto del negocio
 
-- Producto o nicho: pendiente de decidir
+- Producto o nicho: escoba de goma sin cerdas para suelos lisos (en preparación; falta validar muestra y rentabilidad)
 - Mercado: pendiente de confirmar
 - Cliente ideal: pendiente
-- Nombre y tono de marca: pendiente
+- Nombre y tono de marca: Fresh Clean (falta comprobar el registro de marca). Tono claro y directo: decir para qué sirve y para qué no
 
 Actualiza esta sección cuando los socios decidan algo. No rellenes los pendientes con suposiciones.
 

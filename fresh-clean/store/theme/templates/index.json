@@ -1,0 +1,284 @@
+{
+  "sections": {
+    "portada": {
+      "type": "hero",
+      "settings": {
+        "title": "Barre pelo.\nArrastra agua.",
+        "text": "La escoba de goma sin cerdas, para suelos lisos.",
+        "cta": "Comprar"
+      }
+    },
+    "usos": {
+      "type": "uses",
+      "settings": {
+        "title": "¿Qué hay en el suelo?"
+      },
+      "blocks": {
+        "uso1": {
+          "type": "uso",
+          "settings": {
+            "name": "Pelo",
+            "text": "La goma junta el pelo en una línea en vez de levantarlo. Luego lo recoges de una vez.",
+            "asset": "fc-salon.webp",
+            "alt": "La escoba junta pelo en un suelo de madera junto a un sofá"
+          }
+        },
+        "uso2": {
+          "type": "uso",
+          "settings": {
+            "name": "Agua",
+            "text": "El mismo labio hace de haragán: lleva el agua de la ducha o de fregar hasta donde quieras.",
+            "asset": "fc-bano.webp",
+            "alt": "La escoba arrastra agua en un baño de baldosa clara"
+          }
+        },
+        "uso3": {
+          "type": "uso",
+          "settings": {
+            "name": "Migas",
+            "text": "Arrastra migas y polvo sobre suelo liso. Para restos grandes, mejor una escoba normal.",
+            "asset": "fc-migas.webp",
+            "alt": "La escoba reúne migas sobre un suelo de madera"
+          }
+        }
+      },
+      "block_order": [
+        "uso1",
+        "uso2",
+        "uso3"
+      ]
+    },
+    "como": {
+      "type": "how",
+      "settings": {
+        "title": "Cómo se usa",
+        "text": "Se mueve distinto a una escoba de cerdas: no golpea el suelo, lo recorre."
+      },
+      "blocks": {
+        "paso1": {
+          "type": "paso",
+          "settings": {
+            "name": "Apoya",
+            "text": "Pon el labio de goma plano contra el suelo, con el mango un poco inclinado hacia ti.",
+            "asset": "fc-labio.webp",
+            "alt": "Labio de goma apoyado en el suelo"
+          }
+        },
+        "paso2": {
+          "type": "paso",
+          "settings": {
+            "name": "Arrastra",
+            "text": "Tira en pasadas largas y seguidas, siempre en la misma dirección.",
+            "asset": "fc-salon.webp",
+            "alt": "La escoba en un salón"
+          }
+        },
+        "paso3": {
+          "type": "paso",
+          "settings": {
+            "name": "Recoge",
+            "text": "Junta todo en un punto y pásalo al recogedor. Con agua, llévala al desagüe.",
+            "asset": "fc-migas.webp",
+            "alt": "Migas reunidas delante de la escoba"
+          }
+        },
+        "paso4": {
+          "type": "paso",
+          "settings": {
+            "name": "Aclara",
+            "text": "Pasa la goma por agua y cuélgala del agujero del mango para que se seque.",
+            "asset": "fc-mango.webp",
+            "alt": "Extremo del mango con agujero para colgar"
+          }
+        }
+      },
+      "block_order": [
+        "paso1",
+        "paso2",
+        "paso3",
+        "paso4"
+      ]
+    },
+    "si-no": {
+      "type": "compare",
+      "settings": {
+        "title": "Qué sí, qué no",
+        "text": "Preferimos que la compres sabiendo para qué es.",
+        "yes_title": "Úsala para",
+        "yes": "Pelo de perro, de gato y del tuyo\nPolvo y pelusas en suelo liso\nAgua en baño, cocina o terraza\nMigas y restos pequeños",
+        "no_title": "Usa otra cosa para",
+        "no": "Alfombras y moquetas\nRestos grandes o pesados\nSuelos con mucho relieve\nFregar manchas pegadas"
+      }
+    },
+    "detalles": {
+      "type": "details",
+      "settings": {
+        "title": "Pieza a pieza"
+      },
+      "blocks": {
+        "d1": {
+          "type": "d",
+          "settings": {
+            "name": "Labio de goma flexible",
+            "text": "Se dobla y se adapta al suelo. No lleva cerdas."
+          }
+        },
+        "d2": {
+          "type": "d",
+          "settings": {
+            "name": "Punta afilada",
+            "text": "Un lado del cabezal termina en punta para meterlo en esquinas y junto al rodapié."
+          }
+        },
+        "d3": {
+          "type": "d",
+          "settings": {
+            "name": "Cuerpo en abanico",
+            "text": "Las varillas dejan huecos, así el agua pasa al aclararla."
+          }
+        },
+        "d4": {
+          "type": "d",
+          "settings": {
+            "name": "Mango metálico",
+            "text": "Con agarre del color que elijas y agujero para colgarla."
+          }
+        },
+        "d5": {
+          "type": "d",
+          "settings": {
+            "name": "Unos 30 cm de ancho",
+            "text": "Medida aproximada, pendiente de confirmar con nuestra unidad."
+          }
+        }
+      },
+      "block_order": [
+        "d1",
+        "d2",
+        "d3",
+        "d4",
+        "d5"
+      ]
+    },
+    "promesa": {
+      "type": "promise",
+      "settings": {
+        "title": "Qué pasa después de comprar"
+      },
+      "blocks": {
+        "p1": {
+          "type": "p",
+          "settings": {
+            "name": "Sale con seguimiento",
+            "text": "Plazo de entrega: {plazo}. Coste de envío: {coste}. Lo ves antes de pagar."
+          }
+        },
+        "p2": {
+          "type": "p",
+          "settings": {
+            "name": "14 días para cambiar de idea",
+            "text": "Devuélvela sin dar explicaciones dentro de los 14 días siguientes a recibirla."
+          }
+        },
+        "p3": {
+          "type": "p",
+          "settings": {
+            "name": "3 años de garantía legal",
+            "text": "Es la que marca la ley en España para productos nuevos. Si falla por un defecto, respondemos."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3"
+      ]
+    },
+    "opiniones": {
+      "type": "reviews",
+      "settings": {}
+    },
+    "dudas": {
+      "type": "faq",
+      "settings": {
+        "title": "Dudas normales",
+        "level": "2"
+      },
+      "blocks": {
+        "q1": {
+          "type": "q",
+          "settings": {
+            "q": "¿Sirve para cualquier suelo?",
+            "a": "Está pensada para suelos lisos: baldosa, parqué, laminado, vinilo o linóleo. En suelos con mucha junta o relieve, la goma no llega al fondo del hueco."
+          }
+        },
+        "q2": {
+          "type": "q",
+          "settings": {
+            "q": "¿Funciona en alfombras?",
+            "a": "No la recomendamos para alfombras. Está pensada para suelos lisos."
+          }
+        },
+        "q3": {
+          "type": "q",
+          "settings": {
+            "q": "¿Puedo usarla en mojado?",
+            "a": "Sí. El labio de goma arrastra el agua hacia el desagüe o el recogedor. Sécala o déjala colgada al terminar."
+          }
+        },
+        "q4": {
+          "type": "q",
+          "settings": {
+            "q": "¿Cómo se limpia?",
+            "a": "Pasa la goma por agua y quita el pelo con la mano. Al no tener cerdas, no hay dónde se enrede."
+          }
+        },
+        "q5": {
+          "type": "q",
+          "settings": {
+            "q": "¿Cuánto mide?",
+            "a": "Unos 30 cm de ancho y unos 93 cm de largo. Son medidas aproximadas: las confirmaremos midiendo la nuestra antes de abrir."
+          }
+        },
+        "q6": {
+          "type": "q",
+          "settings": {
+            "q": "¿Cuánto tarda el pedido?",
+            "a": "El plazo es de {plazo}. Te mandamos el número de seguimiento por correo en cuanto sale."
+          }
+        },
+        "q7": {
+          "type": "q",
+          "settings": {
+            "q": "¿Y si no me convence?",
+            "a": "Tienes 14 días naturales desde que la recibes para devolverla sin dar explicaciones. Escríbenos a {correo} y te decimos cómo."
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7"
+      ]
+    },
+    "cierre": {
+      "type": "cta",
+      "settings": {}
+    }
+  },
+  "order": [
+    "portada",
+    "usos",
+    "como",
+    "si-no",
+    "detalles",
+    "promesa",
+    "opiniones",
+    "dudas",
+    "cierre"
+  ]
+}

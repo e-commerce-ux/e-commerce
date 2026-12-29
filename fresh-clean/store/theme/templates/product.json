@@ -1,0 +1,206 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {},
+      "blocks": {
+        "frase": {
+          "type": "short",
+          "settings": {
+            "text": "Un labio de goma en vez de cerdas. Junta el pelo, arrastra el agua y se limpia bajo el grifo."
+          }
+        },
+        "comprar": {
+          "type": "buy",
+          "settings": {
+            "dynamic": true
+          }
+        },
+        "datos": {
+          "type": "facts",
+          "settings": {
+            "list": "Entrega en {plazo}\n14 días para devolverla\n3 años de garantía legal"
+          }
+        },
+        "desc": {
+          "type": "desc",
+          "settings": {
+            "title": "Descripción"
+          }
+        },
+        "medidas": {
+          "type": "tab",
+          "settings": {
+            "title": "Medidas y materiales",
+            "text": "<ul><li>Ancho: unos 30 cm (aproximado)</li><li>Largo total: unos 93 cm (aproximado)</li><li>Labio: goma flexible</li><li>Mango: metálico</li><li>Colores: menta y gris</li></ul>"
+          }
+        },
+        "incluye": {
+          "type": "tab",
+          "settings": {
+            "title": "Qué recibes",
+            "text": "<p>Una o dos escobas, según el pack que elijas. El recogedor no está incluido.</p>"
+          }
+        },
+        "uso": {
+          "type": "tab",
+          "settings": {
+            "title": "Cómo se usa",
+            "text": "<p>Apoya el labio plano, tira en pasadas largas en la misma dirección, recoge y aclara la goma con agua.</p>"
+          }
+        },
+        "envio": {
+          "type": "tab",
+          "settings": {
+            "title": "Envío y devoluciones",
+            "text": "<p>Plazo de entrega: {plazo}. Coste: {coste}. Tienes 14 días naturales desde que la recibes para devolverla. Escríbenos a {correo}.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "frase",
+        "comprar",
+        "datos",
+        "desc",
+        "medidas",
+        "incluye",
+        "uso",
+        "envio"
+      ]
+    },
+    "usos": {
+      "type": "uses",
+      "settings": {
+        "title": "¿Qué hay en el suelo?"
+      },
+      "blocks": {
+        "uso1": {
+          "type": "uso",
+          "settings": {
+            "name": "Pelo",
+            "text": "La goma junta el pelo en una línea en vez de levantarlo. Luego lo recoges de una vez.",
+            "asset": "fc-salon.webp",
+            "alt": "La escoba junta pelo en un suelo de madera junto a un sofá"
+          }
+        },
+        "uso2": {
+          "type": "uso",
+          "settings": {
+            "name": "Agua",
+            "text": "El mismo labio hace de haragán: lleva el agua de la ducha o de fregar hasta donde quieras.",
+            "asset": "fc-bano.webp",
+            "alt": "La escoba arrastra agua en un baño de baldosa clara"
+          }
+        },
+        "uso3": {
+          "type": "uso",
+          "settings": {
+            "name": "Migas",
+            "text": "Arrastra migas y polvo sobre suelo liso. Para restos grandes, mejor una escoba normal.",
+            "asset": "fc-migas.webp",
+            "alt": "La escoba reúne migas sobre un suelo de madera"
+          }
+        }
+      },
+      "block_order": [
+        "uso1",
+        "uso2",
+        "uso3"
+      ]
+    },
+    "si-no": {
+      "type": "compare",
+      "settings": {
+        "title": "Qué sí, qué no",
+        "text": "Preferimos que la compres sabiendo para qué es.",
+        "yes_title": "Úsala para",
+        "yes": "Pelo de perro, de gato y del tuyo\nPolvo y pelusas en suelo liso\nAgua en baño, cocina o terraza\nMigas y restos pequeños",
+        "no_title": "Usa otra cosa para",
+        "no": "Alfombras y moquetas\nRestos grandes o pesados\nSuelos con mucho relieve\nFregar manchas pegadas"
+      }
+    },
+    "opiniones": {
+      "type": "reviews",
+      "settings": {}
+    },
+    "dudas": {
+      "type": "faq",
+      "settings": {
+        "title": "Dudas normales",
+        "level": "2"
+      },
+      "blocks": {
+        "q1": {
+          "type": "q",
+          "settings": {
+            "q": "¿Sirve para cualquier suelo?",
+            "a": "Está pensada para suelos lisos: baldosa, parqué, laminado, vinilo o linóleo. En suelos con mucha junta o relieve, la goma no llega al fondo del hueco."
+          }
+        },
+        "q2": {
+          "type": "q",
+          "settings": {
+            "q": "¿Funciona en alfombras?",
+            "a": "No la recomendamos para alfombras. Está pensada para suelos lisos."
+          }
+        },
+        "q3": {
+          "type": "q",
+          "settings": {
+            "q": "¿Puedo usarla en mojado?",
+            "a": "Sí. El labio de goma arrastra el agua hacia el desagüe o el recogedor. Sécala o déjala colgada al terminar."
+          }
+        },
+        "q4": {
+          "type": "q",
+          "settings": {
+            "q": "¿Cómo se limpia?",
+            "a": "Pasa la goma por agua y quita el pelo con la mano. Al no tener cerdas, no hay dónde se enrede."
+          }
+        },
+        "q5": {
+          "type": "q",
+          "settings": {
+            "q": "¿Cuánto mide?",
+            "a": "Unos 30 cm de ancho y unos 93 cm de largo. Son medidas aproximadas: las confirmaremos midiendo la nuestra antes de abrir."
+          }
+        },
+        "q6": {
+          "type": "q",
+          "settings": {
+            "q": "¿Cuánto tarda el pedido?",
+            "a": "El plazo es de {plazo}. Te mandamos el número de seguimiento por correo en cuanto sale."
+          }
+        },
+        "q7": {
+          "type": "q",
+          "settings": {
+            "q": "¿Y si no me convence?",
+            "a": "Tienes 14 días naturales desde que la recibes para devolverla sin dar explicaciones. Escríbenos a {correo} y te decimos cómo."
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7"
+      ]
+    },
+    "otros": {
+      "type": "related",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "usos",
+    "si-no",
+    "opiniones",
+    "dudas",
+    "otros"
+  ]
+}

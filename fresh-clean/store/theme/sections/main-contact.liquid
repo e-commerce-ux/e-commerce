@@ -1,0 +1,12 @@
+<section class="sec wrap page"><div><h1 class="h-l">{{ page.title }}</h1><div class="rte">{{ page.content }}</div></div><div class="page__b">
+{%- form 'contact', class: 'form' -%}
+{%- if form.posted_successfully? -%}<p class="ok" role="status">{{ 'contact.sent' | t }}</p>{%- endif -%}
+{%- if form.errors -%}<div class="err" role="alert"><p>{{ 'contact.errors' | t }}</p>{{ form.errors | default_errors }}</div>{%- endif -%}
+<label>{{ 'contact.name' | t }}<input name="contact[name]" autocomplete="name" value="{{ form.name }}"></label>
+<label>{{ 'contact.email' | t }}<input type="email" name="contact[email]" autocomplete="email" required value="{{ form.email }}"></label>
+<label>{{ 'contact.order' | t }}<input name="contact[pedido]"></label>
+<label>{{ 'contact.message' | t }}<textarea name="contact[body]" rows="6" required>{{ form.body }}</textarea></label>
+<button class="btn">{{ 'contact.send' | t }}</button>{%- endform -%}</div></section>
+{% schema %}
+{"name":"Contacto","settings":[]}
+{% endschema %}

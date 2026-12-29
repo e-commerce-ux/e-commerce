@@ -1,0 +1,5 @@
+<section class="sec wrap"><h1 class="h-l">{{ collection.title }}</h1>{% if collection.description != blank %}<div class="rte">{{ collection.description }}</div>{% endif %}
+{%- paginate collection.products by 12 -%}{%- if collection.products.size == 0 -%}<p class="lead">{{ 'collection.empty' | t }}</p>{%- else -%}<div class="grid">{%- for p in collection.products -%}{% render 'card', product: p %}{%- endfor -%}</div>{%- endif -%}{% render 'pages', paginate: paginate %}{%- endpaginate -%}</section>
+{% schema %}
+{"name":"Colección","settings":[]}
+{% endschema %}
