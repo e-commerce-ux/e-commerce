@@ -1,0 +1,280 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "product-title",
+          "settings": {}
+        },
+        "price": {
+          "type": "product-price",
+          "settings": {}
+        },
+        "variants": {
+          "type": "product-variants",
+          "settings": {}
+        },
+        "quantity": {
+          "type": "product-quantity",
+          "settings": {}
+        },
+        "buy": {
+          "type": "product-buy-buttons",
+          "settings": {}
+        },
+        "inventory": {
+          "type": "product-inventory",
+          "settings": {}
+        },
+        "description": {
+          "type": "product-description",
+          "settings": {
+            "mode": "short",
+            "lines": 8
+          }
+        },
+        "share": {
+          "type": "product-share",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "variants",
+        "quantity",
+        "buy",
+        "inventory",
+        "description",
+        "share"
+      ],
+      "settings": {}
+    },
+    "recently_viewed": {
+      "type": "recently-viewed",
+      "settings": {}
+    },
+    "pasos": {
+      "type": "steps",
+      "settings": {
+        "heading": "Cómo se usa",
+        "color_scheme": "scheme-2"
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Apoya",
+            "text": "<p>Pon el labio de goma plano contra el suelo.</p>",
+            "image": "shopify://shop_images/fc-labio.jpg"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Tira",
+            "text": "<p>Haz pasadas largas hacia ti, sin levantarla.</p>",
+            "image": "shopify://shop_images/fc-migas.jpg"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Aclara",
+            "text": "<p>Pásala por agua, quita el pelo con la mano y cuélgala.</p>",
+            "image": "shopify://shop_images/fc-cabezal.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ]
+    },
+    "comparativa": {
+      "type": "comparison-table",
+      "settings": {
+        "heading": "Qué sí, qué no",
+        "text": "<p>No sustituye a todas las escobas. Esto es lo que hace bien y lo que hace mejor otra.</p>",
+        "own_name": "Fresh Clean",
+        "own_image": "shopify://shop_images/fc-cabezal.jpg",
+        "rival_1_name": "Escoba de cerdas",
+        "rival_2_name": "",
+        "button_label": "",
+        "button_link": "/products/escoba-de-goma-fresh-clean",
+        "note": "<p>Comparación general entre los dos tipos de escoba. Puede variar según el modelo.</p>",
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "feature": "Sin cerdas donde se enrede el pelo",
+            "own": "sí",
+            "rival_1": "no",
+            "rival_2": "",
+            "rival_3": ""
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "feature": "Arrastra agua",
+            "own": "sí",
+            "rival_1": "Según modelo",
+            "rival_2": "",
+            "rival_3": ""
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "feature": "Se aclara con agua",
+            "own": "sí",
+            "rival_1": "Según modelo",
+            "rival_2": "",
+            "rival_3": ""
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "feature": "Restos grandes",
+            "own": "no",
+            "rival_1": "sí",
+            "rival_2": "",
+            "rival_3": ""
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "feature": "Alfombras",
+            "own": "no",
+            "rival_1": "Según modelo",
+            "rival_2": "",
+            "rival_3": ""
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5"
+      ]
+    },
+    "preguntas": {
+      "type": "faq",
+      "settings": {
+        "heading": "Dudas",
+        "color_scheme": "scheme-1",
+        "contact_text": "<p>Escríbenos y te contestamos por correo.</p>",
+        "contact_link": "/pages/contact"
+      },
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "¿Para qué suelos sirve?",
+            "answer": "<p>Para suelos lisos: baldosa, parqué, laminado, vinilo o linóleo. No la recomendamos para alfombras ni para suelos con mucho relieve.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "¿Recoge el agua?",
+            "answer": "<p>La arrastra hasta el desagüe o hasta donde quieras. No la absorbe.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "¿Cómo se limpia?",
+            "answer": "<p>Aclárala con agua y quita con la mano el pelo que quede en el borde.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "¿Incluye recogedor?",
+            "answer": "<p>No. Recibes una o dos escobas, según el pack que elijas.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "¿Cuánto tarda en llegar?",
+            "answer": "<p>[Plazo de entrega por confirmar]. Cuando salga, te enviaremos el seguimiento por correo.</p>"
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "¿Puedo devolverla?",
+            "answer": "<p>Sí. Tienes 14 días naturales desde que la recibes, sin dar explicaciones.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6"
+      ]
+    },
+    "garantia": {
+      "type": "guarantee-banner",
+      "settings": {
+        "seal_text": "14",
+        "seal_unit": "días",
+        "heading": "Si no te convence, la devuelves",
+        "text": "<p>Tienes 14 días naturales desde que la recibes. No hace falta explicar el motivo.</p>",
+        "link_label": "Leer cómo se devuelve",
+        "link": "/pages/devoluciones",
+        "color_scheme": "scheme-4"
+      },
+      "blocks": {
+        "condition_1": {
+          "type": "condition",
+          "settings": {
+            "icon": "clock",
+            "text": "El plazo cuenta desde la entrega."
+          }
+        },
+        "condition_2": {
+          "type": "condition",
+          "settings": {
+            "icon": "truck",
+            "text": "Coste del envío de vuelta: [por confirmar]."
+          }
+        },
+        "condition_3": {
+          "type": "condition",
+          "settings": {
+            "icon": "shield-check",
+            "text": "Además, la garantía legal de 3 años."
+          }
+        }
+      },
+      "block_order": [
+        "condition_1",
+        "condition_2",
+        "condition_3"
+      ]
+    }
+  },
+  "order": [
+    "main",
+    "pasos",
+    "comparativa",
+    "preguntas",
+    "garantia",
+    "recently_viewed"
+  ]
+}

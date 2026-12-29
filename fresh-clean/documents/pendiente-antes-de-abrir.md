@@ -8,16 +8,22 @@
 - [ ] Revisión profesional de privacidad, condiciones, devoluciones y cookies.
 - [ ] Desistimiento por internet (Directiva UE 2023/2673): la tienda lleva página y formulario; confirmar que bastan y que se envía el acuse de recibo.
 - [ ] Comprobar "Fresh Clean" en TMview, clases 21, 3 y 35.
-- [ ] Decidir cuenta y tienda de Shopify, plan, pagos e impuestos.
+- [ ] Decidir plan de Shopify, pagos e impuestos.
 
 ## En Shopify
-- [ ] Subir el tema sin publicarlo e importar el producto como borrador.
-- [ ] Crear las páginas de `store/pages` con las direcciones: sobre-fresh-clean, contacto, seguimiento, preguntas-frecuentes, envios, devoluciones, desistimiento, privacidad y condiciones.
-- [ ] Plantilla "contacto" para Contacto, "desistimiento" para Desistir y "faq" para Preguntas frecuentes.
-- [ ] Rellenar plazo, coste y correo en los ajustes del tema.
+- [x] Copia de Brio adaptada, sin publicar: "Fresh Clean (Brio)".
+- [x] Producto creado como borrador, con dos colores y pack de 2.
+- [x] Páginas creadas y ocultas.
+- [ ] Crear la zona de envío: el producto indica que ahora no se envía a ningún mercado.
+- [ ] Cambiar el nombre de la tienda: sigue siendo "Mi tienda" (se ve en el pie y en Google).
+- [ ] Rellenar lo que está entre corchetes: barra superior (plazo), garantía (coste de devolución), preguntas y páginas legales.
+- [ ] Añadir al menú del pie: Envíos, Devoluciones, Desistimiento, Privacidad y Condiciones. El menú es compartido con el tema publicado.
+- [ ] Hacer visibles las páginas cuando estén completas.
+- [ ] Peso y medidas del paquete en el producto, y referencias (SKU).
 - [ ] Copiar los textos legales también en Configuración > Políticas.
 - [ ] Banner de cookies, app de reseñas y correos automáticos.
 - [ ] Pedido de prueba completo.
+- [ ] Publicar el tema y el producto, con el visto bueno de los dos.
 
 ## Imágenes
 Son recreaciones 3D hechas a partir de las proporciones vistas en fotos del producto. No son fotografías. El mango y la caja con logo son propuestas sin confirmar.

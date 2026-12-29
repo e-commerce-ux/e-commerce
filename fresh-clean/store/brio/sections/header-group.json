@@ -1,0 +1,46 @@
+{
+  "type": "header",
+  "name": "Encabezado",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "blocks": {
+        "envio": {
+          "type": "message",
+          "settings": {
+            "icon": "truck",
+            "text": "Entrega en [plazo por confirmar]"
+          }
+        },
+        "devolucion": {
+          "type": "message",
+          "settings": {
+            "icon": "return",
+            "text": "14 días para devolverla"
+          }
+        },
+        "oferta": {
+          "type": "message",
+          "settings": {
+            "icon": "home",
+            "text": "Para suelos lisos"
+          }
+        }
+      },
+      "block_order": [
+        "envio",
+        "devolucion",
+        "oferta"
+      ],
+      "settings": {}
+    },
+    "header": {
+      "type": "header",
+      "settings": {}
+    }
+  },
+  "order": [
+    "announcement",
+    "header"
+  ]
+}

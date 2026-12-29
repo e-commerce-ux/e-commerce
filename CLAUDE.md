@@ -9,6 +9,7 @@ Este repositorio es el lugar común de trabajo: lo que no está aquí, el otro s
 - Mercado: pendiente de confirmar
 - Cliente ideal: pendiente
 - Nombre y tono de marca: Fresh Clean (falta comprobar el registro de marca). Tono claro y directo: decir para qué sirve y para qué no
+- Plantilla de la tienda: Brio, en la copia sin publicar "Fresh Clean (Brio)". Ver `fresh-clean/store/LEEME.md`
 
 Actualiza esta sección cuando los socios decidan algo. No rellenes los pendientes con suposiciones.
 

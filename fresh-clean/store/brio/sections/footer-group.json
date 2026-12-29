@@ -1,0 +1,62 @@
+{
+  "type": "footer",
+  "name": "Pie de página",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "marca": {
+          "type": "text",
+          "settings": {
+            "text": "<p>La escoba de goma sin cerdas, para suelos lisos. Te decimos para qué sirve y para qué no.</p>",
+            "image": "shopify://shop_images/logo-principal-menta.png",
+            "image_width": 180
+          }
+        },
+        "tienda": {
+          "type": "menu",
+          "settings": {
+            "menu": "main-menu",
+            "title": "Tienda"
+          }
+        },
+        "ayuda": {
+          "type": "menu",
+          "settings": {
+            "menu": "footer",
+            "title": "Ayuda"
+          }
+        },
+        "boletin": {
+          "type": "newsletter",
+          "settings": {
+            "title": "Te avisamos por correo",
+            "text": "<p>Solo cuando haya algo nuevo. Puedes darte de baja cuando quieras.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "marca",
+        "tienda",
+        "ayuda",
+        "boletin"
+      ],
+      "settings": {}
+    },
+    "popup": {
+      "type": "popup",
+      "disabled": true,
+      "settings": {}
+    },
+    "whatsapp": {
+      "type": "whatsapp",
+      "disabled": true,
+      "settings": {}
+    }
+  },
+  "order": [
+    "footer",
+    "popup",
+    "whatsapp"
+  ]
+}
