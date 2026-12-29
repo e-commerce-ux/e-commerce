@@ -75,7 +75,9 @@ Probado dentro de Shopify: el diseño y las reseñas importadas con foto. Falta 
 
 ### Botón para que los clientes escriban reseñas
 
-El cliente pone estrellas, texto, nombre, email y, si quiere, hasta 4 fotos y 1 vídeo de 40 MB. El email no se publica.
+El cliente pone estrellas, texto, nombre y, si quiere, hasta 4 fotos y 1 vídeo de 40 MB. No se le pide el email.
+
+Shopify no guarda comentarios sin email, así que el formulario pone siempre `sin-email@example.com`, que no es de nadie. Lo veréis en Gestionar comentarios. No se puede contestar a quien escribe: si alguien cuenta un problema, no sabréis cómo localizarlo.
 
 - **4 y 5 estrellas:** salen solas en la página, las primeras de la lista.
 - **1 a 3 estrellas:** quedan pendientes hasta que las aprobéis. Aprobadlas también si son reales: la página dice que publicamos las buenas y las malas, y la nota media solo es cierta con todas.
@@ -105,7 +107,7 @@ Cada blog tiene una entrada visible, "Opiniones de la escoba". No los pongáis e
 - Shopify filtra el spam solo. Alguna buena puede quedar retenida: miradlo de vez en cuando.
 - El envío pasa por el antispam de Shopify (hCaptcha). Si desconfía de alguien, le enseña la pantalla "Soy humano" y después envía la reseña. No lo desactivéis: sin él entraría spam directo a la página.
 - Al borrar una reseña, su foto o vídeo sigue en Cloudinary y se borra allí.
-- Nombre, email, fotos y vídeos son datos personales. Antes de abrir la tienda, contadlo en la política de privacidad, Cloudinary incluido.
+- Nombre, fotos y vídeos son datos personales. Antes de abrir la tienda, contadlo en la política de privacidad, Cloudinary incluido.
 
 Probado en una copia local, con foto y vídeo, en ordenador y móvil. En Shopify, el formulario envía y llega hasta la pantalla "Soy humano", que no deja pasar al navegador integrado de Claude. Falta ver una reseña publicada en Shopify y una subida real a Cloudinary.
 

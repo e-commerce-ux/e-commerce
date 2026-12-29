@@ -1,6 +1,7 @@
 {%- comment -%}
   Fresh Clean. Botón y formulario para escribir una reseña. Lo usa la sección fc-opiniones.
   La reseña se guarda como comentario de blog. Desde st.auto_from estrellas va al blog que publica solo; las demás, al que espera aprobación.
+  Shopify exige un email en cada comentario y aquí no se pide: va siempre el mismo, sin-email@example.com, que no es de nadie.
   Las fotos y el vídeo se suben a Cloudinary desde el navegador. Sin sus datos, el formulario sale sin ese campo.
 {%- endcomment -%}
 {%- liquid
@@ -48,10 +49,7 @@
           <ul class="fc-es__files" data-remove="{{ st.f_remove | escape }}"></ul>
         </div>
       {%- endif -%}
-      <div class="fc-es__two">
-        <label class="fc-es__field"><span>{{ st.f_name | escape }}</span><input type="text" name="name" maxlength="60" autocomplete="name" required>{%- if st.f_name_help != blank -%}<small>{{ st.f_name_help | escape }}</small>{%- endif -%}</label>
-        <label class="fc-es__field"><span>{{ st.f_email | escape }}</span><input type="email" name="email" maxlength="120" autocomplete="email" required>{%- if st.f_email_help != blank -%}<small>{{ st.f_email_help | escape }}</small>{%- endif -%}</label>
-      </div>
+      <label class="fc-es__field"><span>{{ st.f_name | escape }}</span><input type="text" name="name" maxlength="60" autocomplete="name" required>{%- if st.f_name_help != blank -%}<small>{{ st.f_name_help | escape }}</small>{%- endif -%}</label>
       {%- if st.f_terms != blank -%}<div class="fc-op__small">{{ st.f_terms }}</div>{%- endif -%}
       <div class="fc-op__small">{{ 'shopify.online_store.spam_detection.disclaimer_html' | t }}</div>
       <button type="submit" class="fc-op__write fc-es__send" data-send="{{ st.f_send | escape }}" data-wait="{{ st.f_wait | escape }}">{{ st.f_send | escape }}</button>
@@ -63,7 +61,7 @@
       <button type="button" class="fc-op__write" data-fc-es-close>{{ st.close_label | escape }}</button>
     </div>
     {%- form 'new_comment', mod, id: 'fc-es-post', class: 'fc-es__post', return_to: back -%}
-      <input type="hidden" name="comment[author]"><input type="hidden" name="comment[email]"><input type="hidden" name="comment[body]">
+      <input type="hidden" name="comment[author]"><input type="hidden" name="comment[email]" value="sin-email@example.com"><input type="hidden" name="comment[body]">
     {%- endform -%}
   </dialog>
 {%- elsif st.write_url != blank and st.write_label != blank -%}
@@ -91,7 +89,6 @@
   .fc-es__field { display: grid; gap: 6px; align-content: start; min-width: 0; }
   .fc-es__field small { font-size: 0.875em; opacity: 0.85; }
   .fc-es__field textarea, .fc-es__field input:not([type='file']) { width: 100%; min-height: 48px; padding: 11px 14px; border: 1px solid currentColor; border-radius: 10px; background: #fff; color: #12343a; font: inherit; font-size: max(1rem, 16px); }
-  .fc-es__two { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
   .fc-es__pick { position: relative; display: grid; place-items: center; min-height: 72px; padding: 12px; border: 2px dashed var(--fc-card-text); border-radius: 10px; font-weight: 700; text-align: center; cursor: pointer; }
   .fc-es__pick input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
   .fc-es__pick:has(:focus-visible) { outline: 2px solid currentColor; outline-offset: 3px; }
@@ -246,7 +243,6 @@
         send.textContent = send.dataset.wait;
         post.action = box.dataset[route];
         post.elements['comment[author]'].value = tidy(values.name);
-        post.elements['comment[email]'].value = values.email;
         post.elements['comment[body]'].value = body;
         const r = await deliver(post);
         if (/\/challenge/.test(r.url)) {
