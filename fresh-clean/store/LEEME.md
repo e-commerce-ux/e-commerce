@@ -22,7 +22,7 @@ Es una sección propia, sin app de pago ni marca de agua. Admite fotos y vídeos
 
 - **Números del proveedor.** Nota, total y reparto por estrellas, con su origen y fecha. No son de clientes nuestros, y la página lo dice.
 - **Reseñas importadas**, por ejemplo de AliExpress. Salen con la marca "Importada" y no cuentan en nuestra nota media.
-- **Reseñas de clientes de Fresh Clean.** Aún no hay. Se añaden a mano o con una app de reseñas.
+- **Reseñas de clientes de Fresh Clean.** Aún no hay. Las escriben ellos con el botón "Escribir una opinión", se añaden a mano o llegan con una app de reseñas.
 
 ### Dónde está cada cosa (copia "Fresh Clean (Brio)")
 
@@ -33,6 +33,8 @@ Es una sección propia, sin app de pago ni marca de agua. Admite fotos y vídeos
 | `blocks/fc-valoracion.liquid` | Estrellas bajo el título y resumen junto al botón |
 | `sections/fc-opiniones.liquid` | Sección de opiniones: resumen, filtros, tarjetas y visor de fotos y vídeos |
 | `snippets/fc-resena.liquid` | La tarjeta de cada reseña |
+| `snippets/fc-escribir.liquid` | Botón y formulario para escribir una reseña |
+| `snippets/fc-filas-web.liquid` | Lee las reseñas que llegan con el formulario |
 
 Hay copia de todo en `brio/fragmentos/`.
 
@@ -58,6 +60,7 @@ Todo se cambia en Shopify: Tienda online > Temas > Fresh Clean (Brio) > Personal
 | Estrellas, texto, fotos y vídeo de una reseña | El bloque "Reseña", dentro de la sección |
 | Marca "Importada", nota, filtros y cuántas se ven | Página de producto > Opiniones Fresh Clean |
 | Texto y tamaño de las estrellas bajo el título | Página de producto > bloque Valoración Fresh Clean |
+| Botón de escribir reseñas, textos del formulario y desde cuántas estrellas se publican solas | Página de producto > Opiniones Fresh Clean |
 | Forma y color de las estrellas | Ajustes del tema > Opiniones Fresh Clean |
 | Números del proveedor y fecha de consulta | Ajustes del tema > Opiniones Fresh Clean |
 
@@ -69,6 +72,39 @@ Todo se cambia en Shopify: Tienda online > Temas > Fresh Clean (Brio) > Personal
 **Puesto en la copia de Shopify el 29-12-2026.** Sustituye los textos que alguien había cambiado allí ("Opiniones", "Nuestras valoraciones" y "Reparto de las valoraciones"). La versión anterior sigue en el historial de cada archivo, en el editor de código.
 
 Probado dentro de Shopify: el diseño y las reseñas importadas con foto. Falta probar allí los filtros, el visor, los vídeos y la vista de móvil; solo se han probado en una copia local.
+
+### Botón para que los clientes escriban reseñas
+
+El cliente pone estrellas, texto, nombre, email y, si quiere, hasta 4 fotos y 1 vídeo de 40 MB. El email no se publica.
+
+- **4 y 5 estrellas:** salen solas en la página, las primeras de la lista.
+- **1 a 3 estrellas:** quedan pendientes hasta que las aprobéis. Aprobadlas también si son reales: la página dice que publicamos las buenas y las malas, y la nota media solo es cierta con todas.
+
+**Estado a 29-12-2026: el código está en la copia "Fresh Clean (Brio)", pero el botón no sale todavía.** Faltan los blogs y la cuenta de Cloudinary. Con los blogs basta para que funcione; sin Cloudinary, el formulario sale sin fotos ni vídeos.
+
+**1. Los blogs, donde se guardan las reseñas** (Shopify > Contenido > Artículos de blog > Gestionar blogs)
+
+| Blog | Dirección (lo que va tras `/blogs/`) | Comentarios |
+|---|---|---|
+| Reseñas | `resenas` | Permitidos, se publican solos |
+| Reseñas pendientes | `resenas-pendientes` | Permitidos, pendientes de moderación |
+
+Cada blog necesita una entrada visible, por ejemplo "Opiniones de la escoba". No los pongáis en el menú de la tienda. Shopify enseña 50 comentarios por entrada: cuando una llegue a 50, cread otra en el mismo blog y seguirá sola. Si las dos están llenas, el botón desaparece.
+
+**2. Cloudinary, donde se guardan las fotos y los vídeos.** Una sección de Shopify no puede guardar archivos de los visitantes. Plan gratuito: 25 créditos al mes, sin tarjeta (1 crédito = 1 GB guardado, 1 GB visto o 1000 transformaciones). Fuente: cloudinary.com/pricing, 29-12-2026.
+
+1. Crea la cuenta en cloudinary.com.
+2. En los ajustes de subida (Upload), crea un "upload preset" de tipo **Unsigned**. En formatos permitidos pon `jpg,png,webp,heic,mp4,mov,webm`.
+3. Copia el "cloud name" y el nombre del preset en la sección Opiniones Fresh Clean. No son contraseñas. La "API secret" no se pone en ningún sitio.
+
+**Aprobar o borrar reseñas:** Contenido > Artículos de blog > Gestionar comentarios. Empiezan por la nota, por ejemplo `2/5`. Lo que va detrás de `##` son las fotos y el vídeo: no lo cambiéis.
+
+- Puede escribir cualquiera, no solo quien haya comprado, y por eso no llevan la marca "Compra comprobada".
+- Shopify filtra el spam solo. Alguna buena puede quedar retenida: miradlo de vez en cuando.
+- Al borrar una reseña, su foto o vídeo sigue en Cloudinary y se borra allí.
+- Nombre, email, fotos y vídeos son datos personales. Antes de abrir la tienda, contadlo en la política de privacidad, Cloudinary incluido.
+
+Probado en una copia local, con foto y vídeo, en ordenador y móvil. Falta probar un envío real en Shopify y en Cloudinary.
 
 ### Importar reseñas desde un CSV
 

@@ -1,6 +1,6 @@
 {%- comment -%}
   Fresh Clean. Sección de opiniones.
-  Una sola lista, sin pestañas: reseñas de clientes, reseñas importadas (con su marca) y datos externos con su nota de origen.
+  Una sola lista, sin pestañas: reseñas de clientes (a mano o enviadas desde la web), reseñas importadas (con su marca) y datos externos con su nota de origen.
   Las importadas se pegan en el bloque "Reseñas importadas" con el texto que prepara el importador (fresh-clean/herramientas).
   Los externos se quitan cuando una app publica opiniones, igual que en las estrellas del título. Las medias no se mezclan.
   Textos, colores y tamaños: ajustes de esta sección.
@@ -41,6 +41,45 @@
   assign has_app = false
 -%}
 {%- capture cards -%}
+  {%- liquid
+    capture web_rows
+      render 'fc-filas-web', st: st
+    endcapture
+    assign rows = web_rows | strip | split: '~~' | sort | reverse
+    for row in rows
+      assign f = row | split: '|'
+      if f.size != 9 or f[7] == blank
+        continue
+      endif
+      assign body = f[2] | append: ': ' | append: f[7] | downcase
+      assign key = '||' | append: body | append: '||'
+      if seen contains key
+        continue
+      endif
+      assign seen = seen | append: body | append: '||'
+      assign stars = f[1] | plus: 0
+      assign o_total = o_total | plus: 1
+      assign o_sum = o_sum | plus: stars
+      assign o_all = o_all | append: stars | append: ','
+      if n_shown >= st.max_items
+        continue
+      endif
+      assign n_shown = n_shown | plus: 1
+      assign star_set = star_set | append: stars | append: ','
+      if f[4] != blank
+        assign n_photo = n_photo | plus: 1
+      endif
+      if f[5] != blank
+        assign n_video = n_video | plus: 1
+      endif
+      assign extra = false
+      if n_shown > st.first_items
+        assign extra = true
+      endif
+      assign text = f[7] | escape_once | prepend: '<p>' | append: '</p>'
+      render 'fc-resena', st: st, stars: stars, name: f[2], date: f[3], text: text, photos: f[4], video: f[5], poster: f[6], badge: '', gift: false, extra: extra, attrs: ''
+    endfor
+  -%}
   {%- for block in section.blocks -%}
     {%- liquid
       if block.type == '@app'
@@ -240,7 +279,10 @@
 -%}
 <div class="section color-{{ st.color_scheme }}" style="--pt: {{ st.padding }}px; --pb: {{ st.padding }}px">
   <div class="container fc-op fc-op--{{ st.button_style }}{% if settings.fc_star_shape == 'heart' %} fc-heart{% endif %}{% if o_total > 0 %} fc-op--own{% endif %}" id="opiniones" style="--fc-star: {{ star_color }}; --fc-star-empty: {{ star_empty }}; --fc-big: {{ st.star_big }}px; --fc-small: {{ st.star_small }}px; --fc-title: {{ st.title_size }}px; --fc-text: {{ st.text_scale }}%; --fc-cols: {{ st.columns }}; --fc-radius: {{ st.radius }}px; --fc-tab: {{ st.tab_bg }}; --fc-tab-text: {{ st.tab_text }}; --fc-bar: {{ st.bar_fill }}; --fc-track: {{ st.bar_track }}; --fc-card: {{ st.card_bg }}; --fc-card-text: {{ st.card_text }}; --fc-line: {{ st.card_border }}; --fc-ok: {{ st.ok_color }}; --fc-btn: {{ st.button_color }}; --fc-btn-text: {{ st.button_text }}">
-    {%- if st.heading != blank -%}<h2 class="fc-op__title">{{ st.heading | escape }}</h2>{%- endif -%}
+    <div class="fc-op__top">
+      {%- if st.heading != blank -%}<h2 class="fc-op__title">{{ st.heading | escape }}</h2>{%- endif -%}
+      {%- render 'fc-escribir', st: st, back: product.url -%}
+    </div>
     {%- if st.intro != blank -%}<div class="fc-op__intro">{{ st.intro }}</div>{%- endif -%}
 
     {%- if show_ext -%}
@@ -269,34 +311,26 @@
       </div>
     {%- endif -%}
 
-    {%- assign can_write = false -%}{%- if st.write_url != blank and st.write_label != blank -%}{%- assign can_write = true -%}{%- endif -%}
-    {%- if n_shown > 0 or has_app or can_write or show_ext == false -%}
+    {%- if n_shown > 0 or has_app or show_ext == false -%}
     <div class="fc-op__own">
-      {%- if h_total > 0 or can_write -%}
-        <div class="fc-op__head">
-          {%- if h_total > 0 -%}
-            {%- assign h_avg = h_sum | times: 1.0 | divided_by: h_total | round: 1 -%}
-            <details class="fc-op__dist">
-              <summary>
-                <span class="fc-stars" style="--fc-pct: {{ h_avg | times: 20 }}%" aria-hidden="true"></span>
-                <strong>{{ h_avg | replace: '.', ',' }} {{ st.of_five | escape }}</strong>
-                <span class="fc-op__count">{{ h_total }} {{ h_word | escape }}
-                <svg class="fc-op__chevron" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 7l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              </summary>
-              <ul class="fc-op__bars" aria-label="{{ st.ext_bars | escape }}">
-                {%- for i in (1..5) reversed -%}
-                  {%- assign n = 0 -%}
-                  {%- for x in h_list -%}{%- assign v = x | plus: 0 -%}{%- if v == i -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
-                  {%- assign w = n | times: 100.0 | divided_by: h_total | round: 1 -%}
-                  <li class="fc-op__row"><span class="fc-op__n">{{ i }}<span class="fc-stars fc-stars--one" aria-hidden="true"></span><span class="visually-hidden">{{ st.of_five | escape }}</span></span><span class="fc-op__bar" aria-hidden="true"><i style="width: {{ w }}%"></i></span><span>{{ n }}</span></li>
-                {%- endfor -%}
-              </ul>
-            </details>
-          {%- endif -%}
-          {%- if can_write -%}
-            <a class="fc-op__write" href="{{ st.write_url }}">{{ st.write_label | escape }}</a>
-          {%- endif -%}
-        </div>
+      {%- if h_total > 0 -%}
+        {%- assign h_avg = h_sum | times: 1.0 | divided_by: h_total | round: 1 -%}
+        <details class="fc-op__dist">
+          <summary>
+            <span class="fc-stars" style="--fc-pct: {{ h_avg | times: 20 }}%" aria-hidden="true"></span>
+            <strong>{{ h_avg | replace: '.', ',' }} {{ st.of_five | escape }}</strong>
+            <span class="fc-op__count">{{ h_total }} {{ h_word | escape }}
+            <svg class="fc-op__chevron" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 7l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </summary>
+          <ul class="fc-op__bars" aria-label="{{ st.ext_bars | escape }}">
+            {%- for i in (1..5) reversed -%}
+              {%- assign n = 0 -%}
+              {%- for x in h_list -%}{%- assign v = x | plus: 0 -%}{%- if v == i -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+              {%- assign w = n | times: 100.0 | divided_by: h_total | round: 1 -%}
+              <li class="fc-op__row"><span class="fc-op__n">{{ i }}<span class="fc-stars fc-stars--one" aria-hidden="true"></span><span class="visually-hidden">{{ st.of_five | escape }}</span></span><span class="fc-op__bar" aria-hidden="true"><i style="width: {{ w }}%"></i></span><span>{{ n }}</span></li>
+            {%- endfor -%}
+          </ul>
+        </details>
       {%- endif -%}
 
       {%- if n_shown > 0 -%}
@@ -358,7 +392,7 @@
   .fc-op > .fc-op__note { order: 2; }
   .fc-op > .fc-op__how { order: 3; }
   .fc-op__empty { max-width: 34rem; font-size: 1.0625em; }
-  .fc-op__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 24px; }
+  .fc-op__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
   .fc-op__dist { flex: 0 1 auto; min-width: min(100%, 24rem); }
   .fc-op__dist summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; width: fit-content; min-height: 44px; cursor: pointer; list-style: none; }
   .fc-op__dist summary::-webkit-details-marker { display: none; }
@@ -505,8 +539,32 @@
     {"type": "text", "id": "no_name", "label": "Nombre si falta", "default": "Cliente"},
     {"type": "checkbox", "id": "show_date", "label": "Mostrar la fecha", "default": true},
     {"type": "richtext", "id": "empty_text", "label": "Texto cuando no hay nada que mostrar", "default": "<p>Todavía no hay opiniones. Las publicaremos aquí, las buenas y las malas.</p>"},
+    {"type": "header", "content": "Botón para escribir reseñas"},
+    {"type": "paragraph", "content": "El botón aparece cuando existen los dos blogs, cada uno con una entrada visible. Las reseñas se guardan como comentarios: Contenido > Artículos de blog > Gestionar comentarios."},
+    {"type": "text", "id": "web_auto", "label": "Blog que publica solo", "default": "resenas", "info": "Lo que va detrás de /blogs/ en su dirección. Con los comentarios permitidos, sin moderar."},
+    {"type": "text", "id": "web_mod", "label": "Blog pendiente de aprobar", "default": "resenas-pendientes", "info": "Con los comentarios pendientes de moderación."},
+    {"type": "range", "id": "auto_from", "label": "Publicar solas desde (estrellas)", "min": 1, "max": 5, "step": 1, "default": 4, "info": "Las demás esperan a que las aprobéis."},
+    {"type": "text", "id": "web_cloud", "label": "Cloudinary: cloud name", "info": "Para las fotos y vídeos. Vacío: el formulario sale sin ese campo."},
+    {"type": "text", "id": "web_preset", "label": "Cloudinary: upload preset", "info": "Tiene que ser de tipo «unsigned»."},
+    {"type": "url", "id": "write_url", "label": "Otro enlace para el botón", "info": "Solo se usa si faltan los blogs."},
     {"type": "text", "id": "write_label", "label": "Texto del botón", "default": "Escribir una opinión"},
-    {"type": "url", "id": "write_url", "label": "Enlace del botón", "info": "Sin enlace, el botón no aparece."},
+    {"type": "text", "id": "f_title", "label": "Título del formulario", "default": "Cuéntanos qué te ha parecido"},
+    {"type": "text", "id": "f_rate", "label": "Campo: estrellas", "default": "Tu puntuación"},
+    {"type": "text", "id": "f_text", "label": "Campo: opinión", "default": "Tu opinión"},
+    {"type": "text", "id": "f_media", "label": "Campo: fotos y vídeo", "default": "Fotos o vídeo"},
+    {"type": "text", "id": "f_pick", "label": "Botón para elegir archivos", "default": "Añadir fotos o un vídeo"},
+    {"type": "text", "id": "f_media_help", "label": "Ayuda de fotos y vídeo", "default": "Hasta 4 fotos y 1 vídeo de 40 MB."},
+    {"type": "text", "id": "f_big", "label": "Aviso si un archivo no vale", "default": "Algún archivo no se ha añadido: hay demasiados, pesa mucho o no es una foto ni un vídeo."},
+    {"type": "text", "id": "f_name", "label": "Campo: nombre", "default": "Tu nombre"},
+    {"type": "text", "id": "f_name_help", "label": "Ayuda del nombre", "default": "Se verá en tu opinión."},
+    {"type": "text", "id": "f_email", "label": "Campo: email", "default": "Tu email"},
+    {"type": "text", "id": "f_email_help", "label": "Ayuda del email", "default": "No se publica."},
+    {"type": "richtext", "id": "f_terms", "label": "Texto antes de enviar", "default": "<p>Al enviarla, aceptas que publiquemos tu opinión con tu nombre, tus fotos y tu vídeo.</p>"},
+    {"type": "text", "id": "f_send", "label": "Botón de enviar", "default": "Enviar opinión"},
+    {"type": "text", "id": "f_wait", "label": "Mientras se envía", "default": "Enviando…"},
+    {"type": "text", "id": "f_done_auto", "label": "Gracias, si se publica sola", "default": "¡Gracias! Tu opinión ya está publicada."},
+    {"type": "text", "id": "f_done_mod", "label": "Gracias, si espera aprobación", "default": "¡Gracias! La publicaremos en cuanto la revisemos."},
+    {"type": "text", "id": "f_error", "label": "Aviso si falla el envío", "default": "No se ha podido enviar. Inténtalo otra vez."},
     {"type": "header", "content": "Reseñas importadas"},
     {"type": "text", "id": "imp_label", "label": "Marca de cada una", "default": "Importada", "info": "Vacío: vuelve al texto original."},
     {"type": "text", "id": "imp_note", "label": "Nota al final", "default": "Las opiniones marcadas como importadas son de compradores en otro comercio online.", "info": "Vacío: vuelve al texto original."},
@@ -552,7 +610,8 @@
     {"type": "text", "id": "open_label", "label": "Abrir fotos y vídeos", "default": "Ver las fotos y vídeos de esta opinión"},
     {"type": "text", "id": "close_label", "label": "Cerrar", "default": "Cerrar"},
     {"type": "text", "id": "prev_label", "label": "Flecha anterior", "default": "Anterior"},
-    {"type": "text", "id": "next_label", "label": "Flecha siguiente", "default": "Siguiente"}
+    {"type": "text", "id": "next_label", "label": "Flecha siguiente", "default": "Siguiente"},
+    {"type": "text", "id": "f_remove", "label": "Quitar un archivo del formulario", "default": "Quitar"}
   ],
   "blocks": [
     { "type": "@app" },

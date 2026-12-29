@@ -1,0 +1,246 @@
+{%- comment -%}
+  Fresh Clean. Botón y formulario para escribir una reseña. Lo usa la sección fc-opiniones.
+  La reseña se guarda como comentario de blog. Desde st.auto_from estrellas va al blog que publica solo; las demás, al que espera aprobación.
+  Las fotos y el vídeo se suben a Cloudinary desde el navegador. Sin sus datos, el formulario sale sin ese campo.
+{%- endcomment -%}
+{%- liquid
+  assign ready = false
+  assign h1 = st.web_auto | handleize
+  assign h2 = st.web_mod | handleize
+  for art in blogs[h1].articles
+    if art.comments_enabled? and art.comments_count < 50
+      assign auto = art
+      break
+    endif
+  endfor
+  for art in blogs[h2].articles
+    if art.comments_enabled? and art.comments_count < 50
+      assign mod = art
+      break
+    endif
+  endfor
+  if auto != blank and mod != blank
+    assign ready = true
+  endif
+  assign cloud = st.web_cloud | strip
+  assign preset = st.web_preset | strip
+  assign back = back | default: request.path
+-%}
+{%- if ready -%}
+  <button type="button" class="fc-op__write" data-fc-write>{{ st.write_label | default: 'Escribir una opinión' | escape }}</button>
+  <dialog class="fc-es" aria-label="{{ st.write_label | default: 'Escribir una opinión' | escape }}" data-from="{{ st.auto_from }}" data-auto="{{ auto.comment_post_url }}" data-mod="{{ mod.comment_post_url }}" data-cloud="{{ cloud | escape }}" data-preset="{{ preset | escape }}">
+    <button type="button" class="fc-op__x" data-fc-es-close aria-label="{{ st.close_label | escape }}"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <form class="fc-es__form">
+      {%- if st.f_title != blank -%}<h3>{{ st.f_title | escape }}</h3>{%- endif -%}
+      <fieldset class="fc-es__rate">
+        <legend>{{ st.f_rate | escape }}</legend>
+        {%- for i in (1..5) -%}
+          <label><input type="radio" name="stars" value="{{ i }}" required><span class="fc-stars fc-stars--one" aria-hidden="true"></span><span class="visually-hidden">{{ i }} {{ st.of_five | escape }}</span></label>
+        {%- endfor -%}
+      </fieldset>
+      <label class="fc-es__field"><span>{{ st.f_text | escape }}</span><textarea name="text" rows="4" maxlength="1500" required></textarea></label>
+      {%- if cloud != blank and preset != blank -%}
+        <div class="fc-es__field">
+          <span>{{ st.f_media | escape }}</span>
+          <label class="fc-es__pick"><input type="file" accept="image/*,video/*" multiple><span>{{ st.f_pick | escape }}</span></label>
+          {%- if st.f_media_help != blank -%}<small>{{ st.f_media_help | escape }}</small>{%- endif -%}
+          <p class="fc-es__msg" data-fc-big hidden>{{ st.f_big | escape }}</p>
+          <ul class="fc-es__files" data-remove="{{ st.f_remove | escape }}"></ul>
+        </div>
+      {%- endif -%}
+      <div class="fc-es__two">
+        <label class="fc-es__field"><span>{{ st.f_name | escape }}</span><input type="text" name="name" maxlength="60" autocomplete="name" required>{%- if st.f_name_help != blank -%}<small>{{ st.f_name_help | escape }}</small>{%- endif -%}</label>
+        <label class="fc-es__field"><span>{{ st.f_email | escape }}</span><input type="email" name="email" maxlength="120" autocomplete="email" required>{%- if st.f_email_help != blank -%}<small>{{ st.f_email_help | escape }}</small>{%- endif -%}</label>
+      </div>
+      {%- if st.f_terms != blank -%}<div class="fc-op__small">{{ st.f_terms }}</div>{%- endif -%}
+      <button type="submit" class="fc-op__write fc-es__send" data-send="{{ st.f_send | escape }}" data-wait="{{ st.f_wait | escape }}">{{ st.f_send | escape }}</button>
+      <p class="fc-es__msg" role="alert" data-fc-error hidden>{{ st.f_error | escape }}</p>
+    </form>
+    <div class="fc-es__done" role="status" hidden>
+      <p data-done="auto" hidden>{{ st.f_done_auto | escape }}</p>
+      <p data-done="mod" hidden>{{ st.f_done_mod | escape }}</p>
+      <button type="button" class="fc-op__write" data-fc-es-close>{{ st.close_label | escape }}</button>
+    </div>
+    {%- form 'new_comment', mod, id: 'fc-es-post', class: 'fc-es__post', return_to: back -%}
+      <input type="hidden" name="comment[author]"><input type="hidden" name="comment[email]"><input type="hidden" name="comment[body]">
+    {%- endform -%}
+  </dialog>
+{%- elsif st.write_url != blank and st.write_label != blank -%}
+  <a class="fc-op__write" href="{{ st.write_url }}">{{ st.write_label | escape }}</a>
+{%- elsif request.design_mode -%}
+  <p class="fc-op__small">Aviso solo para vosotros: para que salga el botón de escribir reseñas tienen que existir los dos blogs indicados en esta sección, cada uno con una entrada visible, los comentarios permitidos y menos de 50 publicados.</p>
+{%- endif -%}
+
+{% stylesheet %}
+  .fc-es { width: min(620px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 0; border-radius: var(--fc-radius); background: var(--fc-card); color: var(--fc-card-text); overflow: auto; }
+  .fc-es::backdrop { background: rgb(0 0 0 / 0.7); }
+  .fc-es [hidden] { display: none; }
+  .fc-es .fc-op__x { background: var(--fc-track); }
+  .fc-es__form, .fc-es__done { display: grid; gap: 20px; padding: 28px clamp(18px, 5vw, 32px); }
+  .fc-es__form h3 { padding-right: 44px; font-size: 1.5rem; }
+  .fc-es__done { justify-items: start; padding-top: 64px; font-size: 1.125rem; }
+  .fc-es__post { display: none; }
+  .fc-es__rate { display: flex; flex-wrap: wrap; margin: 0; padding: 0; border: 0; }
+  .fc-es__rate legend, .fc-es__field > span { padding: 0; font-weight: 700; }
+  .fc-es__rate label { position: relative; display: grid; place-items: center; min-width: 46px; min-height: 46px; cursor: pointer; }
+  .fc-es__rate input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .fc-es__rate label .fc-stars { --fc-pct: 0%; font-size: 34px; pointer-events: none; }
+  .fc-es__rate label:has(:checked) .fc-stars, .fc-es__rate label:has(~ label :checked) .fc-stars { --fc-pct: 100%; }
+  .fc-es__rate label:has(:focus-visible) { outline: 2px solid currentColor; border-radius: 8px; }
+  .fc-es__field { display: grid; gap: 6px; align-content: start; min-width: 0; }
+  .fc-es__field small { font-size: 0.875em; opacity: 0.85; }
+  .fc-es__field textarea, .fc-es__field input:not([type='file']) { width: 100%; min-height: 48px; padding: 11px 14px; border: 1px solid currentColor; border-radius: 10px; background: #fff; color: #12343a; font: inherit; font-size: max(1rem, 16px); }
+  .fc-es__two { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+  .fc-es__pick { position: relative; display: grid; place-items: center; min-height: 72px; padding: 12px; border: 2px dashed var(--fc-card-text); border-radius: 10px; font-weight: 700; text-align: center; cursor: pointer; }
+  .fc-es__pick input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .fc-es__pick:has(:focus-visible) { outline: 2px solid currentColor; outline-offset: 3px; }
+  .fc-es__files { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; list-style: none; }
+  .fc-es__files li { position: relative; }
+  .fc-es__files img, .fc-es__files video { display: block; width: 84px; height: 84px; border-radius: 10px; object-fit: cover; background: var(--fc-track); }
+  .fc-es__files button { position: absolute; top: -8px; right: -8px; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid currentColor; border-radius: 50%; background: #fff; color: #12343a; cursor: pointer; }
+  .fc-op .fc-es button.fc-es__send { justify-content: center; min-height: 50px; background: var(--fc-btn); color: var(--fc-btn-text); }
+  .fc-es__send:disabled { opacity: 0.6; cursor: default; }
+  .fc-es__msg { color: #9a2c12; font-weight: 700; }
+  button.fc-op__write { font: inherit; font-weight: 700; cursor: pointer; }
+  .fc-op--outline button.fc-op__write:not(:hover, .fc-es__send) { background: none; }
+{% endstylesheet %}
+
+{% javascript %}
+  (() => {
+    if (window.fcEscribir) return;
+    window.fcEscribir = true;
+    const LIMIT = { image: 4, video: 1 };
+    const MB = 1024 * 1024;
+    const chosen = new WeakMap();
+    const kind = (f) => (/^video\//.test(f.type) || /\.(mov|mp4|m4v|webm)$/i.test(f.name) ? 'video' : /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name) ? 'image' : '');
+    const tidy = (s) => String(s).replace(/\s+/g, ' ').replace(/##+/g, '#').replace(/~~+/g, '~').replace(/\|/g, '/').trim();
+
+    function draw(form) {
+      const ul = form.querySelector('.fc-es__files');
+      ul.querySelectorAll('img, video').forEach((m) => URL.revokeObjectURL(m.src));
+      ul.replaceChildren(...(chosen.get(form) || []).map((f, i) => {
+        const li = document.createElement('li');
+        const media = document.createElement(kind(f) === 'video' ? 'video' : 'img');
+        const x = document.createElement('button');
+        media.src = URL.createObjectURL(f);
+        x.type = 'button';
+        x.dataset.fcDrop = i;
+        x.textContent = '×';
+        x.setAttribute('aria-label', `${ul.dataset.remove} ${f.name}`);
+        li.append(media, x);
+        return li;
+      }));
+    }
+    async function shrink(f) {
+      try {
+        const img = await createImageBitmap(f);
+        const k = Math.min(1, 1800 / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * k);
+        c.height = Math.round(img.height * k);
+        const g = c.getContext('2d');
+        g.fillStyle = '#fff';
+        g.fillRect(0, 0, c.width, c.height);
+        g.drawImage(img, 0, 0, c.width, c.height);
+        return (await new Promise((ok) => c.toBlob(ok, 'image/jpeg', 0.86))) || f;
+      } catch {
+        return f;
+      }
+    }
+    async function upload(box, f) {
+      const type = kind(f);
+      const data = new FormData();
+      data.append('file', type === 'image' ? await shrink(f) : f);
+      data.append('upload_preset', box.dataset.preset);
+      const r = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(box.dataset.cloud)}/${type}/upload`, { method: 'POST', body: data });
+      if (!r.ok) throw new Error('upload');
+      const j = await r.json();
+      return ` ##${type === 'video' ? 'v' : 'i'}:v${j.version}/${j.public_id}:${j.width}.${j.height}`;
+    }
+
+    document.addEventListener('change', (e) => {
+      const input = e.target.closest?.('.fc-es__pick input');
+      if (!input) return;
+      const form = input.closest('form');
+      const list = chosen.get(form) || [];
+      let bad = false;
+      for (const f of input.files) {
+        const type = kind(f);
+        const full = list.filter((x) => kind(x) === type).length >= LIMIT[type];
+        if (!type || full || f.size > (type === 'video' ? 40 : 25) * MB) bad = true;
+        else list.push(f);
+      }
+      input.value = '';
+      chosen.set(form, list);
+      form.querySelector('[data-fc-big]').hidden = !bad;
+      draw(form);
+    });
+
+    document.addEventListener('click', (e) => {
+      const el = e.target.closest?.('[data-fc-write], [data-fc-es-close], [data-fc-drop], .fc-es');
+      if (!el) return;
+      if (el.matches('[data-fc-write]')) {
+        el.parentElement.querySelector('.fc-es').showModal();
+      } else if (el.matches('[data-fc-drop]')) {
+        const form = el.closest('form');
+        chosen.get(form).splice(Number(el.dataset.fcDrop), 1);
+        draw(form);
+      } else if (el.matches('[data-fc-es-close]') || e.target === el) {
+        el.closest('.fc-es').close();
+      }
+    });
+
+    document.addEventListener('close', (e) => {
+      if (e.target.dataset?.sent !== 'auto') return;
+      location.hash = 'opiniones';
+      location.reload();
+    }, true);
+
+    document.addEventListener('submit', async (e) => {
+      const form = e.target.closest?.('.fc-es__form');
+      if (!form) return;
+      e.preventDefault();
+      const box = form.closest('.fc-es');
+      const post = box.querySelector('.fc-es__post');
+      const send = form.querySelector('.fc-es__send');
+      const error = form.querySelector('[data-fc-error]');
+      const values = Object.fromEntries(new FormData(form));
+      const route = Number(values.stars) >= Number(box.dataset.from) ? 'auto' : 'mod';
+      if (!tidy(values.text)) {
+        form.elements.text.value = '';
+        form.reportValidity();
+        return;
+      }
+      error.hidden = true;
+      send.disabled = true;
+      try {
+        const files = chosen.get(form) || [];
+        let body = `${values.stars}/5 ${tidy(values.text)}`;
+        for (const [i, f] of files.entries()) {
+          send.textContent = `${send.dataset.wait} ${i + 1}/${files.length}`;
+          f.token = f.token || (await upload(box, f));
+          body += f.token;
+        }
+        send.textContent = send.dataset.wait;
+        post.action = box.dataset[route];
+        post.elements['comment[author]'].value = tidy(values.name);
+        post.elements['comment[email]'].value = values.email;
+        post.elements['comment[body]'].value = body;
+        const r = await fetch(post.action, { method: 'POST', body: new URLSearchParams(new FormData(post)) });
+        if (/\/challenge/.test(r.url)) {
+          post.requestSubmit();
+          return;
+        }
+        if (!r.ok) throw new Error('post');
+        box.dataset.sent = route;
+        form.hidden = true;
+        box.querySelector(`[data-done="${route}"]`).hidden = false;
+        box.querySelector('.fc-es__done').hidden = false;
+      } catch {
+        error.hidden = false;
+      }
+      send.disabled = false;
+      send.textContent = send.dataset.send;
+    });
+  })();
+{% endjavascript %}

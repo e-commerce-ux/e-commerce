@@ -1,0 +1,53 @@
+{%- comment -%}
+  Fresh Clean. Lee las reseñas enviadas desde la web. Son comentarios de dos blogs: uno publica solo y el otro espera aprobación.
+  Cada comentario: "5/5 texto ##i:carpeta/foto:1200.900 ##v:carpeta/video:720.1280"
+  Salida: segundos|estrellas|nombre|fecha|fotos|vídeo|portada|texto|. y ~~ entre reseñas.
+{%- endcomment -%}
+{%- liquid
+  assign cloud = st.web_cloud | strip | url_encode
+  assign base = 'https://res.cloudinary.com/' | append: cloud
+  for i in (1..2)
+    assign h = st.web_auto | handleize
+    if i == 2
+      assign h = st.web_mod | handleize
+      if h == bl.handle
+        break
+      endif
+    endif
+    assign bl = blogs[h]
+    for art in bl.articles
+      for c in art.comments
+        assign raw = c.content | replace: '<', ' <' | strip_html | strip_newlines | replace: '|', '/' | replace: '~~', '~' | strip
+        assign mark = raw | slice: 1, 2
+        assign stars = raw | slice: 0, 1 | plus: 0
+        if mark != '/5' or stars < 1 or stars > 5
+          continue
+        endif
+        assign bits = raw | split: ' ##'
+        assign text = bits[0] | slice: 3, 3000 | strip
+        assign photos = ''
+        assign video = ''
+        assign poster = ''
+        for bit in bits offset: 1
+          assign p = bit | strip | split: ':'
+          if cloud == blank or p.size != 3 or p[1] contains '..' or p[1] contains '^'
+            continue
+          endif
+          assign path = p[1] | escape
+          assign size = p[2] | split: '.'
+          if p[0] == 'i'
+            assign photos = photos | append: '~' | append: base | append: '/image/upload/w_1400,c_limit,q_auto,f_auto/' | append: path | append: '^' | append: size[0] | append: '^' | append: size[1]
+          elsif p[0] == 'v'
+            assign video = base | append: '/video/upload/w_720,c_limit,q_auto/' | append: path | append: '.mp4'
+            assign poster = base | append: '/video/upload/so_0,w_700,c_limit,q_auto/' | append: path | append: '.jpg'
+          endif
+        endfor
+        assign photos = photos | remove_first: '~'
+        assign name = c.author | strip_html | strip_newlines | replace: '|', '/' | replace: '~~', '~' | strip
+        assign secs = c.created_at | date: '%s'
+        assign day = c.created_at | date: '%d/%m/%Y'
+        echo secs | append: '|' | append: stars | append: '|' | append: name | append: '|' | append: day | append: '|' | append: photos | append: '|' | append: video | append: '|' | append: poster | append: '|' | append: text | append: '|.~~'
+      endfor
+    endfor
+  endfor
+-%}
