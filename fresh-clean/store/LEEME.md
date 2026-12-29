@@ -80,7 +80,7 @@ El cliente pone estrellas, texto, nombre, email y, si quiere, hasta 4 fotos y 1 
 - **4 y 5 estrellas:** salen solas en la página, las primeras de la lista.
 - **1 a 3 estrellas:** quedan pendientes hasta que las aprobéis. Aprobadlas también si son reales: la página dice que publicamos las buenas y las malas, y la nota media solo es cierta con todas.
 
-**Estado a 29-12-2026: el código está en la copia "Fresh Clean (Brio)", pero el botón no sale todavía.** Faltan los blogs y la cuenta de Cloudinary. Con los blogs basta para que funcione; sin Cloudinary, el formulario sale sin fotos ni vídeos.
+**Estado a 29-12-2026: los dos blogs están creados y el botón ya sale en la copia "Fresh Clean (Brio)".** Falta la cuenta de Cloudinary; sin ella, el formulario sale sin fotos ni vídeos. Falta también confirmar un envío real desde un navegador normal.
 
 **1. Los blogs, donde se guardan las reseñas** (Shopify > Contenido > Artículos de blog > Gestionar blogs)
 
@@ -89,7 +89,9 @@ El cliente pone estrellas, texto, nombre, email y, si quiere, hasta 4 fotos y 1 
 | Reseñas | `resenas` | Permitidos, se publican solos |
 | Reseñas pendientes | `resenas-pendientes` | Permitidos, pendientes de moderación |
 
-Cada blog necesita una entrada visible, por ejemplo "Opiniones de la escoba". No los pongáis en el menú de la tienda. Shopify enseña 50 comentarios por entrada: cuando una llegue a 50, cread otra en el mismo blog y seguirá sola. Si las dos están llenas, el botón desaparece.
+Si creáis otro, revisad la dirección antes de guardar: Shopify convierte "Reseñas" en `rese-as`, y la sección busca `resenas`.
+
+Cada blog tiene una entrada visible, "Opiniones de la escoba". No los pongáis en el menú de la tienda. Shopify enseña 50 comentarios por entrada: cuando una llegue a 50, cread otra en el mismo blog y seguirá sola. Si las dos están llenas, el botón desaparece.
 
 **2. Cloudinary, donde se guardan las fotos y los vídeos.** Una sección de Shopify no puede guardar archivos de los visitantes. Plan gratuito: 25 créditos al mes, sin tarjeta (1 crédito = 1 GB guardado, 1 GB visto o 1000 transformaciones). Fuente: cloudinary.com/pricing, 29-12-2026.
 
@@ -101,10 +103,11 @@ Cada blog necesita una entrada visible, por ejemplo "Opiniones de la escoba". No
 
 - Puede escribir cualquiera, no solo quien haya comprado, y por eso no llevan la marca "Compra comprobada".
 - Shopify filtra el spam solo. Alguna buena puede quedar retenida: miradlo de vez en cuando.
+- El envío pasa por el antispam de Shopify (hCaptcha). Si desconfía de alguien, le enseña la pantalla "Soy humano" y después envía la reseña. No lo desactivéis: sin él entraría spam directo a la página.
 - Al borrar una reseña, su foto o vídeo sigue en Cloudinary y se borra allí.
 - Nombre, email, fotos y vídeos son datos personales. Antes de abrir la tienda, contadlo en la política de privacidad, Cloudinary incluido.
 
-Probado en una copia local, con foto y vídeo, en ordenador y móvil. Falta probar un envío real en Shopify y en Cloudinary.
+Probado en una copia local, con foto y vídeo, en ordenador y móvil. En Shopify, el formulario envía y llega hasta la pantalla "Soy humano", que no deja pasar al navegador integrado de Claude. Falta ver una reseña publicada en Shopify y una subida real a Cloudinary.
 
 ### Importar reseñas desde un CSV
 
