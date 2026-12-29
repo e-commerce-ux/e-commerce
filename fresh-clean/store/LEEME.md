@@ -29,9 +29,17 @@ Hay dos cosas distintas:
 |---|---|
 | `snippets/fc-datos-opiniones.liquid` | Único sitio donde se cambian los números del proveedor |
 | `blocks/fc-valoracion.liquid` | Estrellas bajo el título y resumen junto al botón |
-| `sections/fc-opiniones.liquid` | Sección de opiniones, con filtros por estrellas |
+| `sections/fc-opiniones.liquid` | Sección de opiniones: pestañas, filtro por estrellas y tarjetas con foto |
 
 Hay copia de los tres en `brio/fragmentos/`.
+
+### Cómo se ve la sección
+
+- Dos pestañas: "Clientes de Fresh Clean" y "Tienda del proveedor". Mientras no haya opiniones propias, se abre primero la del proveedor, que indica su origen y que no son clientes nuestros.
+- En la de clientes, al pulsar la nota media se abre el reparto por estrellas, y cada fila sirve de filtro.
+- Dos ajustes en el editor del tema: el enlace del botón "Escribir una opinión" (si está vacío, el botón no sale) y el nombre de la plataforma del proveedor. Este nombre se escribe solo en Shopify, no aquí, porque el repositorio es público.
+
+**Pendiente:** el diseño del 29-12-2026 con pestañas está en `brio/fragmentos/fc-opiniones.liquid`, pero falta copiarlo en `sections/fc-opiniones.liquid` de la copia de Shopify.
 
 ### Añadir a mano una opinión de un cliente
 
