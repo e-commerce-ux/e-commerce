@@ -20,7 +20,7 @@ El proveedor decide el margen, el plazo y la mitad de las reclamaciones. Un prec
 1. **AliExpress con almacén en España o la UE** (`shipFromCountry=ES`). Llega en días y no paga arancel. Suele haber pocas unidades: comprueba `stock`. El filtro deja pasar productos que salen de fuera: manda lo que diga la ficha.
 2. **AliExpress desde China**, ordenado por pedidos. Más barato en apariencia: súmale arancel, gestión y dos semanas de espera.
 3. **Mayoristas europeos**, con WebSearch: «dropshipping <producto> mayorista España», «Großhandel», «grossiste». BigBuy enseña precios al registrarse, y el registro lo hacen los socios.
-4. **Alibaba y fabricantes**, para cuando el producto ya se venda: exigen pedido mínimo, pero permiten marca propia. Suele pedir verificación; la resuelve un socio.
+4. **Alibaba y fabricantes**, solo si envían pedidos sueltos al cliente. Los socios no compran stock: un proveedor con pedido mínimo se anota como descartado, con ese motivo. Suele pedir verificación; la resuelve un socio.
 5. **CJdropshipping, Zendrop, AutoDS, DSers**: agentes y herramientas con cuenta propia. Di qué ofrecen y qué cuestan según su página oficial con la fecha, y no des un precio de producto que no hayas visto.
 
 Busca con los nombres reales del producto, en español y en inglés.

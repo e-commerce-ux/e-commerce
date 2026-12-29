@@ -5,6 +5,7 @@ Este repositorio es el lugar común de trabajo: lo que no está aquí, el otro s
 
 ## Contexto del negocio
 
+- Modelo: dropshipping sin stock propio. El proveedor envía cada pedido suelto al cliente. No propongas comprar por adelantado ni almacenar.
 - Producto o nicho: pendiente de decidir
 - Mercado: pendiente de confirmar
 - Cliente ideal: pendiente

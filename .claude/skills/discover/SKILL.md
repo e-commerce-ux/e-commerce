@@ -43,8 +43,9 @@ Descarta un candidato en cuanto falle uno:
    - Ni las tiendas más caras llegan a «No perder dinero, con publicidad barata»: fuera.
    - Solo llegan las caras: pasa únicamente si hay un motivo para cobrar eso, como un pack, la personalización o una versión claramente mejor.
    - El precio central ya llega: es de los buenos.
-4. **Marcas conocidas o Amazon lo venden mucho más barato** y sin hueco claro.
-5. **Moda que ya cayó**: pico en Trends y bajada.
+4. **Nadie lo envía suelto al cliente.** Los socios no compran stock: si solo hay proveedores con pedido mínimo, o el envío de una unidad se come el margen, fuera. Si el envío suelto no se ve, queda como dato pendiente, no como válido.
+5. **Marcas conocidas o Amazon lo venden mucho más barato** y sin hueco claro.
+6. **Moda que ya cayó**: pico en Trends y bajada.
 
 Antes de dar por bueno el precio de un anunciante, compruébalo en su página con `python -m dropship tienda <url del producto>`.
 
