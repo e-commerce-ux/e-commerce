@@ -1,0 +1,18 @@
+# Claves y configuración personal
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.claude/settings.local.json
+
+# Exportaciones con datos personales
+customers_export*.csv
+orders_export*.csv
+
+# Sistema y dependencias
+node_modules/
+.shopify/
+.DS_Store
+Thumbs.db
+desktop.ini
