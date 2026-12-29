@@ -1,6 +1,6 @@
 {%- comment -%}
   Fresh Clean. Estrellas bajo el título y resumen junto al botón de compra.
-  Si hay reseñas propias (app de reseñas), muestra esas. Si no, las del proveedor, diciéndolo.
+  Si hay reseñas propias (app de reseñas), muestra esas. Si no, los datos externos: el asterisco remite a la nota de origen de la sección.
 {%- endcomment -%}
 {%- liquid
   assign item = closest.product | default: product
@@ -11,7 +11,7 @@
   if own != blank and own_count > 0
     assign avg = own.rating | times: 5.0 | divided_by: own.scale_max | round: 1
     assign total = own_count
-    assign origin = block.settings.text_own | default: 'Opiniones de clientes'
+    assign origin = block.settings.own_word | default: 'opiniones'
   else
     capture raw
       render 'fc-datos-opiniones'
@@ -30,7 +30,7 @@
       if total > 0
         assign avg = sum | times: 1.0 | divided_by: total | round: 1
       endif
-      assign origin = block.settings.text_supplier | default: 'Valoraciones en otra tienda'
+      assign origin = block.settings.ext_word | default: 'valoraciones*'
     endif
   endif
   assign pct = avg | times: 20
@@ -43,7 +43,7 @@
     <span class="fc-stars" style="--fc-pct: {{ pct }}%" aria-hidden="true"></span>
     <span class="visually-hidden">{{ block.settings.reader_text | escape }}</span>
     {%- if block.settings.show_score %} <strong>{{ avg_text }}{{ block.settings.score_suffix | escape }}</strong>{% endif %}
-    <span class="fc-rate__origin">{{ origin | escape }}{% if block.settings.show_total %}: {{ total }}{% endif %}</span>
+    <span class="fc-rate__origin">{% if block.settings.show_total %}{{ total }} {% endif %}{{ origin | escape }}</span>
   </a>
 {%- endif -%}
 
@@ -63,10 +63,10 @@
   "name": "Valoración Fresh Clean",
   "tag": null,
   "settings": [
-    {"type": "paragraph", "content": "Los números del proveedor y la forma y el color de las estrellas están en Ajustes del tema > Opiniones Fresh Clean."},
+    {"type": "paragraph", "content": "Los números externos y la forma y el color de las estrellas están en Ajustes del tema > Opiniones Fresh Clean."},
     {"type": "select", "id": "style", "label": "Posición", "options": [{"value": "full", "label": "Bajo el título"}, {"value": "compact", "label": "Junto al botón de compra"}], "default": "full"},
-    {"type": "text", "id": "text_supplier", "label": "Texto con datos del proveedor", "default": "Valoraciones en otra tienda", "info": "Vacío: vuelve al texto original."},
-    {"type": "text", "id": "text_own", "label": "Texto con opiniones de clientes", "default": "Opiniones de clientes", "info": "Vacío: vuelve al texto original."},
+    {"type": "text", "id": "ext_word", "label": "Palabra tras el total (datos externos)", "default": "valoraciones*", "info": "Vacío: vuelve al texto original."},
+    {"type": "text", "id": "own_word", "label": "Palabra tras el total (opiniones de clientes)", "default": "opiniones", "info": "Vacío: vuelve al texto original."},
     {"type": "checkbox", "id": "show_score", "label": "Mostrar la nota", "default": true},
     {"type": "text", "id": "score_suffix", "label": "Texto tras la nota", "default": "/5"},
     {"type": "checkbox", "id": "show_total", "label": "Mostrar cuántas hay", "default": true},
