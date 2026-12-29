@@ -22,7 +22,7 @@
 - [ ] Peso y medidas del paquete en el producto, y referencias (SKU).
 - [ ] Copiar los textos legales también en Configuración > Políticas.
 - [ ] Aprobar e instalar una app de reseñas que envíe correos, compruebe la compra, admita fotos y permita revisar antes de publicar.
-- [ ] Confirmar con la muestra que vendemos el mismo producto que valoran las opiniones del proveedor. Si no lo es, vaciar `snippets/fc-datos-opiniones.liquid`.
+- [ ] Confirmar con la muestra que vendemos el mismo producto que valoran las opiniones del proveedor. Si no lo es, desmarcar "Mostrar las valoraciones del proveedor" en Ajustes del tema > Opiniones Fresh Clean.
 - [ ] Actualizar los números del proveedor antes de abrir (los actuales son del 29-12-2026).
 - [ ] Banner de cookies y correos automáticos.
 - [ ] Pedido de prueba completo.

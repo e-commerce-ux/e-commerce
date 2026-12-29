@@ -27,19 +27,40 @@ Hay dos cosas distintas:
 
 | Archivo del tema | Para qué sirve |
 |---|---|
-| `snippets/fc-datos-opiniones.liquid` | Único sitio donde se cambian los números del proveedor |
+| `snippets/fc-datos-opiniones.liquid` | Pasa los números del proveedor a las estrellas y a la sección. No hace falta tocarlo |
+| `config/settings_schema.json` | Lleva añadido nuestro grupo de ajustes (`ajustes-opiniones.json`) |
 | `blocks/fc-valoracion.liquid` | Estrellas bajo el título y resumen junto al botón |
 | `sections/fc-opiniones.liquid` | Sección de opiniones: pestañas, filtro por estrellas y tarjetas con foto |
 
-Hay copia de los tres en `brio/fragmentos/`.
+Hay copia de todo en `brio/fragmentos/`.
 
 ### Cómo se ve la sección
 
 - Dos pestañas: "Clientes de Fresh Clean" y "Tienda del proveedor". Mientras no haya opiniones propias, se abre primero la del proveedor, que indica su origen y que no son clientes nuestros.
 - En la de clientes, al pulsar la nota media se abre el reparto por estrellas, y cada fila sirve de filtro.
-- Dos ajustes en el editor del tema: el enlace del botón "Escribir una opinión" (si está vacío, el botón no sale) y el nombre de la plataforma del proveedor. Este nombre se escribe solo en Shopify, no aquí, porque el repositorio es público.
 
-**Pendiente:** el diseño del 29-12-2026 con pestañas está en `brio/fragmentos/fc-opiniones.liquid`, pero falta copiarlo en `sections/fc-opiniones.liquid` de la copia de Shopify.
+### Cambiar textos, estrellas y colores sin tocar código
+
+Todo se cambia en Shopify: Tienda online > Temas > Fresh Clean (Brio) > Personalizar.
+
+| Qué quieres cambiar | Dónde |
+|---|---|
+| Títulos, pestañas, botón, avisos, tarjetas y textos | Página de producto > Opiniones Fresh Clean |
+| Tamaños, columnas, esquinas, colores y estilo del botón | Página de producto > Opiniones Fresh Clean |
+| Estrellas y texto de cada opinión | El bloque de esa opinión, dentro de la sección |
+| Texto y tamaño de las estrellas bajo el título | Página de producto > bloque Valoración Fresh Clean |
+| Forma y color de las estrellas | Ajustes del tema > Opiniones Fresh Clean |
+| Números del proveedor y fecha de consulta | Ajustes del tema > Opiniones Fresh Clean |
+
+- El total y la nota media se calculan solos: los del proveedor, con los números que escribas; los de clientes, con sus opiniones.
+- El aviso de origen, la pestaña y el texto del proveedor vuelven al original si se dejan vacíos.
+- En la nota al pie, `[fecha]`, `[plataforma]`, `[similares]`, `[total]` y `[nota]` se rellenan solos.
+- El nombre de la plataforma se escribe solo en Shopify, no aquí, porque el repositorio es público.
+
+**Pendiente de poner en la copia de Shopify (29-12-2026):**
+
+1. Copiar `fc-datos-opiniones.liquid`, `fc-valoracion.liquid` y `fc-opiniones.liquid` en su sitio (ver la tabla de archivos).
+2. Añadir el contenido de `ajustes-opiniones.json` como último grupo de `config/settings_schema.json`, sin borrar nada de Brio.
 
 ### Añadir a mano una opinión de un cliente
 

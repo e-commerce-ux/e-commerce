@@ -1,0 +1,20 @@
+{
+  "name": "Opiniones Fresh Clean",
+  "settings": [
+    { "type": "header", "content": "Estrellas" },
+    { "type": "paragraph", "content": "Se aplican a la vez bajo el título, junto al botón de compra y en la sección de opiniones." },
+    { "type": "select", "id": "fc_star_shape", "label": "Forma", "options": [ { "value": "star", "label": "Estrella" }, { "value": "heart", "label": "Corazón" } ], "default": "star" },
+    { "type": "color", "id": "fc_star_color", "label": "Color", "default": "#12343a" },
+    { "type": "color", "id": "fc_star_empty", "label": "Color de la parte vacía", "default": "#c3d3d0" },
+    { "type": "header", "content": "Valoraciones del proveedor" },
+    { "type": "checkbox", "id": "fc_prov_show", "label": "Mostrar las valoraciones del proveedor", "default": true },
+    { "type": "paragraph", "content": "Escribe cuántas valoraciones hay de cada tipo. El total y la nota media se calculan solos." },
+    { "type": "number", "id": "fc_prov_5", "label": "De 5 estrellas", "default": 445 },
+    { "type": "number", "id": "fc_prov_4", "label": "De 4 estrellas", "default": 71 },
+    { "type": "number", "id": "fc_prov_3", "label": "De 3 estrellas", "default": 16 },
+    { "type": "number", "id": "fc_prov_2", "label": "De 2 estrellas", "default": 0 },
+    { "type": "number", "id": "fc_prov_1", "label": "De 1 estrella", "default": 0 },
+    { "type": "number", "id": "fc_prov_similar", "label": "Cuántas son de artículos similares", "default": 51 },
+    { "type": "text", "id": "fc_prov_date", "label": "Fecha de consulta", "default": "29/12/2026" }
+  ]
+}

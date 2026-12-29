@@ -1,8 +1,9 @@
 {%- comment -%}
   Fresh Clean. Sección de opiniones.
   1) Clientes de Fresh Clean: bloques "Opinión de cliente" o el widget de una app.
-  2) Datos del proveedor: en su propia pestaña y con su origen. Nunca se suman a los nuestros.
-  Si aún no hay opiniones propias, se abre primero la pestaña del proveedor.
+  2) Datos del proveedor: en su propia pestaña y con su origen. No se suman a los nuestros.
+  Textos, colores y tamaños: ajustes de esta sección.
+  Números del proveedor y estrellas: Ajustes del tema > Opiniones Fresh Clean.
 {%- endcomment -%}
 {%- liquid
   capture raw
@@ -49,48 +50,76 @@
 
   assign app_total = product.metafields.reviews.rating_count.value | default: 0
   assign own_total = o_total | plus: app_total
-  assign first_tab = 'own'
-  if own_total == 0 and s_total > 0
+  assign st = section.settings
+  assign show_own = true
+  if own_total == 0 and s_total > 0 and has_app == false and st.show_empty_own == false
+    assign show_own = false
+  endif
+  assign first_tab = st.first_tab
+  if first_tab == 'auto' or first_tab == blank
+    assign first_tab = 'own'
+    if own_total == 0
+      assign first_tab = 'supplier'
+    endif
+  endif
+  if s_total == 0
+    assign first_tab = 'own'
+  elsif show_own == false
     assign first_tab = 'supplier'
   endif
-  assign platform = section.settings.platform | strip | default: 'una plataforma externa'
--%}
-<div class="section color-{{ section.settings.color_scheme }}" style="--pt: {{ section.settings.padding }}px; --pb: {{ section.settings.padding }}px">
-  <div class="container fc-op" id="opiniones">
-    <h2 class="fc-op__title">{{ section.settings.heading | escape }}</h2>
 
-    {%- if s_total > 0 -%}
-      <fieldset class="fc-op__tabs"><legend class="visually-hidden">De quién son las opiniones</legend>
-        <label><input type="radio" name="fc-op-tab-{{ section.id }}" value="own"{% if first_tab == 'own' %} checked{% endif %}><span>Clientes de Fresh Clean <b>{{ own_total }}</b></span></label>
-        <label><input type="radio" name="fc-op-tab-{{ section.id }}" value="supplier"{% if first_tab == 'supplier' %} checked{% endif %}><span>Tienda del proveedor <b>{{ s_total }}</b></span></label>
+  assign s_avg_text = s_avg | replace: '.', ','
+  assign notice = st.notice
+  if notice == blank
+    assign notice = '<p>Estas valoraciones son de la tienda del proveedor. <strong>No son de clientes de Fresh Clean.</strong></p>'
+  endif
+  assign platform = st.platform | strip | escape | default: 'una plataforma externa'
+  assign s_date = parts[2] | strip | escape
+  assign s_similar = parts[1] | strip
+  assign source = st.source | replace: '[fecha]', s_date | replace: '[plataforma]', platform | replace: '[similares]', s_similar | replace: '[total]', s_total | replace: '[nota]', s_avg_text
+
+  assign star_color = settings.fc_star_color | default: settings.star_color | default: '#12343a'
+  assign star_empty = settings.fc_star_empty | default: '#c3d3d0'
+-%}
+<div class="section color-{{ st.color_scheme }}" style="--pt: {{ st.padding }}px; --pb: {{ st.padding }}px">
+  <div class="container fc-op fc-op--{{ st.button_style }}{% if settings.fc_star_shape == 'heart' %} fc-heart{% endif %}" id="opiniones" style="--fc-star: {{ star_color }}; --fc-star-empty: {{ star_empty }}; --fc-big: {{ st.star_big }}px; --fc-small: {{ st.star_small }}px; --fc-title: {{ st.title_size }}px; --fc-text: {{ st.text_scale }}%; --fc-cols: {{ st.columns }}; --fc-radius: {{ st.radius }}px; --fc-tab: {{ st.tab_bg }}; --fc-tab-text: {{ st.tab_text }}; --fc-badge: {{ st.tab_badge }}; --fc-bar: {{ st.bar_fill }}; --fc-track: {{ st.bar_track }}; --fc-card: {{ st.card_bg }}; --fc-card-text: {{ st.card_text }}; --fc-line: {{ st.card_border }}; --fc-ok: {{ st.ok_color }}; --fc-btn: {{ st.button_color }}; --fc-btn-text: {{ st.button_text }}">
+    {%- if st.heading != blank -%}<h2 class="fc-op__title">{{ st.heading | escape }}</h2>{%- endif -%}
+    {%- if st.intro != blank -%}<div class="fc-op__intro">{{ st.intro }}</div>{%- endif -%}
+
+    {%- if s_total > 0 and show_own -%}
+      <fieldset class="fc-op__tabs"><legend class="visually-hidden">{{ st.tabs_legend | escape }}</legend>
+        <label><input type="radio" name="fc-op-tab-{{ section.id }}" value="own"{% if first_tab == 'own' %} checked{% endif %}><span>{{ st.tab_own | escape }}{% if st.show_counts %} <b>{{ own_total }}</b>{% endif %}</span></label>
+        <label><input type="radio" name="fc-op-tab-{{ section.id }}" value="supplier"{% if first_tab == 'supplier' %} checked{% endif %}><span>{{ st.tab_supplier | default: 'Tienda del proveedor' | escape }}{% if st.show_counts %} <b>{{ s_total }}</b>{% endif %}</span></label>
       </fieldset>
     {%- endif -%}
 
+    {%- if show_own -%}
     <div class="fc-op__own">
-      {%- if o_total > 0 or section.settings.write_url != blank -%}
+      {%- assign can_write = false -%}{%- if st.write_url != blank and st.write_label != blank -%}{%- assign can_write = true -%}{%- endif -%}
+      {%- if o_total > 0 or can_write -%}
         <div class="fc-op__head">
           {%- if o_total > 0 -%}
             {%- assign o_avg = o_sum | times: 1.0 | divided_by: o_total | round: 1 -%}
             <details class="fc-op__dist">
               <summary>
                 <span class="fc-stars" style="--fc-pct: {{ o_avg | times: 20 }}%" aria-hidden="true"></span>
-                <strong>{{ o_avg | replace: '.', ',' }} de 5</strong>
-                <span class="fc-op__count">{{ o_total }} {% if o_total == 1 %}opinión{% else %}opiniones{% endif %}
+                <strong>{{ o_avg | replace: '.', ',' }} {{ st.of_five | escape }}</strong>
+                <span class="fc-op__count">{{ o_total }} {% if o_total == 1 %}{{ st.word_one | escape }}{% else %}{{ st.word_many | escape }}{% endif %}
                 <svg class="fc-op__chevron" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 7l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               </summary>
-              <fieldset class="fc-op__bars"><legend class="visually-hidden">Filtrar por puntuación</legend>
+              <fieldset class="fc-op__bars"><legend class="visually-hidden">{{ st.filter_legend | escape }}</legend>
                 {%- for i in (1..5) reversed -%}
                   {%- assign n = 0 -%}
                   {%- for x in o_list -%}{%- assign v = x | plus: 0 -%}{%- if v == i -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
                   {%- assign w = n | times: 100.0 | divided_by: o_total | round: 1 -%}
-                  <label class="fc-op__row"><input type="radio" name="fc-op-{{ section.id }}" value="{{ i }}"{% if n == 0 %} disabled{% endif %}><span>{{ i }} ★</span><span class="fc-op__bar" aria-hidden="true"><i style="width: {{ w }}%"></i></span><span>{{ n }}</span></label>
+                  <label class="fc-op__row"><input type="radio" name="fc-op-{{ section.id }}" value="{{ i }}"{% if n == 0 %} disabled{% endif %}><span class="fc-op__n">{{ i }}<span class="fc-stars fc-stars--one" aria-hidden="true"></span><span class="visually-hidden">{{ st.of_five | escape }}</span></span><span class="fc-op__bar" aria-hidden="true"><i style="width: {{ w }}%"></i></span><span>{{ n }}</span></label>
                 {%- endfor -%}
-                <label class="fc-op__all"><input type="radio" name="fc-op-{{ section.id }}" value="0" checked><span>Ver todas</span></label>
+                <label class="fc-op__all"><input type="radio" name="fc-op-{{ section.id }}" value="0" checked><span>{{ st.all_label | escape }}</span></label>
               </fieldset>
             </details>
           {%- endif -%}
-          {%- if section.settings.write_url != blank -%}
-            <a class="fc-op__write" href="{{ section.settings.write_url }}">Escribir una opinión</a>
+          {%- if can_write -%}
+            <a class="fc-op__write" href="{{ st.write_url }}">{{ st.write_label | escape }}</a>
           {%- endif -%}
         </div>
       {%- endif -%}
@@ -102,59 +131,60 @@
             {%- if block.type == 'opinion' and ok_ids contains id_key -%}
               <article class="fc-op__item" data-stars="{{ block.settings.stars }}" {{ block.shopify_attributes }}>
                 {%- if block.settings.photo != blank and block.settings.photo_ok -%}
-                  {{ block.settings.photo | image_url: width: 800 | image_tag: loading: 'lazy', widths: '300, 500, 800', sizes: '(min-width: 990px) 380px, (min-width: 600px) 45vw, 92vw', alt: 'Foto enviada con la opinión' }}
+                  {{ block.settings.photo | image_url: width: 800 | image_tag: loading: 'lazy', widths: '300, 500, 800', sizes: '(min-width: 990px) 380px, (min-width: 600px) 45vw, 92vw', alt: st.photo_alt }}
                 {%- endif -%}
                 <div class="fc-op__body">
-                  <p class="fc-op__who"><strong>{{ block.settings.name | default: 'Cliente' | escape }}</strong>
-                    {%- if block.settings.verified -%}
-                      <span class="fc-op__ok"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M6 10.300l2.800 2.800L14.200 7.500" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Compra comprobada</span>
+                  <p class="fc-op__who"><strong>{{ block.settings.name | default: st.no_name | escape }}</strong>
+                    {%- if block.settings.verified and st.ok_label != blank -%}
+                      <span class="fc-op__ok"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M6 10.300l2.800 2.800L14.200 7.500" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ st.ok_label | escape }}</span>
                     {%- endif -%}
                   </p>
-                  {%- if block.settings.date != blank -%}<p class="fc-op__small">{{ block.settings.date | escape }}</p>{%- endif -%}
-                  <span class="fc-stars" style="--fc-pct: {{ block.settings.stars | times: 20 }}%" role="img" aria-label="{{ block.settings.stars }} de 5 estrellas"></span>
+                  {%- if st.show_date and block.settings.date != blank -%}<p class="fc-op__small">{{ block.settings.date | escape }}</p>{%- endif -%}
+                  <span class="fc-stars" style="--fc-pct: {{ block.settings.stars | times: 20 }}%" role="img" aria-label="{{ block.settings.stars }} {{ st.of_five | escape }}"></span>
                   <div class="fc-op__text">{{ block.settings.text }}</div>
-                  {%- if block.settings.gift -%}<p class="fc-op__small">Recibió el producto gratis</p>{%- endif -%}
+                  {%- if block.settings.gift -%}<p class="fc-op__small">{{ st.gift_label | default: 'Recibió el producto gratis' | escape }}</p>{%- endif -%}
                 </div>
               </article>
             {%- endif -%}
           {%- endfor -%}
         </div>
       {%- elsif has_app == false -%}
-        <p class="fc-op__empty">Todavía no hay opiniones de clientes de Fresh Clean. Las publicaremos aquí, las buenas y las malas.</p>
+        <div class="fc-op__empty">{{ st.empty_text }}</div>
       {%- endif -%}
       {%- for block in section.blocks -%}{%- if block.type == '@app' -%}{% render block %}{%- endif -%}{%- endfor -%}
     </div>
+    {%- endif -%}
 
     {%- if s_total > 0 -%}
       <div class="fc-op__supplier">
-        <p class="fc-op__notice">Estas valoraciones son de la tienda del proveedor. <strong>No son de clientes de Fresh Clean.</strong></p>
+        <div class="fc-op__notice">{{ notice }}</div>
         <div class="fc-op__cards">
           <div class="fc-op__card">
-            <p class="fc-op__score"><strong>{{ s_avg | replace: '.', ',' }}</strong> de 5</p>
+            <p class="fc-op__score"><strong>{{ s_avg_text }}</strong> {{ st.of_five | escape }}</p>
             <span class="fc-stars" style="--fc-pct: {{ s_avg | times: 20 }}%" aria-hidden="true"></span>
-            <p>{{ s_total }} valoraciones</p>
-            <ul class="fc-op__bars" aria-label="Reparto de las valoraciones del proveedor">
+            <p>{{ s_total }} {{ st.supplier_word | escape }}</p>
+            <ul class="fc-op__bars" aria-label="{{ st.supplier_bars | escape }}">
               {%- for c in counts -%}
                 {%- assign n = c | plus: 0 -%}
                 {%- assign stars = 5 | minus: forloop.index0 -%}
                 {%- assign w = n | times: 100.0 | divided_by: s_total | round: 1 -%}
-                <li class="fc-op__row"><span>{{ stars }} ★</span><span class="fc-op__bar" aria-hidden="true"><i style="width: {{ w }}%"></i></span><span>{{ n }}</span></li>
+                <li class="fc-op__row"><span class="fc-op__n">{{ stars }}<span class="fc-stars fc-stars--one" aria-hidden="true"></span><span class="visually-hidden">{{ st.of_five | escape }}</span></span><span class="fc-op__bar" aria-hidden="true"><i style="width: {{ w }}%"></i></span><span>{{ n }}</span></li>
               {%- endfor -%}
             </ul>
           </div>
-          {%- if section.settings.good != blank -%}
-            <div class="fc-op__card"><h3>Lo que mencionan</h3>{{ section.settings.good }}</div>
+          {%- if st.good != blank -%}
+            <div class="fc-op__card">{% if st.good_title != blank %}<h3>{{ st.good_title | escape }}</h3>{% endif %}{{ st.good }}</div>
           {%- endif -%}
-          {%- if section.settings.bad != blank -%}
-            <div class="fc-op__card"><h3>Las pegas</h3>{{ section.settings.bad }}</div>
+          {%- if st.bad != blank -%}
+            <div class="fc-op__card">{% if st.bad_title != blank %}<h3>{{ st.bad_title | escape }}</h3>{% endif %}{{ st.bad }}</div>
           {%- endif -%}
         </div>
-        <p class="fc-op__small fc-op__source">Datos consultados el {{ parts[2] | strip }} en la página del proveedor, un vendedor en {{ platform | escape }}. {{ parts[1] | strip }} de las {{ s_total }} valoraciones son de artículos similares, según la propia plataforma. Esta indica que proceden de compras verificadas; nosotros no lo hemos comprobado. El resumen es nuestro.</p>
+        {%- if source != blank -%}<div class="fc-op__small fc-op__source">{{ source }}</div>{%- endif -%}
       </div>
     {%- endif -%}
 
-    {%- if section.settings.process != blank -%}
-      <details class="fc-op__how"><summary>Cómo gestionamos las opiniones</summary><div>{{ section.settings.process }}</div></details>
+    {%- if st.process != blank -%}
+      <details class="fc-op__how"><summary>{{ st.process_title | default: 'Cómo gestionamos las opiniones' | escape }}</summary><div>{{ st.process }}</div></details>
     {%- endif -%}
   </div>
 </div>
@@ -163,40 +193,43 @@
   .fc-op { scroll-margin-top: calc(var(--header-h, 70px) + 1.5rem); display: grid; gap: 24px; }
   .fc-op p, .fc-op h2, .fc-op h3, .fc-op ul { margin: 0; }
   .fc-op fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
-  .fc-op__title { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); }
-  .fc-op__small { font-size: 0.875rem; color: #3f5f63; }
+  .fc-op__title { font-size: clamp(min(1.75rem, var(--fc-title)), 1rem + 3.5vw, var(--fc-title)); }
+  .fc-op__intro { max-width: 46rem; }
+  .fc-op__intro, .fc-op__own, .fc-op__supplier, .fc-op__how { font-size: var(--fc-text); }
+  .fc-op__small { font-size: 0.875em; opacity: 0.85; }
 
   .fc-op__tabs { display: flex; flex-wrap: wrap; gap: 8px; }
   .fc-op__tabs label { position: relative; cursor: pointer; }
   .fc-op__tabs input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
   .fc-op__tabs span { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 8px 0 14px; border-radius: 12px; }
-  .fc-op__tabs b { padding: 3px 9px; border-radius: 8px; background: #d9ece7; color: #12343a; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
-  .fc-op__tabs input:checked + span { background: #d9ece7; color: #12343a; font-weight: 700; }
-  .fc-op__tabs input:checked + span b { background: #9fd2c6; }
+  .fc-op__tabs b { padding: 3px 9px; border-radius: 8px; background: var(--fc-tab); color: var(--fc-tab-text); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+  .fc-op__tabs input:checked + span { background: var(--fc-tab); color: var(--fc-tab-text); font-weight: 700; }
+  .fc-op__tabs input:checked + span b { background: var(--fc-badge); }
   .fc-op:has(.fc-op__tabs input[value='own']:checked) .fc-op__supplier,
   .fc-op:has(.fc-op__tabs input[value='supplier']:checked) .fc-op__own { display: none; }
 
   .fc-op__own, .fc-op__supplier { display: grid; gap: 24px; }
-  .fc-op__empty { max-width: 34rem; font-size: 1.125rem; }
+  .fc-op__empty { max-width: 34rem; font-size: 1.0625em; }
   .fc-op__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 24px; }
-  .fc-op__dist { flex: 0 1 24rem; }
+  .fc-op__dist { flex: 0 1 auto; min-width: min(100%, 24rem); }
   .fc-op__dist summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; width: fit-content; min-height: 44px; cursor: pointer; list-style: none; }
   .fc-op__dist summary::-webkit-details-marker { display: none; }
-  .fc-op__dist summary .fc-stars { font-size: clamp(1.125rem, 0.875rem + 1.2vw, 1.5rem); }
+  .fc-op__dist summary .fc-stars { font-size: min(var(--fc-big), 6vw); }
   .fc-op__count { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
   .fc-op__dist[open] .fc-op__chevron { transform: rotate(180deg); }
   .fc-op__dist .fc-op__bars { margin-top: 12px; }
-  .fc-op__write { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border: 1px solid currentColor; border-radius: 40px; color: inherit; font-weight: 700; text-decoration: none; }
-  .fc-op__write:hover { background: #12343a; border-color: #12343a; color: #fff; }
+  .fc-op__write { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border: 1px solid var(--fc-btn); border-radius: 40px; color: var(--fc-btn); font-weight: 700; text-decoration: none; }
+  .fc-op__write:hover, .fc-op--solid .fc-op__write { background: var(--fc-btn); color: var(--fc-btn-text); }
+  .fc-op--solid .fc-op__write:hover { opacity: 0.88; }
 
   .fc-op__bars { list-style: none; padding: 0; display: grid; gap: 2px; }
   .fc-op__row { position: relative; display: grid; grid-template-columns: 2.5rem 1fr 2.5rem; align-items: center; gap: 12px; min-height: 32px; font-variant-numeric: tabular-nums; }
   .fc-op__row > :last-child { text-align: end; }
-  .fc-op__bar { height: 10px; border-radius: 99px; background: #d9ece7; overflow: hidden; }
-  .fc-op__bar i { display: block; height: 100%; background: #12343a; }
+  .fc-op__bar { height: 10px; border-radius: 99px; background: var(--fc-track); overflow: hidden; }
+  .fc-op__bar i { display: block; height: 100%; background: var(--fc-bar); }
   label.fc-op__row { min-height: 44px; margin-inline: -10px; padding-inline: 10px; border-radius: 10px; cursor: pointer; }
-  label.fc-op__row:has(input:checked) { background: #d9ece7; font-weight: 700; }
-  label.fc-op__row:has(input:checked) .fc-op__bar { background: #fff; }
+  label.fc-op__row:has(input:checked) { background: var(--fc-tab); color: var(--fc-tab-text); font-weight: 700; }
+  label.fc-op__row:has(input:checked) .fc-op__bar { background: var(--fc-card); }
   label.fc-op__row:has(input:disabled) { opacity: 0.5; cursor: default; }
   label.fc-op__row input, .fc-op__all input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
   .fc-op__all { position: relative; display: flex; align-items: center; width: fit-content; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
@@ -208,21 +241,25 @@
   .fc-op__own:has(.fc-op__row input[value='2']:checked) .fc-op__item:not([data-stars='2']),
   .fc-op__own:has(.fc-op__row input[value='1']:checked) .fc-op__item:not([data-stars='1']) { display: none; }
 
-  .fc-op__list { columns: 3 17rem; column-gap: 16px; }
-  .fc-op__item { break-inside: avoid; margin-bottom: 16px; border: 1px solid #d9ece7; border-radius: 18px; background: var(--surface, #fff); overflow: hidden; }
+  .fc-op__list { columns: var(--fc-cols) 16rem; column-gap: 16px; }
+  .fc-op__item { break-inside: avoid; margin-bottom: 16px; border: 1px solid var(--fc-line); border-radius: var(--fc-radius); background: var(--fc-card); color: var(--fc-card-text); overflow: hidden; }
   .fc-op__item img { display: block; width: 100%; height: auto; }
   .fc-op__body { display: grid; gap: 8px; padding: 20px; }
   .fc-op__who { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; }
-  .fc-op__ok { display: inline-flex; align-items: center; gap: 5px; font-size: 0.875rem; }
+  .fc-op__ok { display: inline-flex; align-items: center; gap: 5px; font-size: 0.875em; }
+  .fc-op__ok svg { color: var(--fc-ok); }
+  .fc-op__item .fc-stars { font-size: var(--fc-small); }
   .fc-op__text { overflow-wrap: anywhere; }
 
-  .fc-op__notice { font-size: 1.0625rem; }
+  .fc-op__notice { font-size: 1em; }
   .fc-op__cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
-  .fc-op__card { display: grid; gap: 10px; align-content: start; padding: 24px; border: 1px solid #d9ece7; border-radius: 18px; background: var(--surface, #fff); }
+  .fc-op__card { display: grid; gap: 10px; align-content: start; padding: 24px; border: 1px solid var(--fc-line); border-radius: var(--fc-radius); background: var(--fc-card); color: var(--fc-card-text); }
   .fc-op__card h3 { font-size: 1.25rem; }
   .fc-op__card ul:not(.fc-op__bars) { display: grid; gap: 8px; padding-inline-start: 1.1em; list-style: disc; }
-  .fc-op__card .fc-stars { font-size: 1.5rem; }
+  .fc-op__card .fc-stars { font-size: var(--fc-big); }
   .fc-op__card .fc-op__bars { margin-top: 6px; }
+  .fc-op__n { display: flex; align-items: center; gap: 5px; }
+  .fc-op .fc-stars--one { --fc-pct: 100%; width: 1.1em; font-size: 0.875em; }
   .fc-op__score strong { font-size: 3rem; line-height: 1; }
   .fc-op__source { max-width: 62rem; }
 
@@ -235,14 +272,69 @@
 {
   "name": "Opiniones Fresh Clean",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Título", "default": "Opiniones" },
-    { "type": "url", "id": "write_url", "label": "Enlace del botón «Escribir una opinión»", "info": "Si lo dejas vacío, el botón no aparece." },
-    { "type": "text", "id": "platform", "label": "Proveedor: nombre de la plataforma", "info": "Se muestra como origen de los datos. Vacío: «una plataforma externa»." },
-    { "type": "richtext", "id": "good", "label": "Proveedor: lo que mencionan" },
-    { "type": "richtext", "id": "bad", "label": "Proveedor: las pegas" },
-    { "type": "richtext", "id": "process", "label": "Cómo gestionamos las opiniones", "info": "Obligatorio por ley: explica cómo se comprueban y publican." },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Colores", "default": "scheme-2" },
-    { "type": "range", "id": "padding", "label": "Espacio arriba y abajo", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 72 }
+    {"type": "paragraph", "content": "Los números del proveedor y la forma y el color de las estrellas están en Ajustes del tema > Opiniones Fresh Clean."},
+    {"type": "header", "content": "Título"},
+    {"type": "text", "id": "heading", "label": "Título", "default": "Opiniones"},
+    {"type": "richtext", "id": "intro", "label": "Texto bajo el título"},
+    {"type": "header", "content": "Pestañas"},
+    {"type": "text", "id": "tab_own", "label": "Pestaña de clientes", "default": "Clientes de Fresh Clean"},
+    {"type": "text", "id": "tab_supplier", "label": "Pestaña del proveedor", "default": "Tienda del proveedor", "info": "Vacío: vuelve al texto original."},
+    {"type": "select", "id": "first_tab", "label": "Pestaña que se abre primero", "options": [{"value": "auto", "label": "Automática"}, {"value": "own", "label": "Clientes"}, {"value": "supplier", "label": "Proveedor"}], "default": "auto", "info": "Automática: la del proveedor hasta que haya opiniones de clientes."},
+    {"type": "checkbox", "id": "show_counts", "label": "Mostrar cuántas hay en cada pestaña", "default": true},
+    {"type": "checkbox", "id": "show_empty_own", "label": "Mostrar la pestaña de clientes aunque esté vacía", "default": true},
+    {"type": "header", "content": "Opiniones de clientes"},
+    {"type": "paragraph", "content": "Cada opinión es un bloque de esta sección. La nota media se calcula con las estrellas de esos bloques."},
+    {"type": "text", "id": "of_five", "label": "Texto tras la nota", "default": "de 5"},
+    {"type": "text", "id": "word_one", "label": "Palabra en singular", "default": "opinión"},
+    {"type": "text", "id": "word_many", "label": "Palabra en plural", "default": "opiniones"},
+    {"type": "text", "id": "all_label", "label": "Quitar el filtro", "default": "Ver todas"},
+    {"type": "text", "id": "ok_label", "label": "Marca de compra comprobada", "default": "Compra comprobada"},
+    {"type": "text", "id": "gift_label", "label": "Marca de producto gratis", "default": "Recibió el producto gratis", "info": "Vacío: vuelve al texto original."},
+    {"type": "text", "id": "no_name", "label": "Nombre si falta", "default": "Cliente"},
+    {"type": "checkbox", "id": "show_date", "label": "Mostrar la fecha", "default": true},
+    {"type": "richtext", "id": "empty_text", "label": "Texto cuando no hay ninguna", "default": "<p>Todavía no hay opiniones de clientes de Fresh Clean. Las publicaremos aquí, las buenas y las malas.</p>"},
+    {"type": "text", "id": "write_label", "label": "Texto del botón", "default": "Escribir una opinión"},
+    {"type": "url", "id": "write_url", "label": "Enlace del botón", "info": "Sin enlace, el botón no aparece."},
+    {"type": "header", "content": "Proveedor"},
+    {"type": "richtext", "id": "notice", "label": "Aviso de origen", "default": "<p>Estas valoraciones son de la tienda del proveedor. <strong>No son de clientes de Fresh Clean.</strong></p>", "info": "Vacío: vuelve al texto original."},
+    {"type": "text", "id": "supplier_word", "label": "Palabra tras el total", "default": "valoraciones"},
+    {"type": "text", "id": "good_title", "label": "Tarjeta 1: título", "default": "Lo que mencionan"},
+    {"type": "richtext", "id": "good", "label": "Tarjeta 1: texto", "info": "Vacío: la tarjeta no aparece."},
+    {"type": "text", "id": "bad_title", "label": "Tarjeta 2: título", "default": "Las pegas"},
+    {"type": "richtext", "id": "bad", "label": "Tarjeta 2: texto", "info": "Vacío: la tarjeta no aparece."},
+    {"type": "text", "id": "platform", "label": "Nombre de la plataforma", "info": "Vacío: «una plataforma externa»."},
+    {"type": "richtext", "id": "source", "label": "Nota al pie", "default": "<p>Datos consultados el [fecha] en la página del proveedor, un vendedor en [plataforma]. [similares] de las [total] valoraciones son de artículos similares, según la propia plataforma. Esta indica que proceden de compras verificadas; nosotros no lo hemos comprobado. El resumen es nuestro.</p>", "info": "Se rellenan solos: [fecha], [plataforma], [similares], [total] y [nota]."},
+    {"type": "header", "content": "Texto desplegable"},
+    {"type": "text", "id": "process_title", "label": "Título", "default": "Cómo gestionamos las opiniones"},
+    {"type": "richtext", "id": "process", "label": "Texto", "info": "Vacío: el desplegable no aparece."},
+    {"type": "header", "content": "Tamaños"},
+    {"type": "range", "id": "title_size", "label": "Título", "min": 24, "max": 80, "step": 2, "unit": "px", "default": 48},
+    {"type": "range", "id": "text_scale", "label": "Textos", "min": 80, "max": 130, "step": 5, "unit": "%", "default": 100},
+    {"type": "range", "id": "star_big", "label": "Estrellas de la nota media", "min": 14, "max": 48, "step": 2, "unit": "px", "default": 24},
+    {"type": "range", "id": "star_small", "label": "Estrellas de cada opinión", "min": 12, "max": 32, "step": 1, "unit": "px", "default": 17},
+    {"type": "range", "id": "columns", "label": "Columnas de tarjetas en ordenador", "min": 1, "max": 4, "step": 1, "default": 3},
+    {"type": "range", "id": "radius", "label": "Esquinas de las tarjetas", "min": 0, "max": 32, "step": 2, "unit": "px", "default": 18},
+    {"type": "range", "id": "padding", "label": "Espacio arriba y abajo", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 72},
+    {"type": "header", "content": "Colores"},
+    {"type": "color_scheme", "id": "color_scheme", "label": "Fondo y texto general", "default": "scheme-2"},
+    {"type": "color", "id": "tab_bg", "label": "Pestaña activa: fondo", "default": "#d9ece7"},
+    {"type": "color", "id": "tab_text", "label": "Pestaña activa: texto", "default": "#12343a"},
+    {"type": "color", "id": "tab_badge", "label": "Pestaña activa: número", "default": "#9fd2c6"},
+    {"type": "color", "id": "bar_fill", "label": "Barras", "default": "#12343a"},
+    {"type": "color", "id": "bar_track", "label": "Barras: parte vacía", "default": "#d9ece7"},
+    {"type": "color", "id": "card_bg", "label": "Tarjetas: fondo", "default": "#ffffff"},
+    {"type": "color", "id": "card_text", "label": "Tarjetas: texto", "default": "#12343a"},
+    {"type": "color", "id": "card_border", "label": "Tarjetas: borde", "default": "#d9ece7"},
+    {"type": "color", "id": "ok_color", "label": "Icono de compra comprobada", "default": "#12343a"},
+    {"type": "select", "id": "button_style", "label": "Estilo del botón", "options": [{"value": "outline", "label": "Solo borde"}, {"value": "solid", "label": "Relleno"}], "default": "outline"},
+    {"type": "color", "id": "button_color", "label": "Botón: color", "default": "#12343a"},
+    {"type": "color", "id": "button_text", "label": "Botón: texto cuando está relleno", "default": "#ffffff"},
+    {"type": "header", "content": "Textos para lectores de pantalla"},
+    {"type": "paragraph", "content": "No se ven. Los leen en voz alta los programas que usan las personas ciegas."},
+    {"type": "text", "id": "tabs_legend", "label": "Pestañas", "default": "De quién son las opiniones"},
+    {"type": "text", "id": "filter_legend", "label": "Filtro", "default": "Filtrar por puntuación"},
+    {"type": "text", "id": "supplier_bars", "label": "Barras del proveedor", "default": "Reparto de las valoraciones del proveedor"},
+    {"type": "text", "id": "photo_alt", "label": "Fotos", "default": "Foto enviada con la opinión"}
   ],
   "blocks": [
     { "type": "@app" },
@@ -250,15 +342,15 @@
       "type": "opinion",
       "name": "Opinión de cliente",
       "settings": [
-        { "type": "paragraph", "content": "Solo opiniones reales de compradores de Fresh Clean, tal como las escribieron. No se muestra sin texto o sin estrellas, ni si está repetida." },
-        { "type": "range", "id": "stars", "label": "Estrellas", "min": 0, "max": 5, "step": 1, "default": 0 },
-        { "type": "richtext", "id": "text", "label": "Opinión" },
-        { "type": "text", "id": "name", "label": "Nombre" },
-        { "type": "text", "id": "date", "label": "Fecha" },
-        { "type": "checkbox", "id": "verified", "label": "He comprobado el pedido en Shopify", "default": false },
-        { "type": "checkbox", "id": "gift", "label": "Recibió el producto gratis", "default": false },
-        { "type": "image_picker", "id": "photo", "label": "Foto" },
-        { "type": "checkbox", "id": "photo_ok", "label": "Tenemos permiso para usar la foto", "default": false }
+        {"type": "paragraph", "content": "Si falta el texto o las estrellas, o si está repetida, la opinión no se muestra."},
+        {"type": "range", "id": "stars", "label": "Estrellas", "min": 0, "max": 5, "step": 1, "default": 0},
+        {"type": "richtext", "id": "text", "label": "Opinión"},
+        {"type": "text", "id": "name", "label": "Nombre"},
+        {"type": "text", "id": "date", "label": "Fecha"},
+        {"type": "checkbox", "id": "verified", "label": "He comprobado el pedido en Shopify", "default": false},
+        {"type": "checkbox", "id": "gift", "label": "Recibió el producto gratis", "default": false},
+        {"type": "image_picker", "id": "photo", "label": "Foto"},
+        {"type": "checkbox", "id": "photo_ok", "label": "Tenemos permiso para usar la foto", "default": false}
       ]
     }
   ],

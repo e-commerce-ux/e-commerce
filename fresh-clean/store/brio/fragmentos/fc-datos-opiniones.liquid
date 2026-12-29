@@ -1,7 +1,12 @@
 {%- comment -%}
-  Fresh Clean. ÚNICO sitio donde se escriben los datos de valoraciones del proveedor.
-  Los usan las estrellas de la ficha y la sección de opiniones, así nunca se contradicen.
-  Formato: 5 estrellas,4,3,2,1|de artículos similares|fecha de consulta
-  Solo datos comprobados en la página del proveedor. Para ocultarlos, deja el archivo vacío.
+  Fresh Clean. Números de las valoraciones del proveedor.
+  Se cambian en el editor: Ajustes del tema > Opiniones Fresh Clean. No hace falta tocar este archivo.
+  Los usan las estrellas de la ficha y la sección de opiniones, así siempre coinciden.
+  Formato de salida: 5 estrellas,4,3,2,1|de artículos similares|fecha de consulta
+  Si el tema aún no tiene ese grupo de ajustes, usa los números de abajo.
 {%- endcomment -%}
+{%- if settings.fc_prov_show == nil -%}
 445,71,16,0,0|51|29/12/2026
+{%- elsif settings.fc_prov_show -%}
+{{ settings.fc_prov_5 | default: 0 }},{{ settings.fc_prov_4 | default: 0 }},{{ settings.fc_prov_3 | default: 0 }},{{ settings.fc_prov_2 | default: 0 }},{{ settings.fc_prov_1 | default: 0 }}|{{ settings.fc_prov_similar | default: 0 }}|{{ settings.fc_prov_date }}
+{%- endif -%}

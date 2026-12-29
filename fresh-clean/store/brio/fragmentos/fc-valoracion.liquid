@@ -11,7 +11,7 @@
   if own != blank and own_count > 0
     assign avg = own.rating | times: 5.0 | divided_by: own.scale_max | round: 1
     assign total = own_count
-    assign origin = 'Opiniones de clientes'
+    assign origin = block.settings.text_own | default: 'Opiniones de clientes'
   else
     capture raw
       render 'fc-datos-opiniones'
@@ -30,23 +30,27 @@
       if total > 0
         assign avg = sum | times: 1.0 | divided_by: total | round: 1
       endif
-      assign origin = 'Opiniones del proveedor'
+      assign origin = block.settings.text_supplier | default: 'Opiniones del proveedor'
     endif
   endif
   assign pct = avg | times: 20
   assign avg_text = avg | replace: '.', ','
+  assign star_color = settings.fc_star_color | default: settings.star_color | default: '#12343a'
+  assign star_empty = settings.fc_star_empty | default: '#c3d3d0'
 -%}
 {%- if total > 0 -%}
-  <a class="fc-rate fc-rate--{{ block.settings.style }}" href="#opiniones" {{ block.shopify_attributes }}>
+  <a class="fc-rate fc-rate--{{ block.settings.style }}{% if settings.fc_star_shape == 'heart' %} fc-heart{% endif %}" href="#opiniones" style="--fc-star: {{ star_color }}; --fc-star-empty: {{ star_empty }}; --fc-rate-star: {{ block.settings.star_size }}px" {{ block.shopify_attributes }}>
     <span class="fc-stars" style="--fc-pct: {{ pct }}%" aria-hidden="true"></span>
-    <span class="visually-hidden">Valoración:</span>
-    <strong>{{ avg_text }}/5</strong>
-    <span class="fc-rate__origin">{{ origin }}: {{ total }}</span>
+    <span class="visually-hidden">{{ block.settings.reader_text | escape }}</span>
+    {%- if block.settings.show_score %} <strong>{{ avg_text }}{{ block.settings.score_suffix | escape }}</strong>{% endif %}
+    <span class="fc-rate__origin">{{ origin | escape }}{% if block.settings.show_total %}: {{ total }}{% endif %}</span>
   </a>
 {%- endif -%}
 
 {% stylesheet %}
-  .fc-stars { display: inline-block; flex: none; width: 5.5em; height: 1.1em; background: linear-gradient(90deg, #12343a var(--fc-pct), #c3d3d0 var(--fc-pct)); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.900l-5.200 2.700 1-5.800L1.600 7.700l5.800-.8z'/%3E%3C/svg%3E") 0 0 / 1.1em 1.1em repeat-x; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.900l-5.200 2.700 1-5.800L1.600 7.700l5.800-.8z'/%3E%3C/svg%3E") 0 0 / 1.1em 1.1em repeat-x; }
+  .fc-stars { display: inline-block; flex: none; width: 5.5em; height: 1.1em; background: linear-gradient(90deg, var(--fc-star, #12343a) var(--fc-pct), var(--fc-star-empty, #c3d3d0) var(--fc-pct)); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.900l-5.200 2.700 1-5.800L1.600 7.700l5.800-.8z'/%3E%3C/svg%3E") 0 0 / 1.1em 1.1em repeat-x; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.900l-5.200 2.700 1-5.800L1.600 7.700l5.800-.8z'/%3E%3C/svg%3E") 0 0 / 1.1em 1.1em repeat-x; }
+  .fc-heart .fc-stars { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 17.500C4.500 13.600 1.800 10.700 1.800 7.300 1.800 4.700 3.800 2.900 6.100 2.900c1.600 0 3 .8 3.900 2.200.9-1.400 2.300-2.200 3.900-2.200 2.300 0 4.300 1.800 4.300 4.400 0 3.400-2.700 6.300-8.200 10.200z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 17.500C4.500 13.600 1.800 10.700 1.800 7.300 1.800 4.700 3.800 2.900 6.100 2.900c1.600 0 3 .8 3.900 2.200.9-1.400 2.300-2.200 3.900-2.200 2.300 0 4.300 1.800 4.300 4.400 0 3.400-2.700 6.300-8.200 10.200z'/%3E%3C/svg%3E"); }
+  .fc-rate .fc-stars { font-size: var(--fc-rate-star, 1em); }
   .fc-rate { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; width: fit-content; min-height: 32px; color: inherit; text-decoration: none; }
   .fc-rate__origin { text-decoration: underline; text-underline-offset: 3px; }
   .fc-rate:hover .fc-rate__origin { text-decoration-thickness: 2px; }
@@ -59,8 +63,15 @@
   "name": "Valoración Fresh Clean",
   "tag": null,
   "settings": [
-    { "type": "paragraph", "content": "Enlaza con la sección Opiniones Fresh Clean. Los datos del proveedor se cambian en snippets/fc-datos-opiniones.liquid." },
-    { "type": "select", "id": "style", "label": "Tamaño", "options": [ { "value": "full", "label": "Bajo el título" }, { "value": "compact", "label": "Junto al botón de compra" } ], "default": "full" }
+    {"type": "paragraph", "content": "Los números del proveedor y la forma y el color de las estrellas están en Ajustes del tema > Opiniones Fresh Clean."},
+    {"type": "select", "id": "style", "label": "Posición", "options": [{"value": "full", "label": "Bajo el título"}, {"value": "compact", "label": "Junto al botón de compra"}], "default": "full"},
+    {"type": "text", "id": "text_supplier", "label": "Texto con datos del proveedor", "default": "Opiniones del proveedor", "info": "Vacío: vuelve al texto original."},
+    {"type": "text", "id": "text_own", "label": "Texto con opiniones de clientes", "default": "Opiniones de clientes", "info": "Vacío: vuelve al texto original."},
+    {"type": "checkbox", "id": "show_score", "label": "Mostrar la nota", "default": true},
+    {"type": "text", "id": "score_suffix", "label": "Texto tras la nota", "default": "/5"},
+    {"type": "checkbox", "id": "show_total", "label": "Mostrar cuántas hay", "default": true},
+    {"type": "range", "id": "star_size", "label": "Tamaño de las estrellas", "min": 12, "max": 32, "step": 1, "unit": "px", "default": 17},
+    {"type": "text", "id": "reader_text", "label": "Texto para lectores de pantalla", "default": "Valoración:"}
   ],
   "presets": [ { "name": "Valoración Fresh Clean", "category": "Producto" } ]
 }
