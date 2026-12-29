@@ -18,7 +18,7 @@ Está hecho dentro del archivo `blocks/product-variants.liquid` de la copia. En 
 
 ## Valoraciones y reseñas
 
-Hay dos cosas distintas y nunca se mezclan:
+Hay dos cosas distintas:
 
 - **Opiniones del proveedor.** Nota, total y reparto por estrellas, con su origen y fecha. No son de clientes nuestros, y la página lo dice.
 - **Opiniones de clientes de Fresh Clean.** Aún no hay. Cuando una app de reseñas publique las primeras, las estrellas de arriba pasarán a mostrar las nuestras.
@@ -42,9 +42,3 @@ Hay copia de los tres en `brio/fragmentos/`.
 5. Sube la foto solo con permiso. Sin la casilla de permiso, no se muestra.
 
 Las repetidas, las que no tienen texto y las que no tienen estrellas no salen. La media se calcula sola. Las añadidas a mano cuentan en la sección, pero no en las estrellas de arriba: esas necesitan la app.
-
-### Normas
-
-- La ley obliga a explicar si se comprueban las opiniones y cómo se gestionan (art. 20.4 de la Ley de Consumidores, BOE, consultado el 29-12-2026). Está en "Cómo gestionamos las opiniones". **Hay que cumplir lo que dice ahí.**
-- La misma norma pide que la opinión sea de una compra o un uso de los 30 días anteriores. Conviene pedirla pronto.
-- No se copian textos, fotos ni vídeos de otras tiendas sin permiso.

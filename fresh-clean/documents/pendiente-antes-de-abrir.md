@@ -24,7 +24,6 @@
 - [ ] Aprobar e instalar una app de reseñas que envíe correos, compruebe la compra, admita fotos y permita revisar antes de publicar.
 - [ ] Confirmar con la muestra que vendemos el mismo producto que valoran las opiniones del proveedor. Si no lo es, vaciar `snippets/fc-datos-opiniones.liquid`.
 - [ ] Actualizar los números del proveedor antes de abrir (los actuales son del 29-12-2026).
-- [ ] Leer "Cómo gestionamos las opiniones" y confirmar que lo vais a cumplir.
 - [ ] Banner de cookies y correos automáticos.
 - [ ] Pedido de prueba completo.
 - [ ] Publicar el tema y quitar la contraseña, con el visto bueno de los dos.

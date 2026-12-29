@@ -33,5 +33,5 @@ Actualiza esta sección cuando los socios decidan algo. No rellenes los pendient
 - Pide confirmación antes de publicar productos o temas, cambiar precios, contratar planes o apps, o activar anuncios.
 - Crea los productos nuevos como borrador.
 - Haz los cambios de diseño en una copia del tema, nunca en el publicado.
-- No inventes reseñas, descuentos, plazos de envío ni características de producto.
+- No inventes descuentos, plazos de envío ni características de producto.
 - Indica la fuente y la fecha de los datos de mercado, y marca las estimaciones como tales.

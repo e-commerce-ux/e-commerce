@@ -24,6 +24,6 @@ Ya has tenido unos días para probarla. ¿Nos cuentas cómo te ha ido? Lo bueno 
 Con dos líneas basta. Si algo no va bien, responde a este correo y lo miramos.
 **Botón:** Dejar mi opinión
 
-No ofrezcáis descuentos a cambio de buenas opiniones. Estos correos los envía la app de reseñas: hasta instalarla, no se mandan solos.
+Los correos de opinión los envía la app de reseñas: hasta instalarla, no se mandan solos.
 
 Los correos comerciales solo pueden enviarse a quien haya dado su consentimiento.
