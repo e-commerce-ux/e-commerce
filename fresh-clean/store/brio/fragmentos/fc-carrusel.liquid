@@ -1,0 +1,86 @@
+{%- comment -%}
+  Fresh Clean. Carrusel de reseñas con cinco diseños. Lee el panel de reseñas y las enviadas desde la web.
+  Si ninguna encaja, en la tienda no sale nada y en el editor sale un aviso.
+{%- endcomment -%}
+{%- liquid
+  assign st = section.settings
+  capture rows
+    render 'fc-filas-web'
+  endcapture
+  capture strip
+    render 'fc-tira', rows: rows, layout: st.layout, max: st.max, featured: st.only_featured, auto: st.auto, label: st.heading
+  endcapture
+  assign strip = strip | strip
+  capture score
+    render 'fc-nota', rows: rows
+  endcapture
+  assign score = score | strip | split: '|'
+-%}
+{%- if strip != blank or request.design_mode -%}
+  <div class="section color-{{ st.color_scheme }}" style="--pt: {{ st.padding }}px; --pb: {{ st.padding }}px">
+    <div class="container fc-op fc-car fc-car--{{ st.align }}{% if settings.fc_star_shape == 'heart' %} fc-heart{% endif %}" style="{% render 'fc-estilos' %} --fc-title: {{ st.title_size }}px; --fc-small: {{ st.star_small }}px; --fc-radius: {{ st.radius }}px; --fc-card: {{ st.card_bg }}; --fc-card-text: {{ st.card_text }}; --fc-line: {{ st.card_border }}">
+      {%- if st.heading != blank -%}<h2 class="fc-car__title">{{ st.heading | escape }}</h2>{%- endif -%}
+      {%- if st.show_score and score.size == 2 -%}
+        <p class="fc-car__score"><span class="fc-stars" style="--fc-pct: {{ score[0] | times: 20 }}%" aria-hidden="true"></span> <strong>{{ score[0] | replace: '.', ',' }} {{ settings.fc_of_five | default: 'de 5' | escape }}</strong> <span>{{ score[1] }} {% if score[1] == '1' %}{{ st.word_one | escape }}{% else %}{{ st.word_many | escape }}{% endif %}</span></p>
+      {%- endif -%}
+      {%- if st.text != blank -%}<div>{{ st.text }}</div>{%- endif -%}
+      {%- if strip != blank -%}
+        {{ strip }}
+        {%- render 'fc-visor' -%}
+      {%- else -%}
+        <p class="fc-op__small">Aviso solo para vosotros: ninguna reseña encaja todavía con este diseño, así que en la tienda no se ve nada.</p>
+      {%- endif -%}
+      {%- if st.link != blank and st.link_label != blank -%}<a class="fc-op__write" href="{{ st.link }}">{{ st.link_label | escape }}</a>{%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .fc-car { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .fc-car__title { font-size: clamp(min(1.75rem, var(--fc-title)), 1rem + 3.5vw, var(--fc-title)); }
+  .fc-car__score { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+  .fc-car__score .fc-stars { font-size: 1.25em; }
+  .fc-car > .fc-op__write { justify-self: start; }
+  .fc-car--center { text-align: center; }
+  .fc-car--center .fc-op__item { text-align: start; }
+  .fc-car--center .fc-car__score { justify-content: center; }
+  .fc-car--center > .fc-op__write { justify-self: center; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Carrusel de reseñas FC",
+  "settings": [
+    {"type": "paragraph", "content": "Las reseñas se gestionan en Contenido > Metaobjetos > Reseñas. Las estrellas, las insignias y la fecha se cambian en Ajustes del tema > Opiniones Fresh Clean."},
+    {"type": "select", "id": "layout", "label": "Diseño", "options": [{"value": "cards", "label": "Tarjetas con foto y texto"}, {"value": "text", "label": "Solo textos"}, {"value": "gallery", "label": "Galería de fotos y vídeos"}, {"value": "videos", "label": "Vídeos verticales"}, {"value": "stories", "label": "Historias (círculos)"}], "default": "cards"},
+    {"type": "checkbox", "id": "only_featured", "label": "Solo las destacadas", "default": false, "info": "Se marcan en la ficha de cada reseña."},
+    {"type": "range", "id": "max", "label": "Máximo de reseñas", "min": 3, "max": 30, "step": 1, "default": 12},
+    {"type": "range", "id": "auto", "label": "Avanzar solo cada", "min": 0, "max": 12, "step": 1, "unit": "s", "default": 0, "info": "0: solo se mueve si lo mueve el cliente."},
+    {"type": "header", "content": "Textos"},
+    {"type": "text", "id": "heading", "label": "Título", "default": "Lo que dicen los clientes"},
+    {"type": "richtext", "id": "text", "label": "Texto bajo el título"},
+    {"type": "checkbox", "id": "show_score", "label": "Mostrar la nota media", "default": true, "info": "Solo cuentan las opiniones de vuestros clientes, no las importadas."},
+    {"type": "text", "id": "word_one", "label": "Palabra en singular", "default": "opinión"},
+    {"type": "text", "id": "word_many", "label": "Palabra en plural", "default": "opiniones"},
+    {"type": "text", "id": "link_label", "label": "Texto del botón", "default": "Ver todas las opiniones"},
+    {"type": "url", "id": "link", "label": "Enlace del botón", "info": "Vacío: el botón no sale."},
+    {"type": "header", "content": "Aspecto"},
+    {"type": "select", "id": "align", "label": "Alineación", "options": [{"value": "start", "label": "Izquierda"}, {"value": "center", "label": "Centro"}], "default": "start"},
+    {"type": "range", "id": "title_size", "label": "Tamaño del título", "min": 24, "max": 80, "step": 2, "unit": "px", "default": 48},
+    {"type": "range", "id": "star_small", "label": "Estrellas de cada opinión", "min": 12, "max": 32, "step": 1, "unit": "px", "default": 17},
+    {"type": "range", "id": "radius", "label": "Esquinas de las tarjetas", "min": 0, "max": 32, "step": 2, "unit": "px", "default": 18},
+    {"type": "range", "id": "padding", "label": "Espacio arriba y abajo", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 72},
+    {"type": "color_scheme", "id": "color_scheme", "label": "Fondo y texto general", "default": "scheme-1"},
+    {"type": "color", "id": "card_bg", "label": "Tarjetas: fondo", "default": "#ffffff"},
+    {"type": "color", "id": "card_text", "label": "Tarjetas: texto", "default": "#12343a"},
+    {"type": "color", "id": "card_border", "label": "Tarjetas: borde", "default": "#d9ece7"}
+  ],
+  "presets": [
+    { "name": "Reseñas: tarjetas", "category": "Reseñas", "settings": { "layout": "cards" } },
+    { "name": "Reseñas: textos", "category": "Reseñas", "settings": { "layout": "text" } },
+    { "name": "Reseñas: galería", "category": "Reseñas", "settings": { "layout": "gallery", "heading": "Así la usan" } },
+    { "name": "Reseñas: vídeos", "category": "Reseñas", "settings": { "layout": "videos", "heading": "Míralo en vídeo" } },
+    { "name": "Reseñas: historias", "category": "Reseñas", "settings": { "layout": "stories", "heading": "Historias de clientes", "align": "center" } }
+  ]
+}
+{% endschema %}

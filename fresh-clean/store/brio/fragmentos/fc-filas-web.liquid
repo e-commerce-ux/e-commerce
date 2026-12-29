@@ -1,15 +1,80 @@
 {%- comment -%}
-  Fresh Clean. Lee las reseñas enviadas desde la web. Son comentarios de dos blogs: uno publica solo y el otro espera aprobación.
+  Fresh Clean. Junta las reseñas del panel (Contenido > Metaobjetos > Reseñas) y las enviadas desde la web (comentarios de dos blogs).
+  Una ficha del panel con "Código de la web" no es otra reseña: completa la de ese comentario (fecha, insignias, respuesta, fotos). El texto y las estrellas del cliente no se tocan.
   Cada comentario: "5/5 texto ##i:carpeta/foto:1200.900 ##v:carpeta/video:720.1280"
-  Salida: segundos|estrellas|nombre|fecha|fotos|vídeo|portada|texto|. y ~~ entre reseñas.
+  Salida, 15 campos: orden|estrellas|nombre|fecha|fotos|vídeo|portada|texto|verificada|importada|gratis|insignia|respuesta|código|. y ~~ entre reseñas.
+  Salen ordenadas y sin repetidas, vacías ni sin estrellas.
+  Orden: 1 si es destacada y 0 si no, y detrás los segundos de la fecha.
 {%- endcomment -%}
+{%- assign fmt = settings.fc_date_style | default: '%d/%m/%Y' -%}
+{%- capture panel -%}
+  {%- if metaobjects.resena.values_count > 0 -%}
+    {%- paginate metaobjects.resena.values by 250 -%}
+      {%- for m in metaobjects.resena.values -%}
+        {%- liquid
+          assign secs = '0000000000'
+          assign day = ''
+          if m.fecha.value != blank
+            assign secs = m.fecha.value | date: '%s'
+            assign day = m.fecha.value | date: fmt
+          endif
+          assign top = '0'
+          if m.destacada.value == true
+            assign top = '1'
+          endif
+          assign ok = ''
+          if m.compra_verificada.value == true
+            assign ok = '1'
+          endif
+          assign imp = ''
+          if m.importada.value == true
+            assign imp = '1'
+          endif
+          assign gift = ''
+          if m.producto_gratis.value == true
+            assign gift = '1'
+          endif
+          assign photos = ''
+          for img in m.fotos.value limit: 8
+            assign u = img | image_url: width: 1400
+            assign photos = photos | append: '~' | append: u | append: '^' | append: img.width | append: '^' | append: img.height
+          endfor
+          assign photos = photos | remove_first: '~'
+          capture clip
+            render 'fc-video', video: m.video.value
+          endcapture
+          assign clip = clip | strip | default: '|'
+          assign name = m.nombre.value | strip_html | replace: '|', '/' | replace: '~~', '~' | strip
+          assign text = m.texto.value | newline_to_br | replace: '<br />', ' ' | strip_html | strip_newlines | replace: '|', '/' | replace: '~~', '~' | strip
+          assign tag = m.insignia.value | strip_html | replace: '|', '/' | replace: '~~', '~' | strip
+          assign reply = m.respuesta.value | newline_to_br | replace: '<br />', ' ' | strip_html | strip_newlines | replace: '|', '/' | replace: '~~', '~' | strip
+          assign link = m.codigo_web.value | remove: ' ' | remove: '#'
+          assign row = top | append: secs | append: '|' | append: m.estrellas.value | append: '|' | append: name | append: '|' | append: day | append: '|' | append: photos | append: '|' | append: clip | append: '|' | append: text | append: '|' | append: ok | append: '|' | append: imp | append: '|' | append: gift | append: '|' | append: tag | append: '|' | append: reply | append: '|' | append: link | append: '|.'
+          if link != blank
+            assign row = '@@' | append: link | append: '@@' | append: row
+          endif
+          echo row | append: '~~'
+        -%}
+      {%- endfor -%}
+    {%- endpaginate -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- capture all -%}
 {%- liquid
-  assign cloud = st.web_cloud | strip | url_encode
+  assign panel_rows = panel | split: '~~'
+  for row in panel_rows
+    assign first = row | strip | slice: 0, 2
+    if first != '@@' and first != blank
+      echo row | strip | append: '~~'
+    endif
+  endfor
+
+  assign cloud = settings.fc_cloud | strip | url_encode
   assign base = 'https://res.cloudinary.com/' | append: cloud
   for i in (1..2)
-    assign h = st.web_auto | handleize
+    assign h = settings.fc_web_auto | default: 'resenas' | handleize
     if i == 2
-      assign h = st.web_mod | handleize
+      assign h = settings.fc_web_mod | default: 'resenas-pendientes' | handleize
       if h == bl.handle
         break
       endif
@@ -42,12 +107,50 @@
             assign poster = base | append: '/video/upload/so_0,w_700,c_limit,q_auto/' | append: path | append: '.jpg'
           endif
         endfor
-        assign photos = photos | remove_first: '~'
         assign name = c.author | strip_html | strip_newlines | replace: '|', '/' | replace: '~~', '~' | strip
-        assign secs = c.created_at | date: '%s'
-        assign day = c.created_at | date: '%d/%m/%Y'
-        echo secs | append: '|' | append: stars | append: '|' | append: name | append: '|' | append: day | append: '|' | append: photos | append: '|' | append: video | append: '|' | append: poster | append: '|' | append: text | append: '|.~~'
+        assign secs = c.created_at | date: '%s' | prepend: '0'
+        assign day = c.created_at | date: fmt
+        assign more = '|||||'
+        assign key = '@@' | append: c.id | append: '@@'
+        if panel contains key
+          assign o = panel | split: key | last | split: '~~' | first | split: '|'
+          assign name = o[2] | default: name
+          if o[3] != blank
+            assign secs = o[0]
+            assign day = o[3]
+          else
+            assign top = o[0] | slice: 0
+            assign secs = secs | slice: 1, 10 | prepend: top
+          endif
+          if o[4] != blank
+            assign photos = photos | append: '~' | append: o[4]
+          endif
+          if video == blank
+            assign video = o[5]
+            assign poster = o[6]
+          endif
+          assign more = '|' | append: o[8] | append: '||' | append: o[10] | append: '|' | append: o[11] | append: '|' | append: o[12]
+        endif
+        assign photos = photos | remove_first: '~'
+        echo secs | append: '|' | append: stars | append: '|' | append: name | append: '|' | append: day | append: '|' | append: photos | append: '|' | append: video | append: '|' | append: poster | append: '|' | append: text | append: more | append: '|' | append: c.id | append: '|.~~'
       endfor
     endfor
+  endfor
+-%}
+{%- endcapture -%}
+{%- liquid
+  assign rows = all | strip | split: '~~' | sort | reverse
+  assign seen = '~~'
+  for row in rows
+    assign f = row | split: '|'
+    assign stars = f[1] | plus: 0
+    assign body = f[2] | append: '|' | append: f[7] | append: '|' | append: f[4] | append: f[5] | downcase
+    assign has = f[7] | append: f[4] | append: f[5]
+    assign key = '~~' | append: body | append: '~~'
+    if f.size != 15 or stars < 1 or stars > 5 or has == blank or seen contains key
+      continue
+    endif
+    assign seen = seen | append: body | append: '~~'
+    echo row | append: '~~'
   endfor
 -%}

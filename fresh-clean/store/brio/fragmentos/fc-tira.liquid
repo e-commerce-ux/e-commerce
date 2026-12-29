@@ -1,0 +1,124 @@
+{%- comment -%}
+  Fresh Clean. Tira de reseñas que se desliza. La usan el carrusel y el bloque junto al botón.
+  rows: lo que devuelve fc-filas-web. layout: cards, text, gallery, videos, stories o quote.
+  Si ninguna reseña encaja, no devuelve nada.
+{%- endcomment -%}
+{%- assign list = rows | strip | split: '~~' -%}
+{%- assign n = 0 -%}
+{%- capture items -%}
+  {%- liquid
+    for row in list
+      if n >= max
+        break
+      endif
+      assign f = row | split: '|'
+      assign top = f[0] | slice: 0
+      if featured and top != '1'
+        continue
+      endif
+      assign media = f[4] | append: f[5]
+      case layout
+        when 'text', 'quote'
+          assign need = f[7]
+        when 'gallery', 'stories'
+          assign need = media
+        when 'videos'
+          assign need = f[5]
+        else
+          assign need = 'x'
+      endcase
+      if need == blank
+        continue
+      endif
+      assign n = n | plus: 1
+      render 'fc-resena', row: row, extra: false, attrs: ''
+    endfor
+  -%}
+{%- endcapture -%}
+{%- if n > 0 -%}
+  <div class="fc-tira fc-tira--{{ layout }}" data-fc-tira="{{ auto | default: 0 }}">
+    <div class="fc-tira__track" tabindex="0" role="group" aria-label="{{ label | escape }}">{{ items }}</div>
+    <div class="fc-tira__nav" hidden>
+      <button type="button" class="fc-op__x fc-tira__go" data-fc-move="-1" aria-label="{{ settings.fc_prev_label | default: 'Anterior' | escape }}"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M13 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="fc-op__x fc-tira__go" data-fc-move="1" aria-label="{{ settings.fc_next_label | default: 'Siguiente' | escape }}"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .fc-tira { --fc-w: 19rem; position: relative; min-width: 0; }
+  .fc-tira--text { --fc-w: 23rem; }
+  .fc-tira--gallery { --fc-w: 16rem; }
+  .fc-tira--videos { --fc-w: 14rem; }
+  .fc-tira--stories { --fc-w: 5.5rem; }
+  .fc-tira--quote { --fc-w: 100%; }
+  .fc-tira__track { display: flex; align-items: flex-start; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .fc-tira__track::-webkit-scrollbar { display: none; }
+  .fc-tira__track:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .fc-tira .fc-op__item { flex: 0 0 min(var(--fc-w), 86%); margin: 0; scroll-snap-align: start; }
+  .fc-tira__nav { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+  .fc-tira__nav[hidden] { display: none; }
+  .fc-tira .fc-tira__go { position: static; border: 1px solid var(--fc-line, #d9ece7); }
+
+  .fc-tira--cards .fc-op__media img, .fc-tira--cards .fc-op__media video { aspect-ratio: 1; }
+  .fc-tira--text .fc-op__media, .fc-tira--quote .fc-op__media, .fc-tira--gallery .fc-op__body, .fc-tira--videos .fc-op__body { display: none; }
+  .fc-tira--text .fc-op__text { font-size: 1.125em; }
+  .fc-tira--gallery .fc-op__media img, .fc-tira--gallery .fc-op__media video { aspect-ratio: 4 / 5; }
+  .fc-tira--videos .fc-op__media img, .fc-tira--videos .fc-op__media video { aspect-ratio: 9 / 16; max-height: none; }
+
+  .fc-tira--stories .fc-op__item { flex-basis: var(--fc-w); border: 0; border-radius: 0; background: none; color: inherit; text-align: center; overflow: visible; }
+  .fc-tira--stories .fc-op__media { width: 5rem; margin: 3px auto 0; border-radius: 50%; outline: 2px solid var(--fc-star); outline-offset: 2px; }
+  .fc-tira--stories .fc-op__media img, .fc-tira--stories .fc-op__media video { aspect-ratio: 1; border-radius: 50%; }
+  .fc-tira--stories .fc-op__play { width: 26px; height: 26px; }
+  .fc-tira--stories .fc-op__plus, .fc-tira--stories .fc-op__body > :not(.fc-op__who), .fc-tira--stories .fc-op__who > :not(strong) { display: none; }
+  .fc-tira--stories .fc-op__body { padding: 8px 0 0; }
+  .fc-tira--stories .fc-op__who { justify-content: center; font-size: 0.875em; overflow-wrap: anywhere; }
+
+  .fc-tira--quote .fc-op__item { flex-basis: 100%; }
+  .fc-tira--quote .fc-op__body { padding: 14px 16px; gap: 6px; }
+  .fc-tira--quote .fc-op__text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  .fc-tira--quote .fc-op__reply { display: none; }
+  .fc-tira--quote .fc-tira__nav { margin-top: 6px; }
+  .fc-car--center .fc-tira__nav { justify-content: center; }
+{% endstylesheet %}
+
+{% javascript %}
+  (() => {
+    if (window.fcTira) return;
+    window.fcTira = true;
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const move = (box, dir) => {
+      const t = box.querySelector('.fc-tira__track');
+      const end = t.scrollWidth - t.clientWidth;
+      const step = Math.max(t.firstElementChild.offsetWidth + 16, Math.floor(t.clientWidth * 0.8));
+      let left = t.scrollLeft + dir * step;
+      if (dir > 0 && t.scrollLeft >= end - 4) left = 0;
+      if (dir < 0 && t.scrollLeft <= 4) left = end;
+      t.scrollTo({ left, behavior: still.matches ? 'auto' : 'smooth' });
+    };
+    const fit = (box) => {
+      const t = box.querySelector('.fc-tira__track');
+      const over = t.scrollWidth > t.clientWidth + 4;
+      box.querySelector('.fc-tira__nav').hidden = !over;
+    };
+    const sizes = new ResizeObserver((list) => list.forEach((e) => fit(e.target)));
+    const start = () => document.querySelectorAll('[data-fc-tira]:not([data-on])').forEach((box) => {
+      box.dataset.on = '';
+      sizes.observe(box);
+      const secs = Number(box.dataset.fcTira);
+      if (!secs || still.matches) return;
+      let stop = false;
+      ['pointerdown', 'keydown', 'wheel'].forEach((n) => box.addEventListener(n, () => { stop = true; }, { passive: true }));
+      setInterval(() => {
+        if (stop || document.hidden || box.matches(':hover, :focus-within') || document.querySelector('dialog[open]')) return;
+        move(box, 1);
+      }, secs * 1000);
+    });
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest?.('[data-fc-move]');
+      if (b) move(b.closest('.fc-tira'), Number(b.dataset.fcMove));
+    });
+    document.addEventListener('shopify:section:load', start);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  })();
+{% endjavascript %}

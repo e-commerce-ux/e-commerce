@@ -6,8 +6,8 @@
 {%- endcomment -%}
 {%- liquid
   assign ready = false
-  assign h1 = st.web_auto | handleize
-  assign h2 = st.web_mod | handleize
+  assign h1 = settings.fc_web_auto | default: 'resenas' | handleize
+  assign h2 = settings.fc_web_mod | default: 'resenas-pendientes' | handleize
   for art in blogs[h1].articles
     if art.comments_enabled? and art.comments_count < 50
       assign auto = art
@@ -23,14 +23,14 @@
   if auto != blank and mod != blank
     assign ready = true
   endif
-  assign cloud = st.web_cloud | strip
-  assign preset = st.web_preset | strip
+  assign cloud = settings.fc_cloud | strip
+  assign preset = settings.fc_preset | strip
 -%}
 {%- capture back -%}{{ back | default: request.path }}{%- endcapture -%}
 {%- if ready -%}
   <button type="button" class="fc-op__write" data-fc-write>{{ st.write_label | default: 'Escribir una opinión' | escape }}</button>
   <dialog class="fc-es" aria-label="{{ st.write_label | default: 'Escribir una opinión' | escape }}" data-from="{{ st.auto_from }}" data-auto="{{ auto.comment_post_url }}" data-mod="{{ mod.comment_post_url }}" data-cloud="{{ cloud | escape }}" data-preset="{{ preset | escape }}">
-    <button type="button" class="fc-op__x" data-fc-es-close aria-label="{{ st.close_label | escape }}"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <button type="button" class="fc-op__x" data-fc-es-close aria-label="{{ settings.fc_close_label | default: 'Cerrar' | escape }}"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <form class="fc-es__form">
       {%- if st.f_title != blank -%}<h3>{{ st.f_title | escape }}</h3>{%- endif -%}
       <fieldset class="fc-es__rate">
@@ -58,7 +58,7 @@
     <div class="fc-es__done" role="status" hidden>
       <p data-done="auto" hidden>{{ st.f_done_auto | escape }}</p>
       <p data-done="mod" hidden>{{ st.f_done_mod | escape }}</p>
-      <button type="button" class="fc-op__write" data-fc-es-close>{{ st.close_label | escape }}</button>
+      <button type="button" class="fc-op__write" data-fc-es-close>{{ settings.fc_close_label | default: 'Cerrar' | escape }}</button>
     </div>
     {%- form 'new_comment', mod, id: 'fc-es-post', class: 'fc-es__post', return_to: back -%}
       <input type="hidden" name="comment[author]"><input type="hidden" name="comment[email]" value="sin-email@example.com"><input type="hidden" name="comment[body]">

@@ -1,0 +1,73 @@
+{%- comment -%}
+  Fresh Clean. Ventana para ver en grande las fotos y los vídeos de una reseña. Va dentro del mismo .fc-op que las tarjetas.
+{%- endcomment -%}
+<dialog class="fc-op__box" aria-label="{{ settings.fc_open_label | default: 'Ver las fotos y vídeos de esta opinión' | escape }}">
+  <button type="button" class="fc-op__x" data-fc-close aria-label="{{ settings.fc_close_label | default: 'Cerrar' | escape }}"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <div class="fc-op__stage"><div class="fc-op__full"></div>
+    <button type="button" class="fc-op__x fc-op__x--prev" data-fc-go="-1" aria-label="{{ settings.fc_prev_label | default: 'Anterior' | escape }}"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M13 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="fc-op__x fc-op__x--next" data-fc-go="1" aria-label="{{ settings.fc_next_label | default: 'Siguiente' | escape }}"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <div class="fc-op__side"></div>
+</dialog>
+
+{% stylesheet %}
+  .fc-op__box { width: min(960px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 0; border-radius: var(--fc-radius, 18px); background: var(--fc-card, #fff); color: var(--fc-card-text, #12343a); overflow: auto; }
+  .fc-op__box::backdrop { background: rgb(0 0 0 / 0.7); }
+  .fc-op__box[open] { display: grid; }
+  .fc-op__stage { position: relative; min-width: 0; background: #0d2226; }
+  .fc-op__full { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .fc-op__full::-webkit-scrollbar { display: none; }
+  .fc-op__full > * { flex: 0 0 100%; width: 100%; height: min(70dvh, 640px); object-fit: contain; scroll-snap-align: center; }
+  .fc-op__stage .fc-op__x--prev, .fc-op__stage .fc-op__x--next { top: calc(50% - 22px); }
+  .fc-op__stage .fc-op__x--prev { right: auto; left: 10px; }
+  .is-one > .fc-op__stage > .fc-op__x { display: none; }
+  @media (min-width: 800px) { .fc-op__box[open] { grid-template-columns: 1.6fr 1fr; } .fc-op__side { padding-top: 44px; } }
+{% endstylesheet %}
+
+{% javascript %}
+  (() => {
+    if (window.fcOpiniones) return;
+    window.fcOpiniones = true;
+    const seen = new IntersectionObserver((list) => list.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.src = e.target.dataset.fcSrc;
+      seen.unobserve(e.target);
+    }), { rootMargin: '300px' });
+    const watch = () => document.querySelectorAll('video[data-fc-src]:not([src])').forEach((v) => seen.observe(v));
+    const empty = (box) => box.querySelectorAll('.fc-op__full, .fc-op__side').forEach((n) => n.replaceChildren());
+    document.addEventListener('click', (e) => {
+      const el = e.target.closest?.('[data-fc-open], [data-fc-close], [data-fc-go], [data-fc-more], [data-fc-filter], .fc-op__box');
+      const root = el?.closest('.fc-op');
+      if (!root) return;
+      const list = root.querySelector('.fc-op__list');
+      const box = root.querySelector('.fc-op__box');
+      if (el.matches('[data-fc-filter]')) {
+        list.dataset.filter = el.dataset.fcFilter;
+        root.querySelectorAll('[data-fc-filter]').forEach((b) => b.setAttribute('aria-pressed', b === el));
+      } else if (el.matches('[data-fc-more]')) {
+        list.classList.add('is-all');
+        list.querySelector('.fc-op__item--extra button, .fc-op__item--extra')?.focus?.();
+      } else if (el.matches('[data-fc-open]')) {
+        const item = el.closest('.fc-op__item');
+        empty(box);
+        box.querySelector('.fc-op__full').append(item.querySelector('template').content.cloneNode(true));
+        box.querySelector('.fc-op__side').append(item.querySelector('.fc-op__body').cloneNode(true));
+        box.classList.toggle('is-one', box.querySelector('.fc-op__full').children.length < 2);
+        box.addEventListener('close', () => empty(box), { once: true });
+        box.showModal();
+        box.querySelector('.fc-op__full').scrollLeft = 0;
+        box.querySelector('video')?.play().catch(() => {});
+      } else if (el.matches('[data-fc-go]')) {
+        const full = box.querySelector('.fc-op__full');
+        const n = full.children.length;
+        const at = Math.round(full.scrollLeft / full.clientWidth);
+        box.querySelector('video')?.pause();
+        full.scrollTo({ left: ((at + Number(el.dataset.fcGo) + n) % n) * full.clientWidth, behavior: 'smooth' });
+      } else if (el.matches('[data-fc-close]') || e.target === box) {
+        box.close();
+      }
+    });
+    document.addEventListener('shopify:section:load', watch);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
+  })();
+{% endjavascript %}

@@ -1,0 +1,21 @@
+{%- comment -%}
+  Fresh Clean. Nota media y total de las reseñas de clientes. Las importadas no cuentan.
+  rows: lo que devuelve fc-filas-web. Salida: 4.8|12
+{%- endcomment -%}
+{%- liquid
+  assign list = rows | strip | split: '~~'
+  assign sum = 0
+  assign total = 0
+  for row in list
+    assign f = row | split: '|'
+    if f[9] == blank
+      assign sum = sum | plus: f[1]
+      assign total = total | plus: 1
+    endif
+  endfor
+  if total > 0
+    echo sum | times: 1.0 | divided_by: total | round: 1
+    echo '|'
+    echo total
+  endif
+-%}

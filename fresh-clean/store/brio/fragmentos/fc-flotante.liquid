@@ -1,0 +1,178 @@
+{%- comment -%}
+  Fresh Clean. Pestaña lateral que abre todas las reseñas y aviso emergente con una reseña real. Va en el pie, para que salga en toda la tienda.
+  Sin reseñas no sale nada. El aviso no se repite en la misma visita si el cliente lo cierra.
+{%- endcomment -%}
+{%- liquid
+  assign st = section.settings
+  capture rows
+    render 'fc-filas-web'
+  endcapture
+  capture score
+    render 'fc-nota', rows: rows
+  endcapture
+  assign score = score | strip | split: '|'
+  assign list = rows | strip | split: '~~'
+  assign word = st.word_many
+  if score[1] == '1'
+    assign word = st.word_one
+  endif
+-%}
+{%- if list.size > 0 -%}
+  <div class="fc-op fc-flo fc-flo--{{ st.side }}{% if settings.fc_star_shape == 'heart' %} fc-heart{% endif %}" style="{% render 'fc-estilos' %} --fc-tab-bg: {{ st.tab_bg }}; --fc-tab-fg: {{ st.tab_text }}; --fc-top: {{ st.tab_top }}%; --fc-card: {{ st.card_bg }}; --fc-card-text: {{ st.card_text }}; --fc-line: {{ st.card_border }}">
+    {%- if st.tab_on -%}
+      <button type="button" class="fc-flo__tab" data-fc-flo-open><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M10 1.6l2.600 5.300 5.800.8-4.200 4.100 1 5.800L10 14.900l-5.200 2.700 1-5.800L1.600 7.700l5.800-.8z" fill="currentColor"/></svg>{{ st.tab_label | default: 'Opiniones' | escape }}</button>
+    {%- endif -%}
+    <dialog class="fc-flo__box" aria-label="{{ st.title | default: 'Opiniones' | escape }}">
+      <div class="fc-flo__head">
+        <h2>{{ st.title | default: 'Opiniones' | escape }}</h2>
+        {%- if score.size == 2 -%}<p><span class="fc-stars" style="--fc-pct: {{ score[0] | times: 20 }}%" aria-hidden="true"></span> <strong>{{ score[0] | replace: '.', ',' }} {{ settings.fc_of_five | default: 'de 5' | escape }}</strong> · {{ score[1] }} {{ word | escape }}</p>{%- endif -%}
+        {%- if st.link != blank and st.link_label != blank -%}<a class="fc-op__write" href="{{ st.link }}">{{ st.link_label | escape }}</a>{%- endif -%}
+        <button type="button" class="fc-op__x" data-fc-flo-close aria-label="{{ settings.fc_close_label | default: 'Cerrar' | escape }}"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="fc-flo__list">
+        {%- assign has_imp = false -%}
+        {%- for row in list limit: st.max -%}
+          {%- assign f = row | split: '|' -%}
+          {%- if f[9] != blank -%}{%- assign has_imp = true -%}{%- endif -%}
+          {%- render 'fc-resena', row: row, extra: false, attrs: '' -%}
+        {%- endfor -%}
+        {%- if has_imp and st.note != blank -%}<div class="fc-op__small">{{ st.note }}</div>{%- endif -%}
+      </div>
+    </dialog>
+    {%- render 'fc-visor' -%}
+    {%- if st.pop_on -%}
+      <div class="fc-flo__pop{% unless st.pop_mobile %} fc-flo__pop--desk{% endunless %}" data-fc-pop data-delay="{{ st.pop_delay }}" data-time="{{ st.pop_time }}" data-gap="{{ st.pop_gap }}" hidden>
+        {%- assign n = 0 -%}
+        {%- for row in list -%}
+          {%- liquid
+            assign f = row | split: '|'
+            assign top = f[0] | slice: 0
+            if f[7] == blank or n >= st.pop_max
+              continue
+            endif
+            if st.pop_featured and top != '1'
+              continue
+            endif
+            assign n = n | plus: 1
+            assign shot = f[4] | split: '~' | first | split: '^' | first | default: f[6]
+          -%}
+          <button type="button" class="fc-flo__card" data-fc-flo-open hidden>
+            {%- if shot != blank -%}<img src="{{ shot | replace: 'width=1400', 'width=200' | replace: 'w_1400', 'w_200' | escape }}" alt="" width="64" height="64" loading="lazy">{%- endif -%}
+            <span><span class="fc-stars" style="--fc-pct: {{ f[1] | times: 20 }}%" role="img" aria-label="{{ f[1] }} {{ settings.fc_of_five | default: 'de 5' | escape }}"></span>
+              <span class="fc-flo__quote">{{ f[7] | truncate: 110, '…' | escape_once }}</span>
+              <strong>{{ f[2] | default: settings.fc_no_name | escape_once }}</strong>{% if f[9] != blank %} <span class="fc-op__small">{{ settings.fc_imp_label | default: 'Importada' | escape }}</span>{% endif %}</span>
+          </button>
+        {%- endfor -%}
+        <button type="button" class="fc-op__x" data-fc-pop-close aria-label="{{ settings.fc_close_label | default: 'Cerrar' | escape }}"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+    {%- endif -%}
+  </div>
+{%- elsif request.design_mode -%}
+  <p class="container fc-op__small">Aviso solo para vosotros: las reseñas flotantes saldrán cuando haya alguna reseña.</p>
+{%- endif -%}
+
+{% stylesheet %}
+  .fc-flo__tab { position: fixed; z-index: 20; top: var(--fc-top); right: 0; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 12px 12px 0 0; background: var(--fc-tab-bg); color: var(--fc-tab-fg); font: inherit; font-size: 0.9375rem; font-weight: 700; cursor: pointer; transform-origin: bottom right; transform: translateY(-100%) rotate(-90deg); }
+  .fc-flo--left .fc-flo__tab { right: auto; left: 0; transform-origin: bottom left; transform: translateY(-100%) rotate(90deg); }
+  .fc-flo__tab:focus-visible, .fc-flo__card:focus-visible { outline: 2px solid var(--fc-tab-fg); outline-offset: -5px; }
+  .fc-flo__box { width: min(440px, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 0; border: 0; background: #f1f7f5; color: #12343a; overflow: auto; }
+  .fc-flo--left .fc-flo__box { margin: 0 auto 0 0; }
+  .fc-flo__box::backdrop { background: rgb(0 0 0 / 0.5); }
+  .fc-flo__head { position: sticky; z-index: 2; top: 0; display: grid; justify-items: start; gap: 10px; padding: 20px; border-bottom: 1px solid var(--fc-line); background: #fff; }
+  .fc-flo__head h2 { padding-inline-end: 50px; font-size: 1.75rem; }
+  .fc-flo__head .fc-op__x { background: #f1f7f5; }
+  .fc-flo__list { padding: 16px; }
+  .fc-flo__pop { position: fixed; z-index: 19; bottom: 20px; left: 20px; width: min(360px, calc(100vw - 40px)); border: 1px solid var(--fc-line); border-radius: 16px; background: var(--fc-card); color: var(--fc-card-text); box-shadow: 0 8px 30px rgb(0 0 0 / 0.16); animation: fc-pop 0.3s ease-out; }
+  .fc-flo--left .fc-flo__pop { left: auto; right: 20px; }
+  .fc-flo__pop[hidden], .fc-flo__card[hidden] { display: none; }
+  .fc-flo__card { display: flex; gap: 12px; width: 100%; padding: 14px 48px 14px 14px; border: 0; background: none; color: inherit; font: inherit; font-size: 0.9375rem; text-align: start; cursor: pointer; }
+  .fc-flo__card img { flex: none; width: 64px; height: 64px; border-radius: 10px; object-fit: cover; }
+  .fc-flo__quote { display: block; margin: 4px 0; overflow-wrap: anywhere; }
+  .fc-flo__pop .fc-op__x { top: 2px; right: 2px; background: none; color: inherit; }
+  @keyframes fc-pop { from { opacity: 0; transform: translateY(12px); } }
+  @media (max-width: 749px) { .fc-flo__pop--desk { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .fc-flo__pop { animation: none; } }
+{% endstylesheet %}
+
+{% javascript %}
+  (() => {
+    if (window.fcFlotante) return;
+    window.fcFlotante = true;
+    const KEY = 'fc-pop-off';
+    const off = () => { try { return sessionStorage.getItem(KEY); } catch { return null; } };
+    const quit = (pop) => { pop.hidden = true; pop.dataset.off = ''; try { sessionStorage.setItem(KEY, '1'); } catch {} };
+    const pops = () => document.querySelectorAll('[data-fc-pop]:not([data-on])').forEach((pop) => {
+      pop.dataset.on = '';
+      const cards = [...pop.querySelectorAll('.fc-flo__card')];
+      if (!cards.length || (off() && !window.Shopify?.designMode)) return;
+      const secs = (k) => Number(pop.dataset[k]) * 1000;
+      let i = 0;
+      const show = () => {
+        if (!pop.isConnected || 'off' in pop.dataset || i >= cards.length) return;
+        if (document.hidden || document.querySelector('dialog[open]')) return void setTimeout(show, 3000);
+        cards.forEach((c, n) => { c.hidden = n !== i; });
+        i += 1;
+        pop.hidden = false;
+        const hide = () => {
+          if (pop.matches(':hover, :focus-within')) return void setTimeout(hide, 1500);
+          pop.hidden = true;
+          setTimeout(show, secs('gap'));
+        };
+        setTimeout(hide, secs('time'));
+      };
+      setTimeout(show, secs('delay'));
+    });
+    document.addEventListener('click', (e) => {
+      const el = e.target.closest?.('[data-fc-flo-open], [data-fc-flo-close], [data-fc-pop-close], .fc-flo__box');
+      if (!el) return;
+      const root = el.closest('.fc-flo');
+      const box = root.querySelector('.fc-flo__box');
+      if (el.matches('[data-fc-flo-open]')) {
+        const pop = el.closest('[data-fc-pop]');
+        if (pop) quit(pop);
+        box.showModal();
+      } else if (el.matches('[data-fc-pop-close]')) quit(el.closest('[data-fc-pop]'));
+      else if (el.matches('[data-fc-flo-close]') || e.target === box) box.close();
+    });
+    document.addEventListener('shopify:section:load', pops);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pops); else pops();
+  })();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Reseñas flotantes FC",
+  "limit": 1,
+  "settings": [
+    {"type": "paragraph", "content": "Las reseñas se gestionan en Contenido > Metaobjetos > Reseñas. Sin reseñas, no sale nada."},
+    {"type": "header", "content": "Pestaña lateral"},
+    {"type": "checkbox", "id": "tab_on", "label": "Mostrar la pestaña", "default": true},
+    {"type": "text", "id": "tab_label", "label": "Texto de la pestaña", "default": "Opiniones"},
+    {"type": "select", "id": "side", "label": "Lado", "options": [{"value": "right", "label": "Derecha"}, {"value": "left", "label": "Izquierda"}], "default": "right"},
+    {"type": "range", "id": "tab_top", "label": "Altura", "min": 20, "max": 80, "step": 5, "unit": "%", "default": 45},
+    {"type": "color", "id": "tab_bg", "label": "Pestaña: fondo", "default": "#12343a"},
+    {"type": "color", "id": "tab_text", "label": "Pestaña: texto", "default": "#ffffff"},
+    {"type": "header", "content": "Ventana con las reseñas"},
+    {"type": "text", "id": "title", "label": "Título", "default": "Opiniones"},
+    {"type": "text", "id": "word_one", "label": "Palabra en singular", "default": "opinión"},
+    {"type": "text", "id": "word_many", "label": "Palabra en plural", "default": "opiniones"},
+    {"type": "range", "id": "max", "label": "Máximo de reseñas", "min": 5, "max": 50, "step": 5, "default": 30},
+    {"type": "text", "id": "link_label", "label": "Texto del botón", "default": "Escribir una opinión"},
+    {"type": "url", "id": "link", "label": "Enlace del botón", "info": "Vacío: el botón no sale."},
+    {"type": "richtext", "id": "note", "label": "Nota si hay importadas", "default": "<p>Las opiniones marcadas como importadas son de compradores en otro comercio online.</p>"},
+    {"type": "header", "content": "Aviso emergente"},
+    {"type": "checkbox", "id": "pop_on", "label": "Mostrar una reseña en la esquina", "default": false},
+    {"type": "checkbox", "id": "pop_featured", "label": "Solo las destacadas", "default": false},
+    {"type": "checkbox", "id": "pop_mobile", "label": "También en el móvil", "default": false},
+    {"type": "range", "id": "pop_max", "label": "Cuántas por página", "min": 1, "max": 5, "step": 1, "default": 3},
+    {"type": "range", "id": "pop_delay", "label": "Sale a los", "min": 2, "max": 60, "step": 1, "unit": "s", "default": 8},
+    {"type": "range", "id": "pop_time", "label": "Se queda", "min": 4, "max": 20, "step": 1, "unit": "s", "default": 7},
+    {"type": "range", "id": "pop_gap", "label": "Espera entre una y otra", "min": 5, "max": 60, "step": 5, "unit": "s", "default": 20},
+    {"type": "header", "content": "Colores de las tarjetas"},
+    {"type": "color", "id": "card_bg", "label": "Fondo", "default": "#ffffff"},
+    {"type": "color", "id": "card_text", "label": "Texto", "default": "#12343a"},
+    {"type": "color", "id": "card_border", "label": "Borde", "default": "#d9ece7"}
+  ],
+  "presets": [ { "name": "Reseñas flotantes", "category": "Reseñas" } ]
+}
+{% endschema %}

@@ -1,0 +1,95 @@
+{%- comment -%}
+  Fresh Clean. Reseñas junto al botón de compra: caras y nota, sello o frases que se deslizan.
+  Sin reseñas de clientes no sale nada.
+{%- endcomment -%}
+{%- liquid
+  assign b = block.settings
+  capture rows
+    render 'fc-filas-web'
+  endcapture
+  capture score
+    render 'fc-nota', rows: rows
+  endcapture
+  assign score = score | strip | split: '|'
+  assign word = b.word_many
+  if score[1] == '1'
+    assign word = b.word_one
+  endif
+-%}
+{%- capture inner -%}
+  {%- if b.style == 'quote' -%}
+    {%- render 'fc-tira', rows: rows, layout: 'quote', max: b.max, featured: b.only_featured, auto: b.auto, label: b.label -%}
+  {%- elsif score.size == 2 -%}
+    <a class="fc-pr__link" href="{{ b.link | default: '#opiniones' }}">
+      {%- if b.style == 'faces' -%}
+        <span class="fc-pr__faces" aria-hidden="true">
+          {%- assign list = rows | strip | split: '~~' -%}
+          {%- assign n = 0 -%}
+          {%- for row in list -%}
+            {%- liquid
+              assign f = row | split: '|'
+              if f[9] != blank
+                continue
+              endif
+              assign n = n | plus: 1
+              assign shot = f[4] | split: '~' | first | split: '^' | first | default: f[6]
+            -%}
+            <span>{% if shot != blank %}<img src="{{ shot | replace: 'width=1400', 'width=100' | replace: 'w_1400', 'w_100' | escape }}" alt="" width="36" height="36" loading="lazy">{% else %}{{ f[2] | slice: 0 | upcase | escape }}{% endif %}</span>
+            {%- if n >= 5 -%}{%- break -%}{%- endif -%}
+          {%- endfor -%}
+        </span>
+      {%- else -%}
+        <strong class="fc-pr__big">{{ score[0] | replace: '.', ',' }}</strong>
+      {%- endif -%}
+      <span class="fc-pr__txt"><span class="fc-stars" style="--fc-pct: {{ score[0] | times: 20 }}%" aria-hidden="true"></span>
+        <span>{% if b.style == 'faces' %}<strong>{{ score[0] | replace: '.', ',' }}</strong> {% endif %}{{ settings.fc_of_five | default: 'de 5' | escape }} · {{ score[1] }} {{ word | escape }}</span></span>
+    </a>
+  {%- endif -%}
+{%- endcapture -%}
+{%- assign inner = inner | strip -%}
+{%- if inner != blank or request.design_mode -%}
+  <div class="fc-op fc-pr fc-pr--{{ b.style }}{% if settings.fc_star_shape == 'heart' %} fc-heart{% endif %}" style="{% render 'fc-estilos' %} --fc-radius: {{ b.radius }}px; --fc-card: {{ b.bg }}; --fc-card-text: {{ b.color }}; --fc-line: {{ b.line }}" {{ block.shopify_attributes }}>
+    {%- if inner != blank -%}
+      {{ inner }}
+    {%- else -%}
+      <p class="fc-op__small">Aviso solo para vosotros: aún no hay reseñas que encajen, así que en la tienda no se ve nada.</p>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .fc-pr { min-width: 0; font-size: 0.9375rem; }
+  .fc-pr__link { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; color: inherit; text-decoration: none; }
+  .fc-pr__link:hover .fc-pr__txt > :last-child { text-decoration: underline; text-underline-offset: 3px; }
+  .fc-pr__link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .fc-pr__txt { display: grid; gap: 2px; }
+  .fc-pr__faces { display: flex; }
+  .fc-pr__faces > span { display: grid; place-items: center; width: 36px; height: 36px; margin-inline-start: -10px; border: 2px solid #fff; border-radius: 50%; background: #d9ece7; color: #12343a; font-weight: 700; overflow: hidden; }
+  .fc-pr__faces > :first-child { margin-inline-start: 0; }
+  .fc-pr__faces img { width: 100%; height: 100%; object-fit: cover; }
+  .fc-pr--badge .fc-pr__link { width: fit-content; padding: 12px 18px; border: 1px solid var(--fc-line); border-radius: var(--fc-radius); background: var(--fc-card); color: var(--fc-card-text); }
+  .fc-pr__big { font-size: 2.25rem; line-height: 1; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Reseñas junto al botón",
+  "tag": null,
+  "settings": [
+    {"type": "paragraph", "content": "Usa las reseñas de Contenido > Metaobjetos > Reseñas y las enviadas desde la web. Las importadas no cuentan en la nota."},
+    {"type": "select", "id": "style", "label": "Diseño", "options": [{"value": "quote", "label": "Frases que se deslizan"}, {"value": "faces", "label": "Caras y nota"}, {"value": "badge", "label": "Sello con la nota"}], "default": "quote"},
+    {"type": "checkbox", "id": "only_featured", "label": "Frases: solo las destacadas", "default": false},
+    {"type": "range", "id": "max", "label": "Frases: máximo", "min": 1, "max": 10, "step": 1, "default": 5},
+    {"type": "range", "id": "auto", "label": "Frases: avanzar solo cada", "min": 0, "max": 12, "step": 1, "unit": "s", "default": 0, "info": "0: solo se mueve si lo mueve el cliente."},
+    {"type": "url", "id": "link", "label": "Enlace", "info": "Vacío: baja a la sección de opiniones."},
+    {"type": "text", "id": "word_one", "label": "Palabra en singular", "default": "opinión"},
+    {"type": "text", "id": "word_many", "label": "Palabra en plural", "default": "opiniones"},
+    {"type": "text", "id": "label", "label": "Texto para lectores de pantalla", "default": "Opiniones de clientes"},
+    {"type": "range", "id": "radius", "label": "Esquinas", "min": 0, "max": 32, "step": 2, "unit": "px", "default": 14},
+    {"type": "color", "id": "bg", "label": "Fondo", "default": "#ffffff"},
+    {"type": "color", "id": "color", "label": "Texto", "default": "#12343a"},
+    {"type": "color", "id": "line", "label": "Borde", "default": "#d9ece7"}
+  ],
+  "presets": [ { "name": "Reseñas junto al botón", "category": "Producto" } ]
+}
+{% endschema %}

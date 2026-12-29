@@ -1,17 +1,40 @@
 {%- comment -%}
-  Fresh Clean. Una reseña con fotos y vídeo. La usa la sección fc-opiniones.
+  Fresh Clean. Una reseña con fotos y vídeo. La usan todas las secciones de reseñas.
+  row: una fila de fc-filas-web. Sin row, cada dato llega por separado.
   photos: url^ancho^alto, separadas por ~
+  Los textos y las marcas están en Ajustes del tema > Opiniones Fresh Clean.
 {%- endcomment -%}
 {%- liquid
+  if row != blank
+    assign f = row | split: '|'
+    assign stars = f[1] | plus: 0
+    assign name = f[2]
+    assign date = f[3]
+    assign photos = f[4]
+    assign video = f[5]
+    assign poster = f[6]
+    assign text = ''
+    if f[7] != blank
+      assign text = f[7] | escape_once | prepend: '<p>' | append: '</p>'
+    endif
+    assign ok = f[8]
+    assign imp = f[9]
+    assign gift = f[10]
+    assign tag = f[11]
+    assign reply = f[12]
+    assign code = f[13]
+  endif
   assign shots = photos | split: '~'
   assign n_media = shots.size
   if video != blank
     assign n_media = n_media | plus: 1
   endif
+  assign alt = settings.fc_photo_alt | default: 'Foto enviada con la opinión' | escape
+  assign ok_label = settings.fc_ok_label | default: 'Compra verificada' | escape
 -%}
 <article class="fc-op__item{% if extra %} fc-op__item--extra{% endif %}" data-stars="{{ stars }}"{% if shots.size > 0 %} data-photo{% endif %}{% if video != blank %} data-video{% endif %} {{ attrs }}>
   {%- if n_media > 0 -%}
-    <button type="button" class="fc-op__media" data-fc-open aria-label="{{ st.open_label | escape }}">
+    <button type="button" class="fc-op__media" data-fc-open aria-label="{{ settings.fc_open_label | default: 'Ver las fotos y vídeos de esta opinión' | escape }}">
       {%- if video != blank -%}
         {%- if poster != blank -%}
           <img src="{{ poster | escape }}" alt="" loading="lazy">
@@ -21,26 +44,47 @@
         <svg class="fc-op__play" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#fff"/><path d="M19 15l15 9-15 9z" fill="#12343a"/></svg>
       {%- else -%}
         {%- assign p = shots[0] | split: '^' -%}
-        <img src="{{ p[0] | replace: 'width=1400', 'width=700' | replace: 'w_1400', 'w_700' | escape }}" alt="{{ st.photo_alt | escape }}" loading="lazy" onerror="this.closest('.fc-op__media').hidden = true"{% if p[2] != blank %} width="{{ p[1] | escape }}" height="{{ p[2] | escape }}"{% endif %}>
+        <img src="{{ p[0] | replace: 'width=1400', 'width=700' | replace: 'w_1400', 'w_700' | escape }}" alt="{{ alt }}" loading="lazy" onerror="this.closest('.fc-op__media').hidden = true"{% if p[2] != blank %} width="{{ p[1] | escape }}" height="{{ p[2] | escape }}"{% endif %}>
       {%- endif -%}
       {%- if n_media > 1 -%}<span class="fc-op__plus" aria-hidden="true">+{{ n_media | minus: 1 }}</span>{%- endif -%}
     </button>
     <template>
       {%- if video != blank -%}<video src="{{ video | escape }}"{% if poster != blank %} poster="{{ poster | escape }}"{% endif %} controls playsinline preload="metadata"></video>{%- endif -%}
-      {%- for s in shots -%}{%- assign p = s | split: '^' -%}<img src="{{ p[0] | escape }}" alt="{{ st.photo_alt | escape }}">{%- endfor -%}
+      {%- for s in shots -%}{%- assign p = s | split: '^' -%}<img src="{{ p[0] | escape }}" alt="{{ alt }}">{%- endfor -%}
     </template>
   {%- endif -%}
   <div class="fc-op__body">
-    <p class="fc-op__who"><strong>{{ name | default: st.no_name | escape_once }}</strong>
-      {%- if badge == 'ok' and st.ok_label != blank -%}
-        <span class="fc-op__ok"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M6 10.300l2.800 2.800L14.200 7.500" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ st.ok_label | escape }}</span>
-      {%- elsif badge == 'imp' -%}
-        <span class="fc-op__small">{{ st.imp_label | default: 'Importada' | escape }}</span>
+    <p class="fc-op__who"><strong>{{ name | default: settings.fc_no_name | default: 'Cliente' | escape_once }}</strong>
+      {%- if ok != blank -%}
+        <span class="fc-op__ok fc-op__ok--{{ settings.fc_ok_style | default: 'text' }}" title="{{ ok_label }}"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M6 10.300l2.800 2.800L14.200 7.500" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span{% if settings.fc_ok_style == 'icon' %} class="visually-hidden"{% endif %}>{{ ok_label }}</span></span>
       {%- endif -%}
+      {%- if tag != blank -%}<span class="fc-op__tag">{{ tag | escape_once }}</span>{%- endif -%}
+      {%- if imp != blank -%}<span class="fc-op__small">{{ settings.fc_imp_label | default: 'Importada' | escape }}</span>{%- endif -%}
     </p>
-    {%- if st.show_date and date != blank -%}<p class="fc-op__small">{{ date | escape }}</p>{%- endif -%}
-    <span class="fc-stars" style="--fc-pct: {{ stars | times: 20 }}%" role="img" aria-label="{{ stars }} {{ st.of_five | escape }}"></span>
+    {%- unless settings.fc_show_date == false or date == blank -%}<p class="fc-op__small">{{ date | escape }}</p>{%- endunless -%}
+    <span class="fc-stars" style="--fc-pct: {{ stars | times: 20 }}%" role="img" aria-label="{{ stars }} {{ settings.fc_of_five | default: 'de 5' | escape }}"></span>
     {%- if text != blank -%}<div class="fc-op__text">{{ text }}</div>{%- endif -%}
-    {%- if gift -%}<p class="fc-op__small">{{ st.gift_label | default: 'Recibió el producto gratis' | escape }}</p>{%- endif -%}
+    {%- if gift != blank -%}<p class="fc-op__small">{{ settings.fc_gift_label | default: 'Recibió el producto gratis' | escape }}</p>{%- endif -%}
+    {%- if reply != blank -%}<div class="fc-op__reply"><strong>{{ settings.fc_reply_label | default: 'Respuesta de la tienda' | escape }}</strong><p>{{ reply | escape_once }}</p></div>{%- endif -%}
+    {%- if request.design_mode and code != blank -%}<p class="fc-op__small">Código de la web: {{ code }} (solo se ve en el editor)</p>{%- endif -%}
   </div>
 </article>
+
+{% stylesheet %}
+  .fc-op__item { break-inside: avoid; margin-bottom: 16px; border: 1px solid var(--fc-line, #d9ece7); border-radius: var(--fc-radius, 18px); background: var(--fc-card, #fff); color: var(--fc-card-text, #12343a); overflow: hidden; }
+  .fc-op__media { position: relative; display: block; width: 100%; padding: 0; border: 0; background: var(--fc-track, #d9ece7); cursor: pointer; }
+  .fc-op__media[hidden] { display: none; }
+  .fc-op__media img, .fc-op__media video { display: block; width: 100%; height: auto; max-height: 460px; object-fit: cover; }
+  .fc-op__media video { aspect-ratio: 4 / 5; pointer-events: none; }
+  .fc-op__play { position: absolute; inset: 0; margin: auto; }
+  .fc-op__plus { position: absolute; right: 10px; bottom: 10px; padding: 3px 10px; border-radius: 20px; background: #fff; color: #12343a; font-size: 0.875rem; font-weight: 700; }
+  .fc-op__body { display: grid; gap: 8px; padding: 20px; }
+  .fc-op__who { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+  .fc-op__ok { display: inline-flex; align-items: center; gap: 5px; font-size: 0.875em; }
+  .fc-op__ok svg { flex: none; color: var(--fc-ok); }
+  .fc-op__ok--pill { padding: 2px 10px 2px 4px; border: 1px solid var(--fc-ok); border-radius: 20px; }
+  .fc-op__tag { padding: 2px 10px; border-radius: 20px; background: var(--fc-tab, #d9ece7); color: var(--fc-tab-text, #12343a); font-size: 0.8125em; font-weight: 700; }
+  .fc-op__body .fc-stars { font-size: var(--fc-small, 17px); }
+  .fc-op__text, .fc-op__reply { overflow-wrap: anywhere; }
+  .fc-op__reply { padding: 12px 14px; border-radius: calc(var(--fc-radius, 18px) / 2); background: var(--fc-tab, #d9ece7); color: var(--fc-tab-text, #12343a); font-size: 0.9375em; }
+{% endstylesheet %}
