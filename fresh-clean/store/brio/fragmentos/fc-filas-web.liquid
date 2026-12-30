@@ -104,7 +104,7 @@
             assign photos = photos | append: '~' | append: base | append: '/image/upload/w_1400,c_limit,q_auto,f_auto/' | append: path | append: '^' | append: size[0] | append: '^' | append: size[1]
           elsif p[0] == 'v'
             assign video = base | append: '/video/upload/w_720,c_limit,q_auto/' | append: path | append: '.mp4'
-            assign poster = base | append: '/video/upload/so_0,w_700,c_limit,q_auto/' | append: path | append: '.jpg'
+            assign poster = base | append: '/video/upload/so_0,w_700,c_limit,q_auto,f_jpg/' | append: path | append: '.jpg'
           endif
         endfor
         assign name = c.author | strip_html | strip_newlines | replace: '|', '/' | replace: '~~', '~' | strip

@@ -139,7 +139,7 @@ Shopify no guarda comentarios sin email, así que el formulario pone siempre `si
 - **4 y 5 estrellas:** salen solas en la página, las primeras de la lista.
 - **1 a 3 estrellas:** quedan pendientes hasta que las aprobéis. Aprobadlas también si son reales: la página dice que publicamos las buenas y las malas, y la nota media solo es cierta con todas.
 
-**Estado a 29-12-2026:** los dos blogs están creados, el botón sale y una reseña de 5 estrellas enviada desde un navegador normal se publicó sola. Falta la cuenta de Cloudinary: sin ella, el formulario no enseña el campo de fotos y vídeos. Falta también probar un envío de 1 a 3 estrellas.
+**Estado a 30-12-2026:** los dos blogs están creados, Cloudinary está conectado y el formulario ya enseña el campo de fotos y vídeos. Una reseña de 5 estrellas sin fotos, enviada desde un navegador normal, se publicó sola. Falta enviar una con foto y vídeo, y otra de 1 a 3 estrellas.
 
 **1. Los blogs, donde se guardan las reseñas** (Shopify > Contenido > Artículos de blog > Gestionar blogs)
 
@@ -154,9 +154,12 @@ Cada blog tiene una entrada visible, "Opiniones de la escoba". No los pongáis e
 
 **2. Cloudinary, donde se guardan las fotos y los vídeos.** Una sección de Shopify no puede guardar archivos de los visitantes. Plan gratuito: 25 créditos al mes, sin tarjeta (1 crédito = 1 GB guardado, 1 GB visto o 1000 transformaciones). Fuente: cloudinary.com/pricing, 29-12-2026.
 
-1. Crea la cuenta en cloudinary.com.
-2. En los ajustes de subida (Upload), crea un "upload preset" de tipo **Unsigned**. En formatos permitidos pon `jpg,png,webp,heic,mp4,mov,webm`.
-3. Copia el "cloud name" y el nombre del preset en Ajustes del tema > Opiniones Fresh Clean. No son contraseñas. La "API secret" no se pone en ningún sitio.
+**Ya está hecho (30-12-2026).** El permiso de subida ("upload preset") es de tipo Unsigned, solo admite `jpg,png,webp,heic,mp4,mov,webm` y guarda todo en la carpeta `resenas`. Su nombre y el "cloud name" están en Shopify, en Ajustes del tema > Opiniones Fresh Clean. No los copiamos aquí porque el repositorio es público y con ellos cualquiera podría subir archivos a la cuenta. La "API secret" no se pone en ningún sitio.
+
+- Para ver o borrar archivos: Cloudinary > Media Library > carpeta `resenas`.
+- Si alguien abusa de las subidas, borra ese permiso en Cloudinary (Settings > Upload), crea otro igual con otro nombre y cámbialo en Ajustes del tema.
+- Límites del plan gratuito: 10 MB por foto y 100 MB por vídeo. El formulario reduce las fotos antes de subirlas.
+- En la carpeta hay una foto y un vídeo de prueba de la escoba (30-12-2026). Se pueden borrar.
 
 **Aprobar o borrar reseñas:** Contenido > Artículos de blog > Gestionar comentarios. Empiezan por la nota, por ejemplo `2/5`. Lo que va detrás de `##` son las fotos y el vídeo: no lo cambiéis.
 
@@ -166,7 +169,7 @@ Cada blog tiene una entrada visible, "Opiniones de la escoba". No los pongáis e
 - Al borrar una reseña, su foto o vídeo sigue en Cloudinary y se borra allí.
 - Nombre, fotos y vídeos son datos personales. Antes de abrir la tienda, contadlo en la política de privacidad, Cloudinary incluido.
 
-Las fotos y vídeos del formulario solo se han probado en una copia local. Falta una subida real a Cloudinary.
+Probado el 30-12-2026 desde la tienda: el formulario sube una foto y un vídeo a Cloudinary. Con esos archivos, las tarjetas y el visor se ven bien en una copia local. Falta verlo en la tienda con una reseña publicada.
 
 **Antes de abrir la tienda:** borrad la reseña de prueba "mme a encantado" en Gestionar comentarios, y la ficha "Anthony (prueba del panel)", que está en borrador, en el panel.
 

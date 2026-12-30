@@ -27,7 +27,8 @@
 - [ ] Banner de cookies y correos automáticos.
 - [ ] Pedido de prueba completo.
 - [ ] Borrar la reseña de prueba "mme a encantado" (Gestionar comentarios) y la ficha "Anthony (prueba del panel)" (Contenido > Metaobjetos > Reseñas).
-- [ ] Crear la cuenta de Cloudinary para que los clientes puedan subir fotos y vídeos. Pasos en `store/LEEME.md`.
+- [x] Cloudinary conectado (30-12-2026): los clientes pueden subir fotos y vídeos.
+- [ ] Enviar una reseña de prueba con foto y vídeo desde un navegador normal, ver cómo sale y borrarla.
 - [ ] Quitar la contraseña, con el visto bueno de los dos. El tema "Fresh Clean (Brio)" ya figura como publicado desde el 29-12-2026.
 
 ## Imágenes
