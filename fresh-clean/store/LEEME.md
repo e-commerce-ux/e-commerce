@@ -165,7 +165,8 @@ Cada blog tiene una entrada visible, "Opiniones de la escoba". No los pongáis e
 
 - Puede escribir cualquiera, no solo quien haya comprado, y por eso no llevan "Compra verificada" hasta que la pongáis en el panel.
 - Shopify filtra el spam solo. Alguna buena puede quedar retenida: miradlo de vez en cuando.
-- El envío pasa por el antispam de Shopify (hCaptcha). Si desconfía de alguien, le enseña la pantalla "Soy humano" y después envía la reseña. No lo desactivéis: sin él entraría spam directo a la página.
+- **El antispam de Shopify (hCaptcha) está apagado en contacto y comentarios desde el 30-12-2026**, para poder hacer pruebas con la tienda cerrada. **Hay que volver a activarlo antes de quitar la contraseña:** Tienda online > Preferencias > Protección contra el correo no deseado > "Activar en formularios de contacto y comentarios". Sin él, los robots podrían publicar reseñas de 4 y 5 estrellas directamente en la página. No hay que cambiar nada más.
+- Con el antispam activado, si desconfía de alguien le enseña la pantalla "Soy humano" y después envía la reseña. En el navegador integrado de Claude esa pantalla no deja pasar; en uno normal, sí.
 - Al borrar una reseña, su foto o vídeo sigue en Cloudinary y se borra allí.
 - Nombre, fotos y vídeos son datos personales. Antes de abrir la tienda, contadlo en la política de privacidad, Cloudinary incluido.
 
